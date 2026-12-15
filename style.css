@@ -35,9 +35,9 @@ h2{font-size:clamp(28px,2.9vw,40px); line-height:1.2}
   color:var(--warm-ink); background:var(--warm-bg); border:1px solid #F0D9BC;
   border-radius:3px; padding:1px 6px; white-space:nowrap; vertical-align:2px}
 
-.btn{display:inline-flex; align-items:center; gap:9px; text-decoration:none;
-  font-size:19px; font-weight:700; letter-spacing:-.01em;
-  background:var(--warm); color:#fff; border-radius:7px; padding:14px 26px}
+.btn{display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+  font-size:16.5px; font-weight:600; letter-spacing:-.01em;
+  background:var(--warm); color:#fff; border-radius:6px; padding:11px 34px}
 .btn:hover{background:#B25708}
 .btn.sm{font-size:16.5px; padding:10px 18px}
 .btn svg{flex:none}
@@ -82,12 +82,13 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 @media (min-width:640px){ .htext{padding:0 32px} }
 @media (min-width:960px){
   .herogrid{grid-template-columns:minmax(320px,1fr) minmax(0,1fr);
-    gap:clamp(32px,3.2vw,56px)}
+    gap:clamp(32px,3.2vw,56px); align-items:start}
+  .htext{padding-top:clamp(8px,1.6vw,28px)}
   .htext{padding-left:max(32px,calc((100vw - var(--w))/2 + 32px)); padding-right:0}
 }
 .hero h1{font-size:clamp(32px,3.8vw,50px); line-height:1.14}
 .hero .sub{margin-top:18px; font-size:19.5px; color:var(--ink2); max-width:46ch}
-.hero .act{margin-top:26px; display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+.hero .act{margin-top:30px}
 .hero .act .side{font-size:14.5px; color:var(--mute)}
 
 .heroart{margin:0; background:#FFFFFF; border:1px solid var(--line); border-radius:8px;
