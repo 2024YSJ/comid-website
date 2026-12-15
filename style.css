@@ -291,12 +291,13 @@ section{padding-block:var(--sec)}
   font-size:15.5px; color:var(--ink2); max-width:66ch}
 .aside b{color:var(--ink)}
 
-/* 소재 자체 물성 2×2 */
-.props{display:grid; gap:30px 44px; margin-top:44px; grid-template-columns:1fr}
+/* 소재 자체 물성 — 이름만 */
+.props{display:grid; gap:16px 32px; margin-top:40px; grid-template-columns:1fr}
 @media (min-width:640px){ .props{grid-template-columns:1fr 1fr} }
-.props li{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start}
-.props h3{font-size:17.5px; margin-bottom:6px}
-.props p{font-size:15px; color:var(--ink2)}
+@media (min-width:1060px){ .props{grid-template-columns:repeat(4,1fr)} }
+.props li{display:grid; grid-template-columns:auto 1fr; gap:13px; align-items:center;
+  border-top:2px solid var(--cool); padding-top:14px}
+.props h3{font-size:17px}
 
 /* 2×2 특징 */
 .feat{display:grid; gap:32px 48px; margin-top:44px; grid-template-columns:1fr}
