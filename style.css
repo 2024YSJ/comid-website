@@ -56,8 +56,9 @@ header{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.95);
 .lang button{font:600 13px/1 var(--f); padding:9px 11px; border:0;
   background:var(--bg); color:var(--cool); cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--cool); color:#FFFFFF}
-.hd .btn{margin-left:8px}
+.hd .btn{margin-left:auto}
 @media (min-width:1080px){ .lang{margin-left:12px} .hd .btn{margin-left:0} }
+/* 내비가 숨는 폭에서는 .hd .btn 의 margin-left:auto 가 버튼을 오른쪽으로 민다 */
 
 /* 로케일 — 짝이 없는 요소는 그대로 보인다(한국어 폴백) */
 html[data-ui="en"] [data-l="ko"],

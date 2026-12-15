@@ -12,7 +12,10 @@
   }
   var saved = "ko";
   try { saved = localStorage.getItem("comid-lang") || "ko"; } catch (e) {}
-  set(saved === "en" ? "en" : "ko");
+  // 언어 토글을 감춰 둔 동안에는 한국어로 고정한다. 토글을 되살리면 아래 줄을
+  // set(saved === "en" ? "en" : "ko"); 로 되돌린다.
+  void saved;
+  set("ko");
   Array.prototype.forEach.call(btns, function (b) {
     b.addEventListener("click", function () { set(b.getAttribute("data-lang")); });
   });
