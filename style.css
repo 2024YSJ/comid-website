@@ -118,6 +118,18 @@ section[id]{scroll-margin-top:84px}
 .hd nav a[aria-current="true"]{color:var(--warm-ink); border-bottom-color:var(--warm)}
 
 section{padding-block:var(--sec)}
+
+/* 섹션 스냅 — 한 화면에 한 섹션. 넉넉한 화면에서만 켠다.
+   방법(S5)처럼 한 화면을 넘는 섹션이 있어 mandatory 대신 proximity 를 쓴다.
+   mandatory 로 바꾸면 긴 섹션의 가운데에 머물 수 없다. */
+@media (min-width:960px) and (min-height:640px){
+  html{scroll-snap-type:y proximity}
+  main > section{
+    scroll-snap-align:start;
+    min-height:calc(100vh - 69px);
+    display:flex; flex-direction:column; justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-snap-type:none} }
 /* 섹션은 전부 흰 바탕이다. 구분은 여백과 제목이 한다 (--tint 는 타일
    같은 작은 면에만 쓴다). */
 .tinted{background:var(--bg)}
