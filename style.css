@@ -5,15 +5,15 @@
   --cool:#15658F; --cool-bg:#E8F1F6;
   --f:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --m:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --w:1180px; --sec:56px;
+  --w:1180px; --sec:60px;
 }
-@media (min-width:960px){ :root{ --sec:84px } }
+@media (min-width:960px){ :root{ --sec:88px } }
 
 *{box-sizing:border-box}
 body{margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--f); font-size:17px; line-height:1.68;
+  font-family:var(--f); font-size:18px; line-height:1.62; letter-spacing:-.01em;
   word-break:keep-all; overflow-wrap:break-word; -webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0; text-wrap:balance; letter-spacing:-.022em; font-weight:700}
+h1,h2,h3{margin:0; text-wrap:balance; letter-spacing:-.028em; font-weight:700}
 p{margin:0}
 ol,ul{margin:0; padding:0; list-style:none}
 svg{display:block}
@@ -27,8 +27,8 @@ a{color:var(--cool)}
 .eyebrow{font-family:var(--m); font-size:12.5px; font-weight:600; letter-spacing:.1em;
   text-transform:uppercase; color:var(--cool); margin-bottom:12px}
 .eyebrow.warm{color:var(--warm-ink)}
-h2{font-size:clamp(27px,3.6vw,38px); line-height:1.28}
-.lede{font-size:18px; color:var(--ink2); max-width:74ch; margin-top:16px}
+h2{font-size:clamp(28px,2.9vw,40px); line-height:1.2}
+.lede{font-size:19px; color:var(--ink2); max-width:70ch; margin-top:18px}
 .cap{font-size:13.5px; color:var(--mute)}
 
 .slot{font-family:var(--m); font-size:11.5px; font-weight:600; letter-spacing:.04em;
@@ -37,7 +37,7 @@ h2{font-size:clamp(27px,3.6vw,38px); line-height:1.28}
 
 .btn{display:inline-flex; align-items:center; gap:9px; text-decoration:none;
   font-size:19px; font-weight:700; letter-spacing:-.01em;
-  background:var(--warm); color:#fff; border-radius:4px; padding:14px 26px}
+  background:var(--warm); color:#fff; border-radius:7px; padding:14px 26px}
 .btn:hover{background:#B25708}
 .btn.sm{font-size:16.5px; padding:10px 18px}
 .btn svg{flex:none}
@@ -52,7 +52,7 @@ header{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.95);
 .hd nav a:hover{color:var(--warm-ink)}
 @media (min-width:1080px){ .hd nav{display:flex} }
 .lang{margin-left:auto; display:inline-flex; flex:none;
-  border:1.4px solid var(--cool); border-radius:5px; overflow:hidden}
+  border:1.4px solid var(--cool); border-radius:7px; overflow:hidden}
 .lang button{font:600 13px/1 var(--f); padding:9px 11px; border:0;
   background:var(--bg); color:var(--cool); cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--cool); color:#FFFFFF}
@@ -67,8 +67,7 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 .enwarn{background:var(--warm-bg); border-bottom:1px solid #EBD3B4;
   color:var(--warm-ink); font-size:13.5px; text-align:center; padding:9px 20px}
 
-.hero{background:var(--tint); border-bottom:1px solid var(--line);
-  padding-block:clamp(40px,5vw,64px)}
+.hero{background:var(--bg); padding:clamp(44px,5.6vw,80px) 0 clamp(36px,4vw,56px)}
 
 /* 왼쪽 글 · 오른쪽 그림. 넓은 화면에서 그림은 오른쪽 화면 끝까지 나간다 —
    글은 본문 격자에 맞추고 그림만 밖으로 빼서 자르지 않고 크게 보인다. */
@@ -80,8 +79,8 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
     gap:clamp(32px,3.2vw,56px)}
   .htext{padding-left:max(32px,calc((100vw - var(--w))/2 + 32px)); padding-right:0}
 }
-.hero h1{font-size:clamp(30px,3.6vw,44px); line-height:1.22}
-.hero .sub{margin-top:17px; font-size:18.5px; color:var(--ink2); max-width:46ch}
+.hero h1{font-size:clamp(32px,3.8vw,50px); line-height:1.14}
+.hero .sub{margin-top:18px; font-size:19.5px; color:var(--ink2); max-width:46ch}
 .hero .act{margin-top:26px; display:flex; gap:16px; align-items:center; flex-wrap:wrap}
 .hero .act .side{font-size:14.5px; color:var(--mute)}
 
@@ -99,7 +98,7 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 .crop img,.crop video{position:absolute; top:0; left:0; width:172.5%; height:auto;
   max-width:none; display:block; background:#FFFFFF}
 
-.scene1{margin:44px 0 0; border:1px solid var(--line); border-radius:8px;
+.scene1{margin:44px 0 0; max-width:860px; border:1px solid var(--line); border-radius:8px;
   overflow:hidden; background:#FFFFFF}
 .scene1 .crop{position:relative; width:100%; aspect-ratio:865/540; overflow:hidden}
 .scene1 figcaption{font-size:13px; color:var(--mute); padding:11px 14px;
@@ -112,27 +111,29 @@ section[id]{scroll-margin-top:84px}
 .hd nav a[aria-current="true"]{color:var(--warm-ink); border-bottom-color:var(--warm)}
 
 section{padding-block:var(--sec)}
-.tinted{background:var(--tint); border-block:1px solid var(--line)}
+/* 섹션은 전부 흰 바탕이다. 구분은 여백과 제목이 한다 (--tint 는 타일
+   같은 작은 면에만 쓴다). */
+.tinted{background:var(--bg)}
+main > section + section{border-top:1px solid var(--line)}
 
-.compose{text-align:center}
-.compose .lede{margin:0 auto 44px; text-align:center}
+.compose .lede{margin-bottom:36px}
 
 /* 평가 항목 3×3 */
 .mods{display:grid; gap:18px; margin-top:44px; grid-template-columns:1fr}
 @media (min-width:640px){ .mods{grid-template-columns:1fr 1fr} }
 @media (min-width:1060px){ .mods{grid-template-columns:repeat(4,1fr)} }
-.mods li{border:1px solid var(--line); border-radius:6px; padding:20px 20px 18px;
+.mods li{border:1px solid var(--line); border-radius:8px; padding:20px 20px 18px;
   background:var(--bg); display:flex; flex-direction:column; gap:8px}
 .mods h3{font-size:16.5px}
-.mods .desc{font-size:14.5px; color:var(--ink2)}
-.mods .ex{font-size:13.5px; color:var(--ink2); margin-top:auto; padding-top:11px;
+.mods .desc{font-size:15px; color:var(--ink2); flex:1}
+.mods .ex{font-size:14px; color:var(--ink2); margin-top:14px; padding-top:13px;
   border-top:1px dashed var(--line)}
 .mods .exlab{display:block; font-family:var(--m); font-size:11px; font-weight:600;
   letter-spacing:.08em; color:var(--warm-ink); margin-bottom:4px}
 
 /* 조건 축 — 주력 네 항목보다 한 단 낮게 */
 .axes{margin-top:22px; background:var(--bg); border:1px solid var(--line);
-  border-radius:6px; padding:20px 22px}
+  border-radius:8px; padding:20px 22px}
 .axes > h3{font-family:var(--m); font-size:12px; font-weight:600; letter-spacing:.09em;
   text-transform:uppercase; color:var(--mute); margin-bottom:16px}
 .axes ul{display:grid; gap:16px 32px; grid-template-columns:1fr}
@@ -161,7 +162,7 @@ section{padding-block:var(--sec)}
 
 .tabs2{display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap}
 .tabs2 button{font:700 15.5px/1.3 var(--f); color:var(--ink2); background:var(--bg);
-  border:1.4px solid var(--line); border-radius:5px; padding:11px 16px; cursor:pointer;
+  border:1.4px solid var(--line); border-radius:7px; padding:11px 16px; cursor:pointer;
   text-align:left}
 .tabs2 button small{display:block; font-weight:500; font-size:12.5px; color:var(--mute);
   margin-top:3px}
@@ -171,7 +172,7 @@ section{padding-block:var(--sec)}
 
 .rank{display:grid; gap:10px; margin-top:20px}
 .rank li{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center;
-  border:1px solid var(--line); border-radius:6px; padding:12px 16px; background:var(--tint)}
+  border:1px solid var(--line); border-radius:8px; padding:12px 16px; background:var(--tint)}
 .rank li:first-child{border-color:var(--warm); background:var(--warm-bg)}
 .rank .no{font-family:var(--m); font-size:13px; font-weight:600; color:var(--mute)}
 .rank .cond{font-size:15px; font-weight:600}
@@ -193,12 +194,14 @@ section{padding-block:var(--sec)}
 .io b{color:var(--ink); font-weight:600}
 
 /* ── 운영 원칙 · 역할 분담 ─────────────────────────── */
-.ops{display:grid; gap:12px; margin-top:34px; grid-template-columns:1fr; text-align:left;
-  max-width:880px; margin-left:auto; margin-right:auto}
-@media (min-width:720px){ .ops{grid-template-columns:1fr 1fr; gap:24px 32px} }
-.ops li{font-size:14.5px; color:var(--ink2); border-top:2px solid var(--cool);
-  padding-top:12px}
-.ops b{display:block; font-size:15.5px; color:var(--ink); margin-bottom:4px}
+.ops{display:grid; gap:24px 32px; margin-top:44px; grid-template-columns:1fr}
+@media (min-width:720px){ .ops{grid-template-columns:1fr 1fr} }
+@media (min-width:1060px){ .ops{grid-template-columns:repeat(4,1fr); gap:0}
+  .ops li{padding-right:32px} }
+.ops li{font-size:15px; color:var(--ink2); border-top:1px solid var(--line);
+  padding-top:16px}
+.ops b{display:block; font-size:16px; color:var(--ink); margin-bottom:6px;
+  letter-spacing:-.02em}
 
 /* ── 문의 ───────────────────────────────────────── */
 .contact{background:var(--bg)}
@@ -243,7 +246,7 @@ section{padding-block:var(--sec)}
   letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin-bottom:7px}
 .seg{display:inline-flex; flex-wrap:wrap; gap:6px}
 .seg button{font:600 14px/1 var(--f); padding:9px 13px; border:1.4px solid var(--line);
-  background:var(--bg); color:var(--ink2); border-radius:4px; cursor:pointer}
+  background:var(--bg); color:var(--ink2); border-radius:7px; cursor:pointer}
 .seg button:hover{border-color:var(--cool)}
 .seg button[aria-pressed="true"]{background:var(--cool-bg); border-color:var(--cool);
   color:var(--cool)}
@@ -255,7 +258,7 @@ section{padding-block:var(--sec)}
 .readout{display:grid; gap:14px; margin-top:26px; padding-top:24px;
   border-top:1px solid var(--line); grid-template-columns:1fr}
 @media (min-width:640px){ .readout{grid-template-columns:repeat(3,1fr)} }
-.tile{background:var(--tint); border-radius:6px; padding:14px 16px}
+.tile{background:var(--tint); border-radius:8px; padding:14px 16px}
 .tile .lab{display:block; font-size:13px; color:var(--mute); margin-bottom:4px}
 .tile .val{font-family:var(--m); font-size:26px; font-weight:600; letter-spacing:-.02em;
   font-variant-numeric:tabular-nums; color:var(--ink)}
@@ -288,7 +291,7 @@ section{padding-block:var(--sec)}
 
 /* 보충 필요 표식 */
 .todo{margin-top:34px; border:1.5px dashed #E3BE92; background:var(--warm-bg);
-  border-radius:6px; padding:16px 18px; display:grid; gap:8px}
+  border-radius:8px; padding:16px 18px; display:grid; gap:8px}
 .todo .tag{font-family:var(--m); font-size:11px; font-weight:600; letter-spacing:.09em;
   text-transform:uppercase; color:var(--warm-ink)}
 .todo p{font-size:15px; color:var(--ink2)}
@@ -299,12 +302,22 @@ section{padding-block:var(--sec)}
 .aside b{color:var(--ink)}
 
 /* 소재 자체 물성 — 이름만 */
-.props{display:grid; gap:16px 32px; margin-top:40px; grid-template-columns:1fr}
+.props{display:grid; margin-top:40px; grid-template-columns:1fr;
+  border:1px solid var(--line); border-radius:8px; overflow:hidden}
 @media (min-width:640px){ .props{grid-template-columns:1fr 1fr} }
 @media (min-width:1060px){ .props{grid-template-columns:repeat(4,1fr)} }
-.props li{display:grid; grid-template-columns:auto 1fr; gap:13px; align-items:center;
-  border-top:2px solid var(--cool); padding-top:14px}
-.props h3{font-size:17px}
+.props li{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center;
+  padding:22px 24px; border-top:1px solid var(--line)}
+.props li:first-child{border-top:0}
+@media (min-width:640px){
+  .props li:nth-child(-n+2){border-top:0}
+  .props li:nth-child(2n){border-left:1px solid var(--line)}
+}
+@media (min-width:1060px){
+  .props li{border-top:0; border-left:1px solid var(--line)}
+  .props li:first-child{border-left:0}
+}
+.props h3{font-size:17.5px}
 
 /* 2×2 특징 */
 .feat{display:grid; gap:32px 48px; margin-top:44px; grid-template-columns:1fr}
@@ -328,7 +341,7 @@ section{padding-block:var(--sec)}
 .pairs{display:grid; gap:18px; margin-top:44px; grid-template-columns:1fr}
 @media (min-width:640px){ .pairs{grid-template-columns:1fr 1fr} }
 @media (min-width:1060px){ .pairs{grid-template-columns:repeat(4,1fr)} }
-.pairs li{background:var(--bg); border:1px solid var(--line); border-radius:6px;
+.pairs li{background:var(--bg); border:1px solid var(--line); border-radius:8px;
   padding-bottom:18px; overflow:hidden}
 .pairs .thumb{border-bottom:1px solid var(--line)}
 .pairs h3{font-size:16.5px; margin:16px 18px 6px}
@@ -352,7 +365,7 @@ section{padding-block:var(--sec)}
 .contact .box{display:grid; gap:26px; align-items:center; grid-template-columns:1fr}
 @media (min-width:960px){ .contact .box{grid-template-columns:1.3fr auto; gap:52px} }
 .mail{display:inline-flex; align-items:center; gap:12px; background:var(--bg);
-  border:1px solid var(--line); border-radius:4px; padding:12px 16px;
+  border:1px solid var(--line); border-radius:8px; padding:12px 16px;
   font-family:var(--m); font-size:15px; margin-top:20px; flex-wrap:wrap}
 
 footer{border-top:1px solid var(--line); padding-block:24px}
