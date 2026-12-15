@@ -78,7 +78,8 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 .heroart{border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff}
 /* 원본 1492x600 중 분자 렌더 영역(865x540)만 보이게 — 수치가 박힌 그래프·라벨 제외 */
 .crop{position:relative; width:100%; aspect-ratio:865/540; overflow:hidden; background:#fff}
-.crop img{position:absolute; top:0; left:0; width:172.5%; height:auto; max-width:none}
+.crop img,.crop video{position:absolute; top:0; left:0; width:172.5%; height:auto;
+  max-width:none; display:block; background:#FFFFFF}
 .heroart figcaption{font-size:13px; color:var(--mute); padding:10px 14px;
   border-top:1px solid var(--line); display:flex; gap:18px; flex-wrap:wrap}
 .heroart figcaption b{color:var(--ink2); font-weight:600}
@@ -86,8 +87,6 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 .scene1{margin:44px 0 0; border:1px solid var(--line); border-radius:8px;
   overflow:hidden; background:#FFFFFF}
 .scene1 .crop{position:relative; width:100%; aspect-ratio:865/540; overflow:hidden}
-.scene1 video{position:absolute; top:0; left:0; width:172.5%; height:auto;
-  max-width:none; display:block; background:#FFFFFF}
 .scene1 figcaption{font-size:13px; color:var(--mute); padding:11px 14px;
   border-top:1px solid var(--line)}
 .scene1 figcaption b{color:var(--ink2); font-weight:600}
