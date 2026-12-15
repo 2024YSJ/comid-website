@@ -246,8 +246,7 @@ section{padding-block:var(--sec)}
 
 .readout{display:grid; gap:14px; margin-top:26px; padding-top:24px;
   border-top:1px solid var(--line); grid-template-columns:1fr}
-@media (min-width:640px){ .readout{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:960px){ .readout{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:640px){ .readout{grid-template-columns:repeat(3,1fr)} }
 .tile{background:var(--tint); border-radius:6px; padding:14px 16px}
 .tile .lab{display:block; font-size:13px; color:var(--mute); margin-bottom:4px}
 .tile .val{font-family:var(--m); font-size:26px; font-weight:600; letter-spacing:-.02em;

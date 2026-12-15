@@ -383,66 +383,6 @@
         넓혀 가는 중입니다.
       </p>
 
-      <svg viewBox="0 0 900 300" width="100%" style="max-width:900px;margin:40px auto 0"
-           role="img"
-           aria-label="쌓인 데이터셋이 모의 예측을 거쳐 후보 선별로 이어지고, 실제 계산 결과가 다시 데이터셋으로 돌아가는 순환 구성도">
-        <g fill="#FFFFFF" stroke="#E3E7EB" stroke-width="1.5">
-          <rect x="34" y="40" width="226" height="108" rx="8"></rect>
-          <rect x="337" y="40" width="226" height="108" rx="8"></rect>
-          <rect x="640" y="40" width="226" height="108" rx="8"></rect>
-        </g>
-        <g>
-          <rect x="60" y="62" width="11" height="11" rx="2" fill="#C8610C"></rect>
-          <rect x="76" y="62" width="11" height="11" rx="2" fill="#15658F"></rect>
-          <rect x="92" y="62" width="11" height="11" rx="2" fill="#C8610C"></rect>
-          <rect x="108" y="62" width="11" height="11" rx="2" fill="#15658F"></rect>
-          <rect x="60" y="78" width="11" height="11" rx="2" fill="#15658F"></rect>
-          <rect x="76" y="78" width="11" height="11" rx="2" fill="#C8610C"></rect>
-          <rect x="92" y="78" width="11" height="11" rx="2" fill="#15658F"></rect>
-          <rect x="108" y="78" width="11" height="11" rx="2" fill="#C8610C"></rect>
-          <rect x="60" y="94" width="11" height="11" rx="2" fill="#C8610C"></rect>
-          <rect x="76" y="94" width="11" height="11" rx="2" fill="#15658F"></rect>
-          <rect x="92" y="94" width="11" height="11" rx="2" fill="#C8610C"></rect>
-          <rect x="108" y="94" width="11" height="11" rx="2" fill="#15658F"></rect>
-        </g>
-        <text x="60" y="132" font-family="IBM Plex Sans KR, sans-serif" font-size="18"
-              font-weight="700" fill="#14171A">쌓인 계산 결과</text>
-        <g>
-          <path d="M363 100 L363 62" stroke="#E3E7EB" stroke-width="2"></path>
-          <path d="M363 100 L425 100" stroke="#E3E7EB" stroke-width="2"></path>
-          <path d="M368 96 C 384 88, 398 74, 420 66" stroke="#15658F" stroke-width="2.6"
-                fill="none" stroke-linecap="round"></path>
-          <circle cx="420" cy="66" r="5.5" fill="#FFFFFF" stroke="#C8610C"
-                  stroke-width="2.6"></circle>
-        </g>
-        <text x="363" y="132" font-family="IBM Plex Sans KR, sans-serif" font-size="18"
-              font-weight="700" fill="#14171A">모의 예측</text>
-        <g>
-          <circle cx="670" cy="70" r="7" fill="none" stroke="#C9D3DA" stroke-width="2"></circle>
-          <circle cx="696" cy="70" r="7" fill="#C8610C"></circle>
-          <circle cx="722" cy="70" r="7" fill="none" stroke="#C9D3DA" stroke-width="2"></circle>
-          <circle cx="748" cy="70" r="7" fill="none" stroke="#C9D3DA" stroke-width="2"></circle>
-          <circle cx="670" cy="96" r="7" fill="none" stroke="#C9D3DA" stroke-width="2"></circle>
-          <circle cx="696" cy="96" r="7" fill="none" stroke="#C9D3DA" stroke-width="2"></circle>
-          <circle cx="722" cy="96" r="7" fill="#C8610C"></circle>
-          <circle cx="748" cy="96" r="7" fill="none" stroke="#C9D3DA" stroke-width="2"></circle>
-        </g>
-        <text x="666" y="132" font-family="IBM Plex Sans KR, sans-serif" font-size="18"
-              font-weight="700" fill="#14171A">후보 선별</text>
-        <g stroke="#15658F" stroke-width="2.4" fill="none" stroke-linecap="round"
-           stroke-linejoin="round">
-          <path d="M268 94 L329 94 M320 87 L329 94 L320 101"></path>
-          <path d="M571 94 L632 94 M623 87 L632 94 L623 101"></path>
-          <path d="M753 148 L753 212 Q753 240 725 240 L175 240 Q147 240 147 212 L147 162"></path>
-          <path d="M140 171 L147 162 L154 171"></path>
-        </g>
-        <rect x="286" y="222" width="328" height="30" rx="4" fill="#F2F7FA"></rect>
-        <text x="450" y="243" text-anchor="middle" font-family="IBM Plex Mono, monospace"
-              font-size="13.5" font-weight="600" letter-spacing="0.6"
-              fill="#15658F">실제 계산 결과를 다시 데이터셋으로</text>
-        <text x="450" y="286" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif"
-              font-size="14" fill="#656D76">계산이 쌓일수록 예측이 가리키는 범위가 좁아집니다</text>
-      </svg>
 
       <div class="simwrap">
         <button type="button" class="simtoggle" id="sim-open"
@@ -485,15 +425,6 @@
               <div class="tile"><span class="lab">인장강도</span>
                 <span class="val" id="a-sp">—</span><span class="unit">MPa</span>
                 <span class="sub" id="a-spsd"></span></div>
-              <div class="tile"><span class="lab">밀도</span>
-                <span class="val none">—</span><span class="unit">g/cm³</span>
-                <span class="sub">벌크 계산에서 산출</span></div>
-              <div class="tile"><span class="lab">점도</span>
-                <span class="val none">—</span><span class="unit">mPa·s</span>
-                <span class="sub">벌크 계산에서 산출</span></div>
-              <div class="tile"><span class="lab">탄성계수</span>
-                <span class="val none">—</span><span class="unit">GPa</span>
-                <span class="sub">벌크 계산에서 산출</span></div>
               <div class="tile mode"><span class="lab">파괴 모드</span>
                 <span class="val" id="a-mode">—</span>
                 <span class="sub" id="a-n"></span></div>
