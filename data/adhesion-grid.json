@@ -1,0 +1,877 @@
+{
+ "schema": 1,
+ "generated": {
+  "source": "an160_ext060_wos_delta_20260919",
+  "aggregated_on": "2026-12-15",
+  "method": "조합별 반복 평균 ± 표준편차, 파괴 모드는 최빈값"
+ },
+ "fixed": {
+  "binder": "비노화 바인더",
+  "geometry": "결정 1장 + 바인더",
+  "load": "인장",
+  "strain": "공칭 변형률 0.60까지"
+ },
+ "axes": {
+  "mineral": [
+   {
+    "key": "SiO2",
+    "ko": "SiO₂",
+    "en": "Silica"
+   },
+   {
+    "key": "Al2O3",
+    "ko": "Al₂O₃",
+    "en": "Alumina"
+   },
+   {
+    "key": "Fe2O3",
+    "ko": "Fe₂O₃",
+    "en": "Hematite"
+   }
+  ],
+  "hyd": [
+   {
+    "key": "dry",
+    "ko": "건조 표면",
+    "en": "As-cut"
+   },
+   {
+    "key": "OH",
+    "ko": "수산화 표면",
+    "en": "Hydroxylated"
+   }
+  ],
+  "T": [
+   253,
+   273,
+   293,
+   313,
+   333
+  ],
+  "rate": [
+   {
+    "key": "tr1",
+    "ko": "10⁸ s⁻¹",
+    "en": "1e8 /s"
+   },
+   {
+    "key": "tr2",
+    "ko": "10⁹ s⁻¹",
+    "en": "1e9 /s"
+   },
+   {
+    "key": "tr3",
+    "ko": "10¹⁰ s⁻¹",
+    "en": "1e10 /s"
+   }
+  ]
+ },
+ "modes": {
+  "adhesive": "계면 분리",
+  "thin_layer": "얇은 잔류층",
+  "cohesive": "내부 파괴"
+ },
+ "cells": {
+  "Al2O3|OH|253|tr3": {
+   "n": 9,
+   "wos": 213.3,
+   "wos_sd": 16.6,
+   "sp": 220.4,
+   "sp_sd": 10.4,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Al2O3|OH|253|tr1": {
+   "n": 9,
+   "wos": 161.9,
+   "wos_sd": 7.6,
+   "sp": 130.5,
+   "sp_sd": 10.5,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 7,
+    "thin_layer": 2
+   }
+  },
+  "Al2O3|OH|293|tr1": {
+   "n": 15,
+   "wos": 135.3,
+   "wos_sd": 13.5,
+   "sp": 115.3,
+   "sp_sd": 5.3,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 14,
+    "thin_layer": 1
+   }
+  },
+  "Al2O3|OH|333|tr1": {
+   "n": 9,
+   "wos": 103.3,
+   "wos_sd": 6.9,
+   "sp": 87.4,
+   "sp_sd": 3.5,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Fe2O3|OH|253|tr1": {
+   "n": 9,
+   "wos": 165.2,
+   "wos_sd": 6.4,
+   "sp": 142.3,
+   "sp_sd": 6.0,
+   "mode": "cohesive",
+   "mode_mix": {
+    "thin_layer": 3,
+    "cohesive": 5,
+    "adhesive": 1
+   }
+  },
+  "Fe2O3|OH|293|tr1": {
+   "n": 15,
+   "wos": 137.3,
+   "wos_sd": 9.2,
+   "sp": 114.0,
+   "sp_sd": 5.4,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 10,
+    "thin_layer": 5
+   }
+  },
+  "Fe2O3|OH|333|tr1": {
+   "n": 9,
+   "wos": 108.0,
+   "wos_sd": 7.1,
+   "sp": 85.6,
+   "sp_sd": 5.1,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "SiO2|OH|253|tr1": {
+   "n": 9,
+   "wos": 89.9,
+   "wos_sd": 9.1,
+   "sp": 109.4,
+   "sp_sd": 6.8,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 9
+   }
+  },
+  "SiO2|OH|293|tr1": {
+   "n": 15,
+   "wos": 97.9,
+   "wos_sd": 16.0,
+   "sp": 94.4,
+   "sp_sd": 8.8,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 15
+   }
+  },
+  "SiO2|OH|333|tr1": {
+   "n": 9,
+   "wos": 88.4,
+   "wos_sd": 11.8,
+   "sp": 77.6,
+   "sp_sd": 5.1,
+   "mode": "adhesive",
+   "mode_mix": {
+    "thin_layer": 1,
+    "adhesive": 8
+   }
+  },
+  "Fe2O3|OH|273|tr1": {
+   "n": 3,
+   "wos": 155.5,
+   "wos_sd": 11.1,
+   "sp": 134.4,
+   "sp_sd": 5.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|273|tr1": {
+   "n": 3,
+   "wos": 160.0,
+   "wos_sd": 8.5,
+   "sp": 127.4,
+   "sp_sd": 3.6,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|313|tr1": {
+   "n": 3,
+   "wos": 112.3,
+   "wos_sd": 7.8,
+   "sp": 101.2,
+   "sp_sd": 0.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "SiO2|OH|273|tr1": {
+   "n": 3,
+   "wos": 96.6,
+   "wos_sd": 7.6,
+   "sp": 103.4,
+   "sp_sd": 7.8,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 3
+   }
+  },
+  "SiO2|OH|313|tr1": {
+   "n": 3,
+   "wos": 101.2,
+   "wos_sd": 8.5,
+   "sp": 92.7,
+   "sp_sd": 1.1,
+   "mode": "adhesive",
+   "mode_mix": {
+    "cohesive": 1,
+    "adhesive": 2
+   }
+  },
+  "Fe2O3|OH|313|tr1": {
+   "n": 3,
+   "wos": 120.2,
+   "wos_sd": 7.0,
+   "sp": 105.4,
+   "sp_sd": 4.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|253|tr2": {
+   "n": 9,
+   "wos": 189.0,
+   "wos_sd": 21.2,
+   "sp": 157.1,
+   "sp_sd": 5.7,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 8,
+    "thin_layer": 1
+   }
+  },
+  "Al2O3|OH|293|tr2": {
+   "n": 15,
+   "wos": 157.7,
+   "wos_sd": 8.8,
+   "sp": 144.1,
+   "sp_sd": 5.1,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 15
+   }
+  },
+  "Al2O3|OH|333|tr2": {
+   "n": 9,
+   "wos": 138.5,
+   "wos_sd": 16.6,
+   "sp": 116.9,
+   "sp_sd": 9.5,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Fe2O3|OH|253|tr2": {
+   "n": 9,
+   "wos": 182.5,
+   "wos_sd": 11.8,
+   "sp": 178.0,
+   "sp_sd": 5.4,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 4,
+    "adhesive": 3,
+    "thin_layer": 2
+   }
+  },
+  "Fe2O3|OH|293|tr2": {
+   "n": 15,
+   "wos": 166.8,
+   "wos_sd": 15.3,
+   "sp": 145.4,
+   "sp_sd": 5.3,
+   "mode": "cohesive",
+   "mode_mix": {
+    "thin_layer": 4,
+    "adhesive": 1,
+    "cohesive": 10
+   }
+  },
+  "Fe2O3|OH|333|tr2": {
+   "n": 9,
+   "wos": 145.8,
+   "wos_sd": 12.6,
+   "sp": 112.4,
+   "sp_sd": 4.6,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 7,
+    "thin_layer": 2
+   }
+  },
+  "SiO2|OH|253|tr2": {
+   "n": 9,
+   "wos": 90.2,
+   "wos_sd": 6.1,
+   "sp": 136.1,
+   "sp_sd": 4.6,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 9
+   }
+  },
+  "SiO2|OH|293|tr2": {
+   "n": 15,
+   "wos": 95.4,
+   "wos_sd": 11.4,
+   "sp": 123.8,
+   "sp_sd": 10.3,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 15
+   }
+  },
+  "SiO2|OH|333|tr2": {
+   "n": 9,
+   "wos": 100.9,
+   "wos_sd": 13.0,
+   "sp": 108.3,
+   "sp_sd": 7.7,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 9
+   }
+  },
+  "Fe2O3|OH|273|tr2": {
+   "n": 3,
+   "wos": 179.8,
+   "wos_sd": 8.0,
+   "sp": 161.8,
+   "sp_sd": 5.4,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|273|tr2": {
+   "n": 3,
+   "wos": 172.9,
+   "wos_sd": 16.5,
+   "sp": 163.0,
+   "sp_sd": 0.9,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|313|tr2": {
+   "n": 3,
+   "wos": 141.8,
+   "wos_sd": 9.4,
+   "sp": 129.7,
+   "sp_sd": 0.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "SiO2|OH|273|tr2": {
+   "n": 3,
+   "wos": 91.2,
+   "wos_sd": 12.8,
+   "sp": 119.2,
+   "sp_sd": 8.8,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 3
+   }
+  },
+  "SiO2|OH|313|tr2": {
+   "n": 3,
+   "wos": 88.1,
+   "wos_sd": 5.6,
+   "sp": 124.8,
+   "sp_sd": 10.2,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 3
+   }
+  },
+  "Fe2O3|OH|313|tr2": {
+   "n": 3,
+   "wos": 166.7,
+   "wos_sd": 7.9,
+   "sp": 133.7,
+   "sp_sd": 5.2,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|293|tr3": {
+   "n": 15,
+   "wos": 197.8,
+   "wos_sd": 15.7,
+   "sp": 198.8,
+   "sp_sd": 7.7,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 15
+   }
+  },
+  "Al2O3|OH|333|tr3": {
+   "n": 9,
+   "wos": 178.2,
+   "wos_sd": 14.7,
+   "sp": 170.0,
+   "sp_sd": 8.1,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Fe2O3|OH|253|tr3": {
+   "n": 9,
+   "wos": 216.2,
+   "wos_sd": 16.6,
+   "sp": 244.3,
+   "sp_sd": 7.9,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 8,
+    "thin_layer": 1
+   }
+  },
+  "Fe2O3|OH|293|tr3": {
+   "n": 15,
+   "wos": 222.1,
+   "wos_sd": 26.1,
+   "sp": 204.6,
+   "sp_sd": 7.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 15
+   }
+  },
+  "Fe2O3|OH|333|tr3": {
+   "n": 9,
+   "wos": 203.2,
+   "wos_sd": 19.2,
+   "sp": 169.6,
+   "sp_sd": 7.3,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "SiO2|OH|253|tr3": {
+   "n": 9,
+   "wos": 112.0,
+   "wos_sd": 9.4,
+   "sp": 197.3,
+   "sp_sd": 7.6,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 9
+   }
+  },
+  "SiO2|OH|293|tr3": {
+   "n": 15,
+   "wos": 117.3,
+   "wos_sd": 12.5,
+   "sp": 186.4,
+   "sp_sd": 12.4,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 15
+   }
+  },
+  "SiO2|OH|333|tr3": {
+   "n": 9,
+   "wos": 136.8,
+   "wos_sd": 23.3,
+   "sp": 161.2,
+   "sp_sd": 6.4,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 9
+   }
+  },
+  "Fe2O3|OH|273|tr3": {
+   "n": 3,
+   "wos": 220.3,
+   "wos_sd": 18.8,
+   "sp": 222.5,
+   "sp_sd": 4.6,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|273|tr3": {
+   "n": 3,
+   "wos": 221.7,
+   "wos_sd": 11.9,
+   "sp": 220.9,
+   "sp_sd": 4.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|OH|313|tr3": {
+   "n": 3,
+   "wos": 185.6,
+   "wos_sd": 13.4,
+   "sp": 187.3,
+   "sp_sd": 8.7,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "SiO2|OH|273|tr3": {
+   "n": 3,
+   "wos": 93.1,
+   "wos_sd": 1.9,
+   "sp": 185.6,
+   "sp_sd": 4.7,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 3
+   }
+  },
+  "SiO2|OH|313|tr3": {
+   "n": 3,
+   "wos": 115.8,
+   "wos_sd": 8.0,
+   "sp": 175.5,
+   "sp_sd": 11.6,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 3
+   }
+  },
+  "Fe2O3|OH|313|tr3": {
+   "n": 3,
+   "wos": 203.8,
+   "wos_sd": 10.6,
+   "sp": 194.2,
+   "sp_sd": 7.4,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|dry|253|tr1": {
+   "n": 9,
+   "wos": 170.5,
+   "wos_sd": 9.6,
+   "sp": 139.8,
+   "sp_sd": 8.3,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Al2O3|dry|273|tr1": {
+   "n": 3,
+   "wos": 145.9,
+   "wos_sd": 4.9,
+   "sp": 134.3,
+   "sp_sd": 2.1,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|dry|293|tr1": {
+   "n": 14,
+   "wos": 132.1,
+   "wos_sd": 9.5,
+   "sp": 114.2,
+   "sp_sd": 5.5,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 14
+   }
+  },
+  "Al2O3|dry|313|tr1": {
+   "n": 3,
+   "wos": 111.2,
+   "wos_sd": 6.4,
+   "sp": 101.3,
+   "sp_sd": 3.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|dry|333|tr1": {
+   "n": 2,
+   "wos": 98.2,
+   "wos_sd": 6.5,
+   "sp": 83.6,
+   "sp_sd": 2.2,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 2
+   }
+  },
+  "Al2O3|dry|253|tr2": {
+   "n": 9,
+   "wos": 170.6,
+   "wos_sd": 18.1,
+   "sp": 167.2,
+   "sp_sd": 6.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Al2O3|dry|273|tr2": {
+   "n": 3,
+   "wos": 162.4,
+   "wos_sd": 6.2,
+   "sp": 160.4,
+   "sp_sd": 6.6,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|dry|293|tr2": {
+   "n": 15,
+   "wos": 151.2,
+   "wos_sd": 14.4,
+   "sp": 144.4,
+   "sp_sd": 4.5,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 15
+   }
+  },
+  "Al2O3|dry|313|tr2": {
+   "n": 3,
+   "wos": 146.0,
+   "wos_sd": 15.3,
+   "sp": 133.9,
+   "sp_sd": 4.8,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|dry|333|tr2": {
+   "n": 9,
+   "wos": 132.2,
+   "wos_sd": 13.4,
+   "sp": 113.2,
+   "sp_sd": 2.7,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Fe2O3|dry|253|tr2": {
+   "n": 9,
+   "wos": 178.8,
+   "wos_sd": 7.1,
+   "sp": 175.9,
+   "sp_sd": 3.0,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 7,
+    "thin_layer": 2
+   }
+  },
+  "Fe2O3|dry|273|tr2": {
+   "n": 3,
+   "wos": 187.8,
+   "wos_sd": 15.3,
+   "sp": 164.9,
+   "sp_sd": 1.6,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Fe2O3|dry|293|tr2": {
+   "n": 6,
+   "wos": 161.9,
+   "wos_sd": 14.0,
+   "sp": 150.6,
+   "sp_sd": 3.0,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 6
+   }
+  },
+  "Al2O3|dry|253|tr3": {
+   "n": 9,
+   "wos": 204.5,
+   "wos_sd": 22.7,
+   "sp": 224.3,
+   "sp_sd": 6.3,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 8,
+    "thin_layer": 1
+   }
+  },
+  "Al2O3|dry|273|tr3": {
+   "n": 3,
+   "wos": 204.9,
+   "wos_sd": 6.2,
+   "sp": 219.8,
+   "sp_sd": 2.5,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|dry|293|tr3": {
+   "n": 15,
+   "wos": 197.7,
+   "wos_sd": 23.0,
+   "sp": 198.8,
+   "sp_sd": 5.1,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 14,
+    "thin_layer": 1
+   }
+  },
+  "Al2O3|dry|313|tr3": {
+   "n": 3,
+   "wos": 204.3,
+   "wos_sd": 8.8,
+   "sp": 191.0,
+   "sp_sd": 2.9,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Al2O3|dry|333|tr3": {
+   "n": 9,
+   "wos": 186.6,
+   "wos_sd": 27.5,
+   "sp": 167.0,
+   "sp_sd": 7.7,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 9
+   }
+  },
+  "Fe2O3|dry|253|tr3": {
+   "n": 9,
+   "wos": 228.4,
+   "wos_sd": 19.1,
+   "sp": 238.9,
+   "sp_sd": 8.9,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 6,
+    "thin_layer": 3
+   }
+  },
+  "Fe2O3|dry|273|tr3": {
+   "n": 3,
+   "wos": 233.1,
+   "wos_sd": 13.1,
+   "sp": 218.1,
+   "sp_sd": 1.4,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Fe2O3|dry|293|tr3": {
+   "n": 15,
+   "wos": 220.1,
+   "wos_sd": 20.7,
+   "sp": 204.5,
+   "sp_sd": 5.9,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 14,
+    "thin_layer": 1
+   }
+  },
+  "Fe2O3|dry|313|tr3": {
+   "n": 3,
+   "wos": 202.6,
+   "wos_sd": 22.0,
+   "sp": 192.1,
+   "sp_sd": 2.4,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 3
+   }
+  },
+  "Fe2O3|dry|333|tr3": {
+   "n": 9,
+   "wos": 186.7,
+   "wos_sd": 32.0,
+   "sp": 169.7,
+   "sp_sd": 9.1,
+   "mode": "cohesive",
+   "mode_mix": {
+    "cohesive": 8,
+    "thin_layer": 1
+   }
+  },
+  "SiO2|dry|253|tr3": {
+   "n": 9,
+   "wos": 69.2,
+   "wos_sd": 6.3,
+   "sp": 190.0,
+   "sp_sd": 10.8,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 9
+   }
+  },
+  "SiO2|dry|273|tr3": {
+   "n": 3,
+   "wos": 78.9,
+   "wos_sd": 6.0,
+   "sp": 190.6,
+   "sp_sd": 9.9,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 3
+   }
+  },
+  "SiO2|dry|293|tr3": {
+   "n": 2,
+   "wos": 87.7,
+   "wos_sd": 5.0,
+   "sp": 191.1,
+   "sp_sd": 1.8,
+   "mode": "adhesive",
+   "mode_mix": {
+    "adhesive": 2
+   }
+  }
+ }
+}
