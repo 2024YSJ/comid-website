@@ -43,11 +43,13 @@ h2{font-size:clamp(28px,2.9vw,40px); line-height:1.2}
 .btn svg{flex:none}
 
 header{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.95);
-  backdrop-filter:saturate(1.4) blur(8px); border-bottom:1px solid var(--line)}
+  backdrop-filter:saturate(1.4) blur(8px);
+  border-bottom:1px solid transparent; transition:border-color .15s ease}
+header.scrolled{border-bottom-color:var(--line)}
 .hd{display:flex; align-items:center; gap:18px; min-height:68px}
 .logo{display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit; flex:none}
 .logo .nm{font-weight:700; font-size:17.5px; letter-spacing:-.02em}
-.hd nav{margin-left:auto; display:none; gap:14px; font-size:14.5px}
+.hd nav{margin-left:auto; display:none; gap:20px; font-size:15.5px}
 .hd nav a{text-decoration:none; color:var(--ink2)}
 .hd nav a:hover{color:var(--warm-ink)}
 @media (min-width:1080px){ .hd nav{display:flex} }
@@ -56,7 +58,11 @@ header{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.95);
 .lang button{font:600 13px/1 var(--f); padding:9px 11px; border:0;
   background:var(--bg); color:var(--cool); cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--cool); color:#FFFFFF}
-.hd .btn{margin-left:auto}
+/* 헤더 문의 — 테두리형. 채운 주황은 히어로와 맨 아래 문의에만 쓴다 */
+.hd .btn{margin-left:auto; background:transparent; color:var(--warm-ink);
+  border:1.4px solid #E8CBAA; border-radius:6px;
+  font-size:15px; font-weight:600; padding:7px 26px; letter-spacing:-.01em}
+.hd .btn:hover{background:var(--warm-bg); border-color:var(--warm)}
 @media (min-width:1080px){ .lang{margin-left:12px} .hd .btn{margin-left:0} }
 /* 내비가 숨는 폭에서는 .hd .btn 의 margin-left:auto 가 버튼을 오른쪽으로 민다 */
 

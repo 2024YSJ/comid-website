@@ -201,3 +201,17 @@
     var n = $("a-note"); if (n) n.textContent = "데이터를 불러오지 못했습니다.";
   });
 })();
+
+/* 헤더 구분선은 스크롤했을 때만 보인다 */
+(function () {
+  "use strict";
+  var hd = document.querySelector("header");
+  if (!hd) return;
+  var on = false;
+  function sync() {
+    var want = window.scrollY > 4;
+    if (want !== on) { on = want; hd.classList.toggle("scrolled", on); }
+  }
+  sync();
+  window.addEventListener("scroll", sync, { passive: true });
+})();
