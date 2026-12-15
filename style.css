@@ -179,7 +179,7 @@ section{padding-block:var(--sec)}
 /* ── 운영 원칙 · 역할 분담 ─────────────────────────── */
 .ops{display:grid; gap:12px; margin-top:34px; grid-template-columns:1fr; text-align:left;
   max-width:880px; margin-left:auto; margin-right:auto}
-@media (min-width:860px){ .ops{grid-template-columns:repeat(3,1fr); gap:24px} }
+@media (min-width:720px){ .ops{grid-template-columns:1fr 1fr; gap:24px 32px} }
 .ops li{font-size:14.5px; color:var(--ink2); border-top:2px solid var(--cool);
   padding-top:12px}
 .ops b{display:block; font-size:15.5px; color:var(--ink); margin-bottom:4px}
