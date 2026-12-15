@@ -299,22 +299,12 @@ main > section + section{border-top:1px solid var(--line)}
   font-size:15.5px; color:var(--ink2); max-width:66ch}
 .aside b{color:var(--ink)}
 
-/* 소재 자체 물성 — 이름만 */
-.props{display:grid; margin-top:40px; grid-template-columns:1fr;
-  border:1px solid var(--line); border-radius:8px; overflow:hidden}
-@media (min-width:640px){ .props{grid-template-columns:1fr 1fr} }
-@media (min-width:1060px){ .props{grid-template-columns:repeat(4,1fr)} }
+/* 소재 자체 물성 — 이름만. 앞 섹션의 "추가 산출물" 판과 겹치지 않게 줄 목록으로 */
+.props{display:grid; gap:0 40px; margin-top:36px; grid-template-columns:1fr;
+  border-top:1px solid var(--line)}
+@media (min-width:720px){ .props{grid-template-columns:1fr 1fr} }
 .props li{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center;
-  padding:22px 24px; border-top:1px solid var(--line)}
-.props li:first-child{border-top:0}
-@media (min-width:640px){
-  .props li:nth-child(-n+2){border-top:0}
-  .props li:nth-child(2n){border-left:1px solid var(--line)}
-}
-@media (min-width:1060px){
-  .props li{border-top:0; border-left:1px solid var(--line)}
-  .props li:first-child{border-left:0}
-}
+  padding:18px 0; border-bottom:1px solid var(--line)}
 .props h3{font-size:17.5px}
 
 /* 2×2 특징 */
