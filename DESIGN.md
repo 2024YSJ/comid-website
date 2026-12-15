@@ -91,9 +91,13 @@ Stripe h1 `ls -0.96` · 토스 h2 `ls -0.96` — 모던한 화면은 예외 없�
 - 격자는 `gap`으로 띄운다. 요소별 `margin`으로 간격을 만들지 않는다.
 - 고정 헤더 때문에 `section[id] { scroll-margin-top: 84px }`를 유지한다.
 - **섹션 스냅**: 960px 이상·높이 640px 이상에서만 켠다. 각 섹션은 최소
-  `calc(100vh - 69px)` 높이에 내용을 세로 가운데로 둔다. 강도는 반드시
-  **`proximity`** — 방법(S5)처럼 한 화면을 넘는 섹션이 있어 `mandatory` 로
-  바꾸면 그 섹션 가운데에 머물 수 없다. `prefers-reduced-motion` 에서는 끈다.
+  `calc(100vh - 69px)` 높이에 내용을 세로 가운데로 둔다.
+  세기는 **app.js 가 잰다** — 모든 섹션이 한 화면에 들어오면 `mandatory`,
+  하나라도 넘으면 `proximity`. 넘는 섹션에 `mandatory` 를 걸면 그 가운데에서
+  손을 떼는 순간 튕겨 내용을 볼 수 없다. CSS 기본값은 `proximity`(JS 꺼짐 대비),
+  `prefers-reduced-motion` 에서는 끈다.
+- 그래서 **새 내용을 넣을 때 섹션이 한 화면을 넘지 않게** 유지한다. 넘기면
+  그 화면에서 스냅이 조용히 약해진다.
 
 ---
 

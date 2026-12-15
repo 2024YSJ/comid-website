@@ -215,3 +215,26 @@
   sync();
   window.addEventListener("scroll", sync, { passive: true });
 })();
+
+/* 섹션 스냅 세기 — 모든 섹션이 한 화면에 들어올 때만 완전히 건다.
+   한 섹션이라도 화면보다 길면 proximity 로 둔다. mandatory 면 그 섹션
+   가운데에서 손을 떼는 순간 위아래로 튕겨 내용을 볼 수 없다. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var head = document.querySelector("header");
+  var on = window.matchMedia("(min-width:960px) and (min-height:640px)");
+  var calm = window.matchMedia("(prefers-reduced-motion:reduce)");
+  var secs = document.querySelectorAll("main > section");
+  if (!head || !secs.length) return;
+  function sync() {
+    if (!on.matches || calm.matches) { root.style.scrollSnapType = ""; return; }
+    var avail = window.innerHeight - head.offsetHeight;
+    var fits = Array.prototype.every.call(secs, function (s) {
+      return s.offsetHeight <= avail + 2;
+    });
+    root.style.scrollSnapType = fits ? "y mandatory" : "y proximity";
+  }
+  sync();
+  window.addEventListener("resize", sync, { passive: true });
+})();

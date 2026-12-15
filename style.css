@@ -105,7 +105,7 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 .crop img,.crop video{position:absolute; top:0; left:0; width:172.5%; height:auto;
   max-width:none; display:block; background:#FFFFFF}
 
-.scene1{margin:44px 0 0; max-width:860px; border:1px solid var(--line); border-radius:8px;
+.scene1{margin:0; max-width:760px; border:1px solid var(--line); border-radius:8px;
   overflow:hidden; background:#FFFFFF}
 .scene1 .crop{position:relative; width:100%; aspect-ratio:865/540; overflow:hidden}
 .scene1 figcaption{font-size:13px; color:var(--mute); padding:11px 14px;
@@ -129,6 +129,8 @@ section{padding-block:var(--sec)}
     min-height:calc(100vh - 69px);
     display:flex; flex-direction:column; justify-content:center}
 }
+/* 세기(proximity ↔ mandatory)는 app.js 가 정한다 — 모든 섹션이 한 화면에
+   들어올 때만 완전히 건다. 자바스크립트가 꺼져 있으면 proximity 로 남는다. */
 @media (prefers-reduced-motion:reduce){ html{scroll-snap-type:none} }
 /* 섹션은 전부 흰 바탕이다. 구분은 여백과 제목이 한다 (--tint 는 타일
    같은 작은 면에만 쓴다). */
@@ -138,7 +140,7 @@ main > section + section{border-top:1px solid var(--line)}
 .compose .lede{margin-bottom:36px}
 
 /* 평가 항목 3×3 */
-.mods{display:grid; gap:34px 36px; margin-top:44px; grid-template-columns:1fr}
+.mods{display:grid; gap:30px 36px; margin-top:36px; grid-template-columns:1fr}
 @media (min-width:640px){ .mods{grid-template-columns:1fr 1fr} }
 @media (min-width:1060px){ .mods{grid-template-columns:repeat(4,1fr)} }
 .mods li{border-top:1px solid var(--line); padding-top:18px;
@@ -151,10 +153,10 @@ main > section + section{border-top:1px solid var(--line)}
   letter-spacing:.08em; color:var(--warm-ink); margin-bottom:4px}
 
 /* 조건 축 — 주력 네 항목보다 한 단 낮게 */
-.axes{margin-top:22px; background:var(--bg); border:1px solid var(--line);
-  border-radius:8px; padding:20px 22px}
+.axes{margin-top:18px; background:var(--bg); border:1px solid var(--line);
+  border-radius:8px; padding:16px 20px}
 .axes > h3{font-family:var(--m); font-size:12px; font-weight:600; letter-spacing:.09em;
-  text-transform:uppercase; color:var(--mute); margin-bottom:16px}
+  text-transform:uppercase; color:var(--mute); margin-bottom:13px}
 .axes ul{display:grid; gap:16px 32px; grid-template-columns:1fr}
 @media (min-width:640px){ .axes ul{grid-template-columns:1fr 1fr} }
 @media (min-width:1060px){ .axes ul{grid-template-columns:repeat(4,1fr)} }
@@ -307,7 +309,7 @@ main > section + section{border-top:1px solid var(--line)}
 .todo p{font-size:15px; color:var(--ink2)}
 .mods a{font-size:14px; font-weight:600; text-decoration:none}
 .mods a:hover{text-decoration:underline}
-.aside{margin-top:30px; padding-top:22px; border-top:1px solid var(--line);
+.aside{margin-top:24px; padding-top:18px; border-top:1px solid var(--line);
   font-size:15.5px; color:var(--ink2); max-width:66ch}
 .aside b{color:var(--ink)}
 
@@ -321,7 +323,7 @@ main > section + section{border-top:1px solid var(--line)}
 .props p{font-size:15px; color:var(--ink2)}
 
 /* 2×2 특징 */
-.feat{display:grid; gap:30px 36px; margin-top:44px; grid-template-columns:1fr}
+.feat{display:grid; gap:28px 36px; margin-top:36px; grid-template-columns:1fr}
 @media (min-width:640px){ .feat{grid-template-columns:1fr 1fr} }
 @media (min-width:1060px){ .feat{grid-template-columns:repeat(4,1fr)} }
 .feat h3{font-size:18px; color:var(--cool); margin-bottom:8px}
@@ -330,13 +332,18 @@ main > section + section{border-top:1px solid var(--line)}
   font-family:var(--m); font-size:13px; font-weight:600; vertical-align:2px}
 
 /* 다룰 수 있는 범위 */
-.range{display:grid; gap:0 36px; margin:44px 0 0; grid-template-columns:1fr;
+.range{display:grid; gap:0 32px; margin:0; grid-template-columns:1fr;
   border-top:1px solid var(--line)}
 @media (min-width:640px){ .range{grid-template-columns:1fr 1fr} }
 @media (min-width:1060px){
-  .range{grid-template-columns:repeat(4,1fr)}
+  .range{grid-template-columns:1fr 1fr}
   .range > div:last-child{grid-column:1 / -1}
 }
+
+/* 조건 범위와 계산 장면을 나란히 — 섹션이 한 화면에 들어오게 */
+.howrow{display:grid; gap:32px; grid-template-columns:1fr; align-items:start;
+  margin-top:36px}
+@media (min-width:1060px){ .howrow{grid-template-columns:0.9fr 1.1fr; gap:48px} }
 .range > div{padding:16px 0; border-bottom:1px solid var(--line)}
 .range dt{font-family:var(--m); font-size:12px; font-weight:600; letter-spacing:.08em;
   text-transform:uppercase; color:var(--mute); margin-bottom:7px}
