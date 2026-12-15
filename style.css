@@ -303,6 +303,18 @@ section{padding-block:var(--sec)}
 .feat{display:grid; gap:32px 48px; margin-top:44px; grid-template-columns:1fr}
 @media (min-width:640px){ .feat{grid-template-columns:1fr 1fr} }
 .feat h3{font-size:18px; color:var(--cool); margin-bottom:8px}
+.feat h3 .n{display:inline-grid; place-items:center; width:26px; height:26px;
+  margin-right:10px; border-radius:50%; background:var(--cool-bg); color:var(--cool);
+  font-family:var(--m); font-size:13px; font-weight:600; vertical-align:2px}
+
+/* 다룰 수 있는 범위 */
+.range{display:grid; gap:0; margin:40px 0 0; max-width:760px}
+.range > div{display:grid; grid-template-columns:76px 1fr; gap:16px;
+  padding:13px 0; border-top:1px solid var(--line)}
+.range > div:last-child{border-bottom:1px solid var(--line)}
+.range dt{font-family:var(--m); font-size:12.5px; font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--mute); padding-top:2px}
+.range dd{margin:0; font-size:15.5px; color:var(--ink2)}
 .feat p{font-size:15.5px; color:var(--ink2)}
 
 /* 계면 쌍 */
