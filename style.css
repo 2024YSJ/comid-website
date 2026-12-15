@@ -185,18 +185,6 @@ section{padding-block:var(--sec)}
   padding-top:12px}
 .ops b{display:block; font-size:15.5px; color:var(--ink); margin-bottom:4px}
 
-.roles{display:grid; gap:16px; margin-top:40px; grid-template-columns:1fr}
-@media (min-width:720px){ .roles{grid-template-columns:repeat(3,1fr)} }
-.roles li{border:1px solid var(--line); border-radius:6px; padding:18px 20px;
-  background:var(--bg)}
-.roles li.hot{background:var(--warm-bg); border-color:#EBD3B4}
-.roles li.dark{background:var(--ink); border-color:var(--ink)}
-.roles li.dark .rk{color:#F6C999}
-.roles li.dark p{color:#D8D2CA}
-.rk{display:block; font-size:16px; font-weight:700; margin-bottom:9px}
-.roles li.hot .rk{color:var(--warm-ink)}
-.roles p{font-size:14.5px; color:var(--ink2); line-height:1.75}
-
 /* ── 문의 ───────────────────────────────────────── */
 .contact{background:var(--bg)}
 .cbox{display:grid; gap:28px; grid-template-columns:1fr; align-items:center}
