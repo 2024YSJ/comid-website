@@ -211,6 +211,11 @@ section{padding-block:var(--sec)}
   color:var(--warm-ink); font-family:var(--m); font-size:13px; font-weight:600;
   display:grid; place-items:center; flex:none}
 .vsteps h3{font-size:17px; margin-bottom:5px}
+.vsteps .st{display:inline-block; font-family:var(--m); font-size:10.5px; font-weight:600;
+  letter-spacing:.07em; color:var(--mute); background:var(--bg);
+  border:1px solid var(--line); border-radius:3px; padding:2px 6px; vertical-align:3px;
+  margin-left:4px}
+.vsteps .st.on{color:var(--warm-ink); background:var(--warm-bg); border-color:#F0D9BC}
 .vsteps p{font-size:15px; color:var(--ink2)}
 
 /* ── 인터랙션 패널 ───────────────────────────────── */
