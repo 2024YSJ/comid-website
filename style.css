@@ -201,15 +201,6 @@ main > section + section{border-top:1px solid var(--line)}
 .io b{color:var(--ink); font-weight:600}
 
 /* ── 운영 원칙 · 역할 분담 ─────────────────────────── */
-.ops{display:grid; gap:24px 32px; margin-top:44px; grid-template-columns:1fr}
-@media (min-width:720px){ .ops{grid-template-columns:1fr 1fr} }
-@media (min-width:1060px){ .ops{grid-template-columns:repeat(4,1fr); gap:0}
-  .ops li{padding-right:32px} }
-.ops li{font-size:15px; color:var(--ink2); border-top:1px solid var(--line);
-  padding-top:16px}
-.ops b{display:block; font-size:16px; color:var(--ink); margin-bottom:6px;
-  letter-spacing:-.02em}
-
 /* ── 문의 ───────────────────────────────────────── */
 .contact{background:var(--bg)}
 .cbox{display:grid; gap:28px; grid-template-columns:1fr; align-items:center}
