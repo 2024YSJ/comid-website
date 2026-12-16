@@ -110,7 +110,7 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 .heroart figcaption b{color:var(--ink2); font-weight:600}
 
 /* 히어로 그림은 이미 틀에 맞게 잘라 두었다 — 늘리거나 밀지 않는다 */
-.crop{position:relative; width:100%; aspect-ratio:1500/826; overflow:hidden; background:#fff}
+.crop{position:relative; width:100%; aspect-ratio:854/534; overflow:hidden; background:#fff}
 .crop img,.crop video{position:absolute; top:0; left:0; width:100%; height:auto;
   max-width:none; display:block; background:#FFFFFF}
 /* S5 영상은 원본 1492x600 중 렌더 영역(865x540)만 보이게 — 수치가 박힌 그래프·라벨 제외 */
