@@ -27,6 +27,11 @@ a{color:var(--cool)}
 .eyebrow{font-family:var(--m); font-size:12.5px; font-weight:600; letter-spacing:.1em;
   text-transform:uppercase; color:var(--cool); margin-bottom:12px}
 .eyebrow.warm{color:var(--warm-ink)}
+/* 히어로 머리 두 줄 — 한글 뜻이 위, 영문 풀이가 아래. 풀이 안의 COMID 철자만 포인트색. */
+.eyebrow.ko{font-family:var(--f); font-size:14.5px; font-weight:600;
+  letter-spacing:-.01em; color:var(--ink); margin-bottom:5px}
+.eyebrow.acr{color:var(--mute); margin-bottom:14px}
+.eyebrow.acr b{font-weight:600; color:var(--warm-ink)}
 h2{font-size:clamp(28px,2.9vw,40px); line-height:1.2}
 .lede{font-size:19px; color:var(--ink2); max-width:70ch; margin-top:18px}
 .cap{font-size:13.5px; color:var(--mute)}
@@ -40,6 +45,10 @@ h2{font-size:clamp(28px,2.9vw,40px); line-height:1.2}
   background:var(--warm); color:#fff; border-radius:6px; padding:11px 34px}
 .btn:hover{background:#B25708}
 .btn.sm{font-size:16.5px; padding:10px 18px}
+/* 부 CTA — 같은 높이의 테두리형. 문의 버튼과 경쟁하지 않는다. */
+.btn.alt{background:transparent; color:var(--warm-ink);
+  border:1.4px solid #E8CBAA; padding:9.6px 28px}
+.btn.alt:hover{background:var(--warm-bg); border-color:var(--warm)}
 .btn svg{flex:none}
 
 header{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.95);
@@ -88,7 +97,7 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
 }
 .hero h1{font-size:clamp(32px,3.8vw,50px); line-height:1.14}
 .hero .sub{margin-top:18px; font-size:19.5px; color:var(--ink2); max-width:46ch}
-.hero .act{margin-top:30px}
+.hero .act{margin-top:30px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 .hero .act .side{font-size:14.5px; color:var(--mute)}
 
 .heroart{margin:0; background:#FFFFFF; border:1px solid var(--line); border-radius:8px;
@@ -100,14 +109,16 @@ html[data-ui="ko"] [data-l="en"]{display:none!important}
   border-top:1px solid var(--line); display:flex; gap:20px; flex-wrap:wrap}
 .heroart figcaption b{color:var(--ink2); font-weight:600}
 
-/* 원본 1492x600 중 분자 렌더 영역(865x540)만 보이게 — 수치가 박힌 그래프·라벨 제외 */
-.crop{position:relative; width:100%; aspect-ratio:865/540; overflow:hidden; background:#fff}
-.crop img,.crop video{position:absolute; top:0; left:0; width:172.5%; height:auto;
+/* 히어로 그림은 이미 틀에 맞게 잘라 두었다 — 늘리거나 밀지 않는다 */
+.crop{position:relative; width:100%; aspect-ratio:1500/826; overflow:hidden; background:#fff}
+.crop img,.crop video{position:absolute; top:0; left:0; width:100%; height:auto;
   max-width:none; display:block; background:#FFFFFF}
+/* S5 영상은 원본 1492x600 중 렌더 영역(865x540)만 보이게 — 수치가 박힌 그래프·라벨 제외 */
+.scene1 .crop{aspect-ratio:865/540}
+.scene1 .crop video,.scene1 .crop img{width:172.5%}
 
 .scene1{margin:0; max-width:760px; border:1px solid var(--line); border-radius:8px;
   overflow:hidden; background:#FFFFFF}
-.scene1 .crop{position:relative; width:100%; aspect-ratio:865/540; overflow:hidden}
 .scene1 figcaption{font-size:13px; color:var(--mute); padding:11px 14px;
   border-top:1px solid var(--line)}
 .scene1 figcaption b{color:var(--ink2); font-weight:600}
