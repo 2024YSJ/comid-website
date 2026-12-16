@@ -232,6 +232,23 @@ main > section + section{border-top:1px solid var(--line)}
 .cside{display:grid; gap:14px; justify-items:start}
 .cside .mail{margin-top:0}
 
+/* 지금까지 한 일 — 규모·재현성·일치도 */
+.facts{display:grid; gap:22px 36px; margin-top:36px; grid-template-columns:1fr;
+  border-top:1px solid var(--line); padding-top:22px}
+@media (min-width:720px){ .facts{grid-template-columns:repeat(3,1fr)} }
+.facts b{display:block; font-family:var(--m); font-size:34px; font-weight:600;
+  letter-spacing:-.03em; color:var(--cool); line-height:1.1}
+.facts b i{font-style:normal; font-size:21px; margin-left:2px}
+.facts span{display:block; margin-top:7px; font-size:14.5px; color:var(--ink2)}
+
+/* 지금은 사람이 하는 일 — 실물 공정 사진 */
+.prep{margin:30px 0 42px}
+.prep ul{display:grid; gap:8px; grid-template-columns:repeat(3,1fr)}
+@media (min-width:720px){ .prep ul{grid-template-columns:repeat(6,1fr)} }
+.prep img{width:100%; height:92px; object-fit:cover; display:block;
+  border-radius:6px; background:var(--tint)}
+.prep figcaption{margin-top:11px; font-size:13.5px; color:var(--mute)}
+
 /* ── 장기 목표 ───────────────────────────────────── */
 .vgrid{display:grid; gap:34px; margin-top:44px; grid-template-columns:1fr}
 @media (min-width:960px){ .vgrid{grid-template-columns:0.9fr 1.1fr; gap:48px;
