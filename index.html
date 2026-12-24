@@ -567,24 +567,51 @@
 
   <!-- 문의 -->
   <section id="contact" class="contact">
-    <div class="wrap cbox">
-      <div>
-        <h2>계산을 맡기시려면</h2>
-        <p class="lede">다음 주소로 아래 정보를 포함해 문의 주시면 계산 범위 및 일정을
-          포함한 계획을 회신 드립니다.</p>
-        <ul class="cask">
-          <li>맞닿는 두 소재</li>
-          <li>알고 싶은 물성</li>
-          <li>온도·수분 등 사용 조건</li>
-          <li>희망 일정</li>
-        </ul>
-      </div>
-      <div class="cside">
-        <div class="mail"><span class="slot">주소 미정</span></div>
-        <a class="btn" href="#contact">
-          문의
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4.500Q1 3 2.500 3H15.500Q17 3 17 4.500L9 10Z" fill="#fff"/><path d="M1 6.700L9 12.200L17 6.700V13.500Q17 15 15.500 15H2.500Q1 15 1 13.500Z" fill="#fff"/></svg>
-        </a>
+    <div class="wrap">
+      <h2>계산을 맡기시려면</h2>
+      <p class="lede">맞닿는 두 소재와 알고 싶은 물성을 알려 주시면 계산 계획을 회신해 드립니다.</p>
+
+      <ol class="flow">
+        <li>
+          <span class="mark">1</span>
+          <div><h3>문의</h3>
+            <p>아래 네 항목을 적어 메일로 보내 주세요.</p></div>
+        </li>
+        <li>
+          <span class="mark">2</span>
+          <div><h3>범위 협의</h3>
+            <p>소재와 조건을 함께 확인하고 계산할 항목을 정합니다.</p></div>
+        </li>
+        <li>
+          <span class="mark">3</span>
+          <div><h3>계획 회신</h3>
+            <p>계산 범위와 일정을 정리한 계획을 보내 드립니다.</p></div>
+        </li>
+        <li>
+          <span class="mark">4</span>
+          <div><h3>계산·보고</h3>
+            <p>계획을 확정하면 계산하고, 결과를 오차 범위와 함께 전달합니다.</p></div>
+        </li>
+      </ol>
+
+      <div class="cbox">
+        <div>
+          <h3>보내실 내용</h3>
+          <ul class="cask">
+            <li>맞닿는 두 소재</li>
+            <li>알고 싶은 물성</li>
+            <li>온도·수분 등 사용 조건</li>
+            <li>희망 일정</li>
+          </ul>
+        </div>
+        <div class="cside">
+          <!-- 주소가 정해지면 mailto: 바로 뒤, 아래 .mail, 푸터 세 자리에 넣는다 -->
+          <a class="btn" href="mailto:?subject=%5BCOMID%5D%20%EA%B3%84%EC%82%B0%20%EB%AC%B8%EC%9D%98&amp;body=1.%20%EB%A7%9E%EB%8B%BF%EB%8A%94%20%EB%91%90%20%EC%86%8C%EC%9E%AC%3A%20%0D%0A2.%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%AC%BC%EC%84%B1%3A%20%0D%0A3.%20%EC%98%A8%EB%8F%84%C2%B7%EC%88%98%EB%B6%84%20%EB%93%B1%20%EC%82%AC%EC%9A%A9%20%EC%A1%B0%EA%B1%B4%3A%20%0D%0A4.%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%0D%0A">
+            메일로 문의하기
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4.500Q1 3 2.500 3H15.500Q17 3 17 4.500L9 10Z" fill="#fff"/><path d="M1 6.700L9 12.200L17 6.700V13.500Q17 15 15.500 15H2.500Q1 15 1 13.500Z" fill="#fff"/></svg>
+          </a>
+          <div class="mail"><span class="slot">주소 미정</span></div>
+        </div>
       </div>
     </div>
   </section>

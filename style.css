@@ -419,12 +419,13 @@ main > section + section{border-top:1px solid var(--line)}
 /* ── 운영 원칙 · 역할 분담 ─────────────────────────── */
 /* ── 문의 ───────────────────────────────────────── */
 .contact{background:var(--bg)}
-.cbox{display:grid; gap:28px; grid-template-columns:1fr; align-items:center}
-/* 레일이 1360 으로 넓어지면 1.4fr 왼쪽 칸이 글줄보다 훨씬 넓어져, 글 끝과 문의
-   블록 사이에 300px 넘는 구멍이 생긴다. 왼쪽을 글줄 폭으로 묶고 왼쪽부터 채운다. */
-@media (min-width:860px){ .cbox{grid-template-columns:minmax(0,760px) auto; gap:56px;
-  justify-content:start} }
-.cask{display:grid; gap:7px; margin-top:22px}
+.cbox{display:grid; gap:28px; grid-template-columns:1fr; align-items:center;
+  margin-top:40px; padding-top:32px; border-top:1px solid var(--line)}
+/* 위 절차(.flow)와 같은 간격으로 반을 나눈다 — 버튼이 3단계와 같은 세로줄에서 시작한다. */
+@media (min-width:640px){ .cbox{grid-template-columns:1fr 1fr; gap:40px} }
+.cbox h3{font-size:var(--fs-h3)}
+.cask{display:grid; gap:7px 40px; margin-top:14px}
+@media (min-width:960px){ .cask{grid-template-columns:1fr 1fr} }
 .cask li{font-size:var(--fs-body); color:var(--ink2); padding-left:16px; position:relative}
 .cask li::before{content:""; position:absolute; left:0; top:.65em; width:6px; height:6px;
   border-radius:50%; background:var(--warm)}
