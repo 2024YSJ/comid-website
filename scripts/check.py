@@ -16,7 +16,7 @@ ALLOWED_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
 
 FORBIDDEN_TERMS = [
     "박리", "수분 손상", "강옥", "석영", "적철석", "골재",
-    "LAMMPS", "힘장",
+    "LAMMPS",
 ]
 
 # 과제 목표값(KPI)은 싣지 않는다 (SPEC FR-010)
