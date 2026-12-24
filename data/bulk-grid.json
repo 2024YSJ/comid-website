@@ -1,0 +1,270 @@
+{
+ "schema": 1,
+ "generated": {
+  "source": "an259_cross_geometry_T_mineral_synthesis_20261030 (density·CED) · an257_tg_ext15_other_properties_20261023 (bulk_modulus, 15ns 창) · Tg: Khabaz K4 15ns",
+  "aggregated_on": "2026-10-30",
+  "method": "조합별 3반복 평균 (density·CED), bulk_modulus 는 15ns 창 집계, Tg 는 Khabaz K4(밀도-온도 이중 직선 적합) 1개 값/노화 상태"
+ },
+ "status": "partial",
+ "status_note": "point 는 density·CED·bulk_modulus·Tg 모두 실측치. viscosity 는 전 조건 격자로 계산되지 않음(목표 선정 후보에만 5ns NEMD로 계산) — 그래서 비워 둔다.",
+ "fixed": {
+  "binder": "AAA1 X3 바인더 벌크",
+  "cell": "216 분자"
+ },
+ "axes": {
+  "aging": [
+   {
+    "key": "NA",
+    "ko": "비노화",
+    "en": "Non-aged"
+   },
+   {
+    "key": "SA",
+    "ko": "단기 노화",
+    "en": "Short-term"
+   },
+   {
+    "key": "LA",
+    "ko": "장기 노화",
+    "en": "Long-term"
+   }
+  ],
+  "T": [
+   213,
+   233,
+   253,
+   273,
+   293,
+   313,
+   333,
+   353,
+   373,
+   393,
+   413,
+   433
+  ]
+ },
+ "props": [
+  {
+   "key": "density",
+   "ko": "밀도",
+   "unit": "g/cm³"
+  },
+  {
+   "key": "ced",
+   "ko": "응집에너지밀도",
+   "unit": "MJ/m³"
+  },
+  {
+   "key": "bulk_modulus",
+   "ko": "체적탄성률",
+   "unit": "GPa"
+  },
+  {
+   "key": "viscosity",
+   "ko": "점도",
+   "unit": "mPa·s",
+   "note": "후보 선정 조건에서만 계산 — 이 격자에는 없음"
+  }
+ ],
+ "scalar": [
+  {
+   "key": "tg",
+   "ko": "유리전이온도",
+   "unit": "K"
+  }
+ ],
+ "cells": {
+  "NA|213": {
+   "density": 1.0091,
+   "ced": 348.19,
+   "bulk_modulus": 5.14
+  },
+  "NA|233": {
+   "density": 1.0044,
+   "ced": 352.9,
+   "bulk_modulus": 4.75
+  },
+  "NA|253": {
+   "density": 0.9991,
+   "ced": 341.76,
+   "bulk_modulus": 4.23
+  },
+  "NA|273": {
+   "density": 0.9926,
+   "ced": 339.59,
+   "bulk_modulus": 4.19
+  },
+  "NA|293": {
+   "density": 0.9864,
+   "ced": 344.5,
+   "bulk_modulus": 3.94
+  },
+  "NA|313": {
+   "density": 0.9828,
+   "ced": 338.98,
+   "bulk_modulus": 3.08
+  },
+  "NA|333": {
+   "density": 0.9747,
+   "ced": 330.49,
+   "bulk_modulus": 3.7
+  },
+  "NA|353": {
+   "density": 0.9668,
+   "ced": 320.24,
+   "bulk_modulus": 2.93
+  },
+  "NA|373": {
+   "density": 0.9576,
+   "ced": 319.66,
+   "bulk_modulus": 2.49
+  },
+  "NA|393": {
+   "density": 0.9497,
+   "ced": 313.55,
+   "bulk_modulus": 2.08
+  },
+  "NA|413": {
+   "density": 0.9357,
+   "ced": 301.51,
+   "bulk_modulus": 2.13
+  },
+  "NA|433": {
+   "density": 0.9217,
+   "ced": 288.34,
+   "bulk_modulus": 1.43
+  },
+  "SA|213": {
+   "density": 1.0379,
+   "ced": 373.13,
+   "bulk_modulus": 5.11
+  },
+  "SA|233": {
+   "density": 1.0323,
+   "ced": 375.06,
+   "bulk_modulus": 4.97
+  },
+  "SA|253": {
+   "density": 1.027,
+   "ced": 369.28,
+   "bulk_modulus": 4.13
+  },
+  "SA|273": {
+   "density": 1.0218,
+   "ced": 362.94,
+   "bulk_modulus": 4.44
+  },
+  "SA|293": {
+   "density": 1.0155,
+   "ced": 358.89,
+   "bulk_modulus": 3.91
+  },
+  "SA|313": {
+   "density": 1.011,
+   "ced": 354.71,
+   "bulk_modulus": 3.53
+  },
+  "SA|333": {
+   "density": 1.0032,
+   "ced": 341.36,
+   "bulk_modulus": 3.36
+  },
+  "SA|353": {
+   "density": 0.9988,
+   "ced": 340.43,
+   "bulk_modulus": 3.23
+  },
+  "SA|373": {
+   "density": 0.9911,
+   "ced": 341.71,
+   "bulk_modulus": 3
+  },
+  "SA|393": {
+   "density": 0.982,
+   "ced": 334.35,
+   "bulk_modulus": 2.34
+  },
+  "SA|413": {
+   "density": 0.973,
+   "ced": 325.34,
+   "bulk_modulus": 2.17
+  },
+  "SA|433": {
+   "density": 0.961,
+   "ced": 319.72,
+   "bulk_modulus": 2.1
+  },
+  "LA|213": {
+   "density": 1.0626,
+   "ced": 373.16,
+   "bulk_modulus": 5.23
+  },
+  "LA|233": {
+   "density": 1.058,
+   "ced": 369.42,
+   "bulk_modulus": 4.34
+  },
+  "LA|253": {
+   "density": 1.0522,
+   "ced": 363.67,
+   "bulk_modulus": 4.15
+  },
+  "LA|273": {
+   "density": 1.0475,
+   "ced": 363.16,
+   "bulk_modulus": 4.93
+  },
+  "LA|293": {
+   "density": 1.0411,
+   "ced": 367.14,
+   "bulk_modulus": 3.82
+  },
+  "LA|313": {
+   "density": 1.0366,
+   "ced": 351.58,
+   "bulk_modulus": 3.97
+  },
+  "LA|333": {
+   "density": 1.0299,
+   "ced": 350.24,
+   "bulk_modulus": 3.48
+  },
+  "LA|353": {
+   "density": 1.0245,
+   "ced": 349.87,
+   "bulk_modulus": 3.36
+  },
+  "LA|373": {
+   "density": 1.0179,
+   "ced": 343.58,
+   "bulk_modulus": 2.83
+  },
+  "LA|393": {
+   "density": 1.0112,
+   "ced": 336.7,
+   "bulk_modulus": 2.87
+  },
+  "LA|413": {
+   "density": 1.0034,
+   "ced": 335.03,
+   "bulk_modulus": 2.46
+  },
+  "LA|433": {
+   "density": 0.9926,
+   "ced": 324.87,
+   "bulk_modulus": 2.11
+  }
+ },
+ "scalars": {
+  "NA": {
+   "tg": 336.1
+  },
+  "SA": {
+   "tg": 347.3
+  },
+  "LA": {
+   "tg": 347.4
+  }
+ }
+}

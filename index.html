@@ -7,24 +7,24 @@
 <meta name="description" content="분자동역학으로 두 소재가 맞닿는 면의 부착력을 평가하고 소재설계를 돕습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="wrap hd">
     <a class="logo" href="#top">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-        <rect x="0" y="0" width="26" height="12.1" rx="2" fill="#C8610C"></rect>
-        <rect x="0" y="13.9" width="26" height="12.1" rx="2" fill="#15658F"></rect>
-      </svg>
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="26" height="12.1" rx="2" fill="#C8610C"/><rect x="0" y="13.9" width="26" height="12.1" rx="2" fill="#15658F"/></svg>
       <span class="nm">COMID</span>
+      <span class="ex" aria-label="COnstruction Materials Integrated Design"><b>CO</b>nstruction <b>M</b>aterials <b>I</b>ntegrated <b>D</b>esign</span>
     </a>
     <nav>
+      <a href="#top"><span data-l="ko">메인</span><span data-l="en">Home</span></a>
+      <a href="#compose"><span data-l="ko">개요</span><span data-l="en">Overview</span></a>
       <a href="#results"><span data-l="ko">평가 항목</span><span data-l="en">Metrics</span></a>
-      <a href="#how"><span data-l="ko">방법</span><span data-l="en">Method</span></a>
+      <a href="#how"><span data-l="ko">파악 방법</span><span data-l="en">Method</span></a>
+      <a href="#pairs"><span data-l="ko">활용 분야</span><span data-l="en">Applications</span></a>
       <a href="#dataset"><span data-l="ko">시뮬레이션</span><span data-l="en">Simulation</span></a>
-      <a href="#work"><span data-l="ko">작업 과정</span><span data-l="en">Process</span></a>
       <a href="#vision"><span data-l="ko">장기 목표</span><span data-l="en">Roadmap</span></a>
     </nav>
     <!-- 영문 번역을 다 채운 뒤 아래 주석을 풀어 되살린다 (SPEC §8 9번).
@@ -41,10 +41,10 @@
   English version is in development — most sections below are still in Korean.
 </div> -->
 
-<main id="top">
+<main>
 
   <!-- 히어로 -->
-  <section class="hero">
+  <section id="top" class="hero">
     <div class="herogrid">
       <div class="htext">
         <p class="eyebrow ko">
@@ -55,42 +55,40 @@
           <b>CO</b>nstruction <b>M</b>aterials <b>I</b>ntegrated <b>D</b>esign
         </p>
         <h1>
-          <span data-l="ko">물성 파악을 통한 소재 간 부착력 시뮬레이션</span>
-          <span data-l="en">We calculate adhesion where two materials meet</span>
+          <span data-l="ko">물성 파악 및<br>소재 간 부착력 계산</span>
+          <span data-l="en">We calculate adhesion<br>where two materials meet</span>
         </h1>
         <p class="sub">
-          <span data-l="ko">결정질·비결정질·수산화 표면을 가리지 않고, 두 소재가 맞닿는 면이면
-            계산합니다.</span>
-          <span data-l="en">Crystalline, amorphous, hydroxylated — wherever two materials
-            meet, we can compute it.</span>
+          <span data-l="ko">조성을 보내 주시면 물성과 소재 간 부착력을 계산해 드립니다.</span>
+          <span data-l="en">We compute adhesion between your organic formulation and a
+            given inorganic material.</span>
         </p>
         <div class="act">
           <a class="btn" href="#contact">
             <span data-l="ko">문의</span><span data-l="en">Contact</span>
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M3 9 L14 9 M14 9 L10 5 M14 9 L10 13" stroke="#FFFFFF" stroke-width="2.2"
-                    fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
           </a>
           <a class="btn alt" href="#compose">
-            <span data-l="ko">안내</span><span data-l="en">Overview</span>
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M9 3 L9 14 M9 14 L5 10 M9 14 L13 10" stroke="currentColor" stroke-width="2.2"
-                    fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
+            <span data-l="ko">더 알아보고 싶다면</span><span data-l="en">Learn more</span>
           </a>
         </div>
+
+        <ul class="score">
+          <li><b>5,346</b><span>층상 인장 계산</span></li>
+          <li><b>486</b><span>요인설계 재현성 확인</span></li>
+          <li class="pair"><span class="cat">실험값 일치도</span>
+            <div class="dual">
+              <div><b>95<i>%</i></b><span>밀도</span></div>
+              <div><b>79<i>%</i></b><span>부착력</span></div>
+            </div></li>
+        </ul>
       </div>
 
-      <figure class="heroart">
+      <figure class="heroart" tabindex="0">
         <div class="crop">
-          <img src="assets/hero-interface.jpg"
-               alt="분자동역학으로 계산한 계면 두 장면. 왼쪽은 비결정 소재가 결정 표면에 직접 붙은 건조 계면으로 가늘게 늘어나 있고, 오른쪽은 둘 사이에 물층이 깔려 이미 떨어져 있다.">
+          <canvas id="heroanim" role="img" aria-label="결정 표면 위에 물층과 유기물이 차례로 쌓인 뒤, 유기물이 위로 당겨져 물층에서 떨어지는 입체 그림."></canvas>
         </div>
-        <figcaption>
-          <span><b>왼쪽</b> 건조 계면 — 아직 붙어 늘어납니다</span>
-          <span><b>오른쪽</b> 물층이 낀 계면 — 이미 떨어졌습니다</span>
-        </figcaption>
+        <figcaption>결정 표면 위에 물층과 유기물을 쌓고 위로 당기는 과정을 단순하게 그렸습니다.
+          <b>파랑</b>은 결정 표면, <b>옅은 파랑</b>은 물층, <b>주황</b>은 유기물입니다.</figcaption>
       </figure>
     </div>
   </section>
@@ -98,219 +96,51 @@
   <!-- 구성 도식 -->
   <section id="compose" class="compose">
     <div class="wrap">
-      <h2>폐루프 내에서 조건 설계 및 생성, 분석을 반복합니다</h2>
+      <h2>폐루프 안의 조건 설계·계산·분석</h2>
       <p class="lede">
-        부착력은 조건 하나만 바꿔도 달라집니다. 그래서 한 번이 아니라 조건을 바꿔 가며
-        되풀이합니다.
+        조건 변화에 민감한 부착력의 특징을 고려, 분석 결과를 조건 설계에 되먹이며
+        계산을 진행합니다.
       </p>
 
       <ol class="steps">
         <li>
           <div class="top"><span class="n">1</span><h3>조건 설계</h3></div>
           <div class="fig">
-            <svg width="298" height="118" viewBox="0 0 298 118" role="img"
-                 aria-label="온도·표면·물·속도를 조합한 조건 격자. 채운 칸이 계산을 끝낸 조건이다.">
-              <rect x="0.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="20.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="40" y="0" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.22"></rect>
-              <rect x="60.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="80.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="100" y="0" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.26"></rect>
-              <rect x="120.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="140.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="160" y="0" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.3"></rect>
-              <rect x="180.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="200.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="220.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="240.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="260.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="280.6" y="0.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="0" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.31"></rect>
-              <rect x="20" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.31"></rect>
-              <rect x="40" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.4"></rect>
-              <rect x="60" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.33"></rect>
-              <rect x="80" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.31"></rect>
-              <rect x="100" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.32"></rect>
-              <rect x="120" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.34"></rect>
-              <rect x="140" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.33"></rect>
-              <rect x="160" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.42"></rect>
-              <rect x="180" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.35"></rect>
-              <rect x="200" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.3"></rect>
-              <rect x="220" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.41"></rect>
-              <rect x="240" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.3"></rect>
-              <rect x="260" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.35"></rect>
-              <rect x="280" y="20" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.5"></rect>
-              <rect x="0" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.64"></rect>
-              <rect x="20" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.64"></rect>
-              <rect x="40" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.78"></rect>
-              <rect x="60" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.54"></rect>
-              <rect x="80" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.61"></rect>
-              <rect x="100" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.78"></rect>
-              <rect x="120" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.48"></rect>
-              <rect x="140" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.56"></rect>
-              <rect x="160" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.75"></rect>
-              <rect x="180" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.39"></rect>
-              <rect x="200" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.54"></rect>
-              <rect x="220" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.78"></rect>
-              <rect x="240" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.34"></rect>
-              <rect x="260" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.48"></rect>
-              <rect x="280" y="40" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.71"></rect>
-              <rect x="0" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.6"></rect>
-              <rect x="20" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.72"></rect>
-              <rect x="40" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.82"></rect>
-              <rect x="60" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.6"></rect>
-              <rect x="80" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.65"></rect>
-              <rect x="100" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.85"></rect>
-              <rect x="120" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.49"></rect>
-              <rect x="140" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.59"></rect>
-              <rect x="160" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.75"></rect>
-              <rect x="180" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.4"></rect>
-              <rect x="200" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.52"></rect>
-              <rect x="220" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.7"></rect>
-              <rect x="240" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.36"></rect>
-              <rect x="260" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.51"></rect>
-              <rect x="280" y="60" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.67"></rect>
-              <rect x="0.6" y="80.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="20" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.67"></rect>
-              <rect x="40" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.88"></rect>
-              <rect x="60.6" y="80.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="80" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.71"></rect>
-              <rect x="100" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.9"></rect>
-              <rect x="120.6" y="80.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="140" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.6"></rect>
-              <rect x="160" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.85"></rect>
-              <rect x="180.6" y="80.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="200.6" y="80.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="220" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.77"></rect>
-              <rect x="240.6" y="80.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="260.6" y="80.6" width="16.8" height="16.8" rx="2.5" fill="none" stroke="#D5DBE1" stroke-width="1.2"></rect>
-              <rect x="280" y="80" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.71"></rect>
-              <rect x="0" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.62"></rect>
-              <rect x="20" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.69"></rect>
-              <rect x="40" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.83"></rect>
-              <rect x="60" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.58"></rect>
-              <rect x="80" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.68"></rect>
-              <rect x="100" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.85"></rect>
-              <rect x="120" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.5"></rect>
-              <rect x="140" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.62"></rect>
-              <rect x="160" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.85"></rect>
-              <rect x="180" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.43"></rect>
-              <rect x="200" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.62"></rect>
-              <rect x="220" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.78"></rect>
-              <rect x="240" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.38"></rect>
-              <rect x="260" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.54"></rect>
-              <rect x="280" y="100" width="18" height="18" rx="2.5" fill="#15658F" opacity="0.78"></rect>
-            </svg>
+            <svg viewBox="0 0 350 176" role="img" aria-label="온도 세 단계, 맨 표면과 수산기가 붙은 표면, 물 없음과 있음이 그림 버튼으로 한 줄씩 있고, 줄마다 하나씩 고른 조합이 차례로 바뀐다"><rect x="0" y="0" width="350" height="176" rx="8" fill="#fff"/><rect x="14" y="14" width="102" height="44" rx="6" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/><path d="M60.5 22.5A4.5 4.5 0 0 1 69.5 22.5V40A7.5 7.5 0 1 1 60.5 40Z" fill="#fff" stroke="#656D76" stroke-width="2.2" stroke-linejoin="round"/><circle cx="65" cy="46.2" r="4.6" fill="#15658F"/><rect x="63.1" y="39" width="3.8" height="6" rx="1.9" fill="#15658F"/><rect x="124" y="14" width="102" height="44" rx="6" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/><path d="M170.5 22.5A4.5 4.5 0 0 1 179.5 22.5V40A7.5 7.5 0 1 1 170.5 40Z" fill="#fff" stroke="#656D76" stroke-width="2.2" stroke-linejoin="round"/><circle cx="175" cy="46.2" r="4.6" fill="#C8610C"/><rect x="173.1" y="32" width="3.8" height="13" rx="1.9" fill="#C8610C"/><rect x="234" y="14" width="102" height="44" rx="6" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/><path d="M280.5 22.5A4.5 4.5 0 0 1 289.5 22.5V40A7.5 7.5 0 1 1 280.5 40Z" fill="#fff" stroke="#656D76" stroke-width="2.2" stroke-linejoin="round"/><circle cx="285" cy="46.2" r="4.6" fill="#B3261E"/><rect x="283.1" y="25" width="3.8" height="20" rx="1.9" fill="#B3261E"/><rect x="14" y="66" width="157" height="44" rx="6" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/><circle cx="55" cy="90" r="6.6" fill="#15658F"/><circle cx="70" cy="90" r="6.6" fill="#15658F"/><circle cx="85" cy="90" r="6.6" fill="#15658F"/><circle cx="100" cy="90" r="6.6" fill="#15658F"/><circle cx="115" cy="90" r="6.6" fill="#15658F"/><circle cx="130" cy="90" r="6.6" fill="#15658F"/><rect x="179" y="66" width="157" height="44" rx="6" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/><path d="M220 93V84L226 79" fill="none" stroke="#5E9ABA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="84" r="3.6" fill="#5E9ABA"/><circle cx="226" cy="79" r="2.4" fill="#5E9ABA"/><path d="M235 93V84L241 79" fill="none" stroke="#5E9ABA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="235" cy="84" r="3.6" fill="#5E9ABA"/><circle cx="241" cy="79" r="2.4" fill="#5E9ABA"/><path d="M250 93V84L256 79" fill="none" stroke="#5E9ABA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="84" r="3.6" fill="#5E9ABA"/><circle cx="256" cy="79" r="2.4" fill="#5E9ABA"/><path d="M265 93V84L271 79" fill="none" stroke="#5E9ABA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="265" cy="84" r="3.6" fill="#5E9ABA"/><circle cx="271" cy="79" r="2.4" fill="#5E9ABA"/><path d="M280 93V84L286 79" fill="none" stroke="#5E9ABA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="280" cy="84" r="3.6" fill="#5E9ABA"/><circle cx="286" cy="79" r="2.4" fill="#5E9ABA"/><path d="M295 93V84L301 79" fill="none" stroke="#5E9ABA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="295" cy="84" r="3.6" fill="#5E9ABA"/><circle cx="301" cy="79" r="2.4" fill="#5E9ABA"/><circle cx="220" cy="98" r="6.6" fill="#15658F"/><circle cx="235" cy="98" r="6.6" fill="#15658F"/><circle cx="250" cy="98" r="6.6" fill="#15658F"/><circle cx="265" cy="98" r="6.6" fill="#15658F"/><circle cx="280" cy="98" r="6.6" fill="#15658F"/><circle cx="295" cy="98" r="6.6" fill="#15658F"/><rect x="14" y="118" width="157" height="44" rx="6" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/><path d="M92.5 128.5C96.25 134.75 101.25 139.75 101.25 145.25A8.75 8.75 0 0 1 83.75 145.25C83.75 139.75 88.75 134.75 92.5 128.5Z" fill="none" stroke="#656D76" stroke-width="2.4" stroke-linejoin="round"/><path d="M78.5 153L106.5 127" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.5 153L106.5 127" fill="none" stroke="#656D76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="179" y="118" width="157" height="44" rx="6" fill="#fff" stroke="#C9D3DA" stroke-width="1.5"/><path d="M233.5 128.5C237.25 134.75 242.25 139.75 242.25 145.25A8.75 8.75 0 0 1 224.75 145.25C224.75 139.75 229.75 134.75 233.5 128.5Z" fill="#5E9ABA"/><path d="M257.5 128.5C261.25 134.75 266.25 139.75 266.25 145.25A8.75 8.75 0 0 1 248.75 145.25C248.75 139.75 253.75 134.75 257.5 128.5Z" fill="#5E9ABA"/><path d="M281.5 128.5C285.25 134.75 290.25 139.75 290.25 145.25A8.75 8.75 0 0 1 272.75 145.25C272.75 139.75 277.75 134.75 281.5 128.5Z" fill="#5E9ABA"/><g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;1;1;1;1;1;0" keyTimes="0;0.1129;0.1429;0.2557;0.2857;0.3986;0.4286;0.5414;0.5714;0.6843;0.7143;0.8271;0.8571;0.97;1" dur="9.8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="14" y="14" width="102" height="44" rx="6" fill="#A65108"/><path d="M60.5 22.5A4.5 4.5 0 0 1 69.5 22.5V40A7.5 7.5 0 1 1 60.5 40Z" fill="#A65108" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="65" cy="46.2" r="4.6" fill="#fff"/><rect x="63.1" y="39" width="3.8" height="6" rx="1.9" fill="#fff"/></g><g opacity="1"><animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0;0;0;1" keyTimes="0;0.1129;0.1429;0.2557;0.2857;0.3986;0.4286;0.5414;0.5714;0.6843;0.7143;0.8271;0.8571;0.97;1" dur="9.8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="124" y="14" width="102" height="44" rx="6" fill="#A65108"/><path d="M170.5 22.5A4.5 4.5 0 0 1 179.5 22.5V40A7.5 7.5 0 1 1 170.5 40Z" fill="#A65108" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="175" cy="46.2" r="4.6" fill="#fff"/><rect x="173.1" y="32" width="3.8" height="13" rx="1.9" fill="#fff"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;1;1;1;1;0;0;0;0;0;0;0" keyTimes="0;0.1129;0.1429;0.2557;0.2857;0.3986;0.4286;0.5414;0.5714;0.6843;0.7143;0.8271;0.8571;0.97;1" dur="9.8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="234" y="14" width="102" height="44" rx="6" fill="#A65108"/><path d="M280.5 22.5A4.5 4.5 0 0 1 289.5 22.5V40A7.5 7.5 0 1 1 280.5 40Z" fill="#A65108" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="285" cy="46.2" r="4.6" fill="#fff"/><rect x="283.1" y="25" width="3.8" height="20" rx="1.9" fill="#fff"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;1;1;1;1;1;0;0;0;0;0" keyTimes="0;0.1129;0.1429;0.2557;0.2857;0.3986;0.4286;0.5414;0.5714;0.6843;0.7143;0.8271;0.8571;0.97;1" dur="9.8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="14" y="66" width="157" height="44" rx="6" fill="#A65108"/><circle cx="55" cy="90" r="6.6" fill="#fff"/><circle cx="70" cy="90" r="6.6" fill="#fff"/><circle cx="85" cy="90" r="6.6" fill="#fff"/><circle cx="100" cy="90" r="6.6" fill="#fff"/><circle cx="115" cy="90" r="6.6" fill="#fff"/><circle cx="130" cy="90" r="6.6" fill="#fff"/></g><g opacity="1"><animate attributeName="opacity" values="1;1;1;1;0;0;0;0;0;0;1;1;1;1;1" keyTimes="0;0.1129;0.1429;0.2557;0.2857;0.3986;0.4286;0.5414;0.5714;0.6843;0.7143;0.8271;0.8571;0.97;1" dur="9.8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="179" y="66" width="157" height="44" rx="6" fill="#A65108"/><path d="M220 93V84L226 79" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="84" r="3.6" fill="#fff"/><circle cx="226" cy="79" r="2.4" fill="#fff"/><path d="M235 93V84L241 79" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="235" cy="84" r="3.6" fill="#fff"/><circle cx="241" cy="79" r="2.4" fill="#fff"/><path d="M250 93V84L256 79" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="84" r="3.6" fill="#fff"/><circle cx="256" cy="79" r="2.4" fill="#fff"/><path d="M265 93V84L271 79" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="265" cy="84" r="3.6" fill="#fff"/><circle cx="271" cy="79" r="2.4" fill="#fff"/><path d="M280 93V84L286 79" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="280" cy="84" r="3.6" fill="#fff"/><circle cx="286" cy="79" r="2.4" fill="#fff"/><path d="M295 93V84L301 79" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="295" cy="84" r="3.6" fill="#fff"/><circle cx="301" cy="79" r="2.4" fill="#fff"/><circle cx="220" cy="98" r="6.6" fill="#fff"/><circle cx="235" cy="98" r="6.6" fill="#fff"/><circle cx="250" cy="98" r="6.6" fill="#fff"/><circle cx="265" cy="98" r="6.6" fill="#fff"/><circle cx="280" cy="98" r="6.6" fill="#fff"/><circle cx="295" cy="98" r="6.6" fill="#fff"/></g><g opacity="1"><animate attributeName="opacity" values="1;1;1;1;1;1;0;0;0;0;0;0;1;1;1" keyTimes="0;0.1129;0.1429;0.2557;0.2857;0.3986;0.4286;0.5414;0.5714;0.6843;0.7143;0.8271;0.8571;0.97;1" dur="9.8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="14" y="118" width="157" height="44" rx="6" fill="#A65108"/><path d="M92.5 128.5C96.25 134.75 101.25 139.75 101.25 145.25A8.75 8.75 0 0 1 83.75 145.25C83.75 139.75 88.75 134.75 92.5 128.5Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M78.5 153L106.5 127" fill="none" stroke="#A65108" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.5 153L106.5 127" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;1;1;1;1;1;1;0;0;0" keyTimes="0;0.1129;0.1429;0.2557;0.2857;0.3986;0.4286;0.5414;0.5714;0.6843;0.7143;0.8271;0.8571;0.97;1" dur="9.8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="179" y="118" width="157" height="44" rx="6" fill="#A65108"/><path d="M233.5 128.5C237.25 134.75 242.25 139.75 242.25 145.25A8.75 8.75 0 0 1 224.75 145.25C224.75 139.75 229.75 134.75 233.5 128.5Z" fill="#fff"/><path d="M257.5 128.5C261.25 134.75 266.25 139.75 266.25 145.25A8.75 8.75 0 0 1 248.75 145.25C248.75 139.75 253.75 134.75 257.5 128.5Z" fill="#fff"/><path d="M281.5 128.5C285.25 134.75 290.25 139.75 290.25 145.25A8.75 8.75 0 0 1 272.75 145.25C272.75 139.75 277.75 134.75 281.5 128.5Z" fill="#fff"/></g></svg>
           </div>
-          <p class="cap">온도 · 표면 상태 · 물 · 당기는 속도를 조합해 격자로 펼칩니다.
-            채운 칸이 지금까지 돌린 조건입니다.</p>
+          <p class="cap">온도, 표면 상태, 물 등을 조합해 각 경우에 따른 계산 환경을
+            설정합니다.</p>
         </li>
 
         <li>
-          <div class="top"><span class="n">2</span><h3>분자 계산</h3></div>
-          <div class="fig">
-            <img src="assets/step-cell.jpg" width="428" height="336" loading="lazy"
-                 alt="결정 표면 위에 비결정 소재가 얹힌 계면을 분자 하나하나까지 그린 계산 장면.
-                      위쪽 소재가 가늘게 늘어나 표면에 닿아 있다.">
-          </div>
-          <p class="cap">분자 하나하나를 그대로 두고 당겨, 떨어질 때까지 지켜봅니다.</p>
+          <div class="top"><span class="n">2</span><h3>부착력 시뮬레이션</h3></div>
+          <div class="fig"><svg viewBox="0 0 350 176" role="img" aria-label="바인더를 결정 표면에서 들어 올리면 표면에 붙은 분자 사슬이 늘어나다가 하나씩 떨어지는 그림"><rect x="0" y="0" width="350" height="176" rx="8" fill="#fff"/><g opacity=".6"><circle cx="25" cy="159.2" r="9" fill="#15658F"/><circle cx="45" cy="159.2" r="9" fill="#15658F"/><circle cx="65" cy="159.2" r="9" fill="#15658F"/><circle cx="85" cy="159.2" r="9" fill="#15658F"/><circle cx="105" cy="159.2" r="9" fill="#15658F"/><circle cx="125" cy="159.2" r="9" fill="#15658F"/><circle cx="145" cy="159.2" r="9" fill="#15658F"/><circle cx="165" cy="159.2" r="9" fill="#15658F"/><circle cx="185" cy="159.2" r="9" fill="#15658F"/><circle cx="205" cy="159.2" r="9" fill="#15658F"/><circle cx="225" cy="159.2" r="9" fill="#15658F"/><circle cx="245" cy="159.2" r="9" fill="#15658F"/><circle cx="265" cy="159.2" r="9" fill="#15658F"/><circle cx="285" cy="159.2" r="9" fill="#15658F"/><circle cx="305" cy="159.2" r="9" fill="#15658F"/><circle cx="325" cy="159.2" r="9" fill="#15658F"/></g><circle cx="15" cy="142" r="9" fill="#15658F"/><circle cx="35" cy="142" r="9" fill="#15658F"/><circle cx="55" cy="142" r="9" fill="#15658F"/><circle cx="75" cy="142" r="9" fill="#15658F"/><circle cx="95" cy="142" r="9" fill="#15658F"/><circle cx="115" cy="142" r="9" fill="#15658F"/><circle cx="135" cy="142" r="9" fill="#15658F"/><circle cx="155" cy="142" r="9" fill="#15658F"/><circle cx="175" cy="142" r="9" fill="#15658F"/><circle cx="195" cy="142" r="9" fill="#15658F"/><circle cx="215" cy="142" r="9" fill="#15658F"/><circle cx="235" cy="142" r="9" fill="#15658F"/><circle cx="255" cy="142" r="9" fill="#15658F"/><circle cx="275" cy="142" r="9" fill="#15658F"/><circle cx="295" cy="142" r="9" fill="#15658F"/><circle cx="315" cy="142" r="9" fill="#15658F"/><circle cx="335" cy="142" r="9" fill="#15658F"/><polyline points="90,90 100,101.33 90,112.67 100,124" fill="none" stroke="#C8610C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="points" values="90,90 100,101.33 90,112.67 100,124;90,90 100,101.33 90,112.67 100,124;90,56 100,78.67 90,101.33 100,124;90,56 100,78.67 90,101.33 100,124;90,56 100,64 90,72 100,80;90,56 100,64 90,72 100,80;90,90 100,101.33 90,112.67 100,124;90,90 100,101.33 90,112.67 100,124" keyTimes="0;0.1;0.48;0.5;0.54;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></polyline><circle cx="90" cy="90" r="5.5" fill="#C8610C"><animate attributeName="cy" values="90;90;56;56;56;56;90;90" keyTimes="0;0.1;0.48;0.5;0.54;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="100" cy="101.33" r="5.5" fill="#C8610C"><animate attributeName="cy" values="101.33;101.33;78.67;78.67;64;64;101.33;101.33" keyTimes="0;0.1;0.48;0.5;0.54;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="90" cy="112.67" r="5.5" fill="#C8610C"><animate attributeName="cy" values="112.67;112.67;101.33;101.33;72;72;112.67;112.67" keyTimes="0;0.1;0.48;0.5;0.54;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="100" cy="124" r="5.5" fill="#C8610C"><animate attributeName="cy" values="124;124;124;124;80;80;124;124" keyTimes="0;0.1;0.48;0.5;0.54;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><polyline points="130,90 140,101.33 130,112.67 140,124" fill="none" stroke="#C8610C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="points" values="130,90 140,101.33 130,112.67 140,124;130,90 140,101.33 130,112.67 140,124;130,56 140,78.67 130,101.33 140,124;130,56 140,78.67 130,101.33 140,124;130,56 140,64 130,72 140,80;130,56 140,64 130,72 140,80;130,90 140,101.33 130,112.67 140,124;130,90 140,101.33 130,112.67 140,124" keyTimes="0;0.1;0.48;0.59;0.63;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></polyline><circle cx="130" cy="90" r="5.5" fill="#C8610C"><animate attributeName="cy" values="90;90;56;56;56;56;90;90" keyTimes="0;0.1;0.48;0.59;0.63;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="140" cy="101.33" r="5.5" fill="#C8610C"><animate attributeName="cy" values="101.33;101.33;78.67;78.67;64;64;101.33;101.33" keyTimes="0;0.1;0.48;0.59;0.63;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="130" cy="112.67" r="5.5" fill="#C8610C"><animate attributeName="cy" values="112.67;112.67;101.33;101.33;72;72;112.67;112.67" keyTimes="0;0.1;0.48;0.59;0.63;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="140" cy="124" r="5.5" fill="#C8610C"><animate attributeName="cy" values="124;124;124;124;80;80;124;124" keyTimes="0;0.1;0.48;0.59;0.63;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><polyline points="170,90 180,101.33 170,112.67 180,124" fill="none" stroke="#C8610C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="points" values="170,90 180,101.33 170,112.67 180,124;170,90 180,101.33 170,112.67 180,124;170,56 180,78.67 170,101.33 180,124;170,56 180,78.67 170,101.33 180,124;170,56 180,64 170,72 180,80;170,56 180,64 170,72 180,80;170,90 180,101.33 170,112.67 180,124;170,90 180,101.33 170,112.67 180,124" keyTimes="0;0.1;0.48;0.545;0.585;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></polyline><circle cx="170" cy="90" r="5.5" fill="#C8610C"><animate attributeName="cy" values="90;90;56;56;56;56;90;90" keyTimes="0;0.1;0.48;0.545;0.585;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="180" cy="101.33" r="5.5" fill="#C8610C"><animate attributeName="cy" values="101.33;101.33;78.67;78.67;64;64;101.33;101.33" keyTimes="0;0.1;0.48;0.545;0.585;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="170" cy="112.67" r="5.5" fill="#C8610C"><animate attributeName="cy" values="112.67;112.67;101.33;101.33;72;72;112.67;112.67" keyTimes="0;0.1;0.48;0.545;0.585;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="180" cy="124" r="5.5" fill="#C8610C"><animate attributeName="cy" values="124;124;124;124;80;80;124;124" keyTimes="0;0.1;0.48;0.545;0.585;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><polyline points="210,90 220,101.33 210,112.67 220,124" fill="none" stroke="#C8610C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="points" values="210,90 220,101.33 210,112.67 220,124;210,90 220,101.33 210,112.67 220,124;210,56 220,78.67 210,101.33 220,124;210,56 220,78.67 210,101.33 220,124;210,56 220,64 210,72 220,80;210,56 220,64 210,72 220,80;210,90 220,101.33 210,112.67 220,124;210,90 220,101.33 210,112.67 220,124" keyTimes="0;0.1;0.48;0.63;0.67;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></polyline><circle cx="210" cy="90" r="5.5" fill="#C8610C"><animate attributeName="cy" values="90;90;56;56;56;56;90;90" keyTimes="0;0.1;0.48;0.63;0.67;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="220" cy="101.33" r="5.5" fill="#C8610C"><animate attributeName="cy" values="101.33;101.33;78.67;78.67;64;64;101.33;101.33" keyTimes="0;0.1;0.48;0.63;0.67;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="210" cy="112.67" r="5.5" fill="#C8610C"><animate attributeName="cy" values="112.67;112.67;101.33;101.33;72;72;112.67;112.67" keyTimes="0;0.1;0.48;0.63;0.67;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="220" cy="124" r="5.5" fill="#C8610C"><animate attributeName="cy" values="124;124;124;124;80;80;124;124" keyTimes="0;0.1;0.48;0.63;0.67;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><polyline points="250,90 260,101.33 250,112.67 260,124" fill="none" stroke="#C8610C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="points" values="250,90 260,101.33 250,112.67 260,124;250,90 260,101.33 250,112.67 260,124;250,56 260,78.67 250,101.33 260,124;250,56 260,78.67 250,101.33 260,124;250,56 260,64 250,72 260,80;250,56 260,64 250,72 260,80;250,90 260,101.33 250,112.67 260,124;250,90 260,101.33 250,112.67 260,124" keyTimes="0;0.1;0.48;0.52;0.56;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></polyline><circle cx="250" cy="90" r="5.5" fill="#C8610C"><animate attributeName="cy" values="90;90;56;56;56;56;90;90" keyTimes="0;0.1;0.48;0.52;0.56;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="260" cy="101.33" r="5.5" fill="#C8610C"><animate attributeName="cy" values="101.33;101.33;78.67;78.67;64;64;101.33;101.33" keyTimes="0;0.1;0.48;0.52;0.56;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="250" cy="112.67" r="5.5" fill="#C8610C"><animate attributeName="cy" values="112.67;112.67;101.33;101.33;72;72;112.67;112.67" keyTimes="0;0.1;0.48;0.52;0.56;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="260" cy="124" r="5.5" fill="#C8610C"><animate attributeName="cy" values="124;124;124;124;80;80;124;124" keyTimes="0;0.1;0.48;0.52;0.56;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -34;0 -34;0 0;0 0" keyTimes="0;0.1;0.48;0.8;0.95;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="70" y="42" width="210" height="46" rx="5" fill="#C8610C"/><polyline points="84,53 100.5,61 117,53 133.5,61 150,53 166.5,61 183,53 199.5,61 216,53 232.5,61 249,53 265.5,61" fill="none" stroke="#F0B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="84" cy="53" r="3.6" fill="#F0B981"/><circle cx="100.5" cy="61" r="3.6" fill="#F0B981"/><circle cx="117" cy="53" r="3.6" fill="#F0B981"/><circle cx="133.5" cy="61" r="3.6" fill="#F0B981"/><circle cx="150" cy="53" r="3.6" fill="#F0B981"/><circle cx="166.5" cy="61" r="3.6" fill="#F0B981"/><circle cx="183" cy="53" r="3.6" fill="#F0B981"/><circle cx="199.5" cy="61" r="3.6" fill="#F0B981"/><circle cx="216" cy="53" r="3.6" fill="#F0B981"/><circle cx="232.5" cy="61" r="3.6" fill="#F0B981"/><circle cx="249" cy="53" r="3.6" fill="#F0B981"/><circle cx="265.5" cy="61" r="3.6" fill="#F0B981"/><polyline points="84,71 100.5,79 117,71 133.5,79 150,71 166.5,79 183,71 199.5,79 216,71 232.5,79 249,71 265.5,79" fill="none" stroke="#F7D5B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="84" cy="71" r="3.6" fill="#F7D5B0"/><circle cx="100.5" cy="79" r="3.6" fill="#F7D5B0"/><circle cx="117" cy="71" r="3.6" fill="#F7D5B0"/><circle cx="133.5" cy="79" r="3.6" fill="#F7D5B0"/><circle cx="150" cy="71" r="3.6" fill="#F7D5B0"/><circle cx="166.5" cy="79" r="3.6" fill="#F7D5B0"/><circle cx="183" cy="71" r="3.6" fill="#F7D5B0"/><circle cx="199.5" cy="79" r="3.6" fill="#F7D5B0"/><circle cx="216" cy="71" r="3.6" fill="#F7D5B0"/><circle cx="232.5" cy="79" r="3.6" fill="#F7D5B0"/><circle cx="249" cy="71" r="3.6" fill="#F7D5B0"/><circle cx="265.5" cy="79" r="3.6" fill="#F7D5B0"/><path d="M45 86L45 57.4L50.7 57.4L42 46L33.3 57.4L39 57.4L39 86Z" fill="#14171A"/><path d="M311 86L311 57.4L316.7 57.4L308 46L299.3 57.4L305 57.4L305 86Z" fill="#14171A"/></g></svg></div>
+          <p class="cap">분자 단위에서 부착력을 계산합니다.</p>
         </li>
 
         <li>
           <div class="top"><span class="n">3</span><h3>결과 분석</h3></div>
-          <div class="fig">
-            <svg width="298" height="118" viewBox="0 0 298 118" role="img"
-                 aria-label="조건마다 나온 부착일 값의 분포. 색이 다른 점은 떨어지는 자리가 다른 조건이다.">
-              <circle cx="8.0" cy="44.9" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="24.7" cy="31.0" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="39.8" cy="71.1" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="40.5" cy="24.7" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="41.0" cy="61.9" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="43.6" cy="48.2" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="44.1" cy="23.5" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="45.9" cy="59.6" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="49.1" cy="21.9" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="53.1" cy="53.7" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="55.1" cy="24.5" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="57.4" cy="26.2" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="57.9" cy="52.9" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="62.5" cy="85.2" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="63.1" cy="28.8" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="66.7" cy="36.8" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="74.8" cy="69.2" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="80.3" cy="94.9" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="81.6" cy="65.2" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="82.2" cy="50.7" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="88.2" cy="97.2" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="90.8" cy="22.6" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="95.7" cy="87.8" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="116.2" cy="42.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="116.4" cy="30.5" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="121.7" cy="28.3" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="124.3" cy="43.6" r="3.6" fill="#C8610C" opacity=".62"></circle>
-              <circle cx="125.2" cy="84.4" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="127.2" cy="33.4" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="132.9" cy="65.5" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="139.8" cy="70.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="140.0" cy="48.8" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="140.1" cy="62.8" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="149.1" cy="23.9" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="156.5" cy="23.7" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="160.3" cy="35.4" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="164.2" cy="73.5" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="167.5" cy="53.2" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="167.5" cy="44.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="168.4" cy="65.9" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="173.2" cy="55.2" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="175.8" cy="42.9" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="175.9" cy="82.6" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="182.3" cy="75.0" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="182.5" cy="38.5" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="186.4" cy="65.0" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="195.5" cy="61.0" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="196.6" cy="89.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="198.3" cy="77.4" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="202.9" cy="42.0" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="208.3" cy="97.5" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="210.0" cy="28.4" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="210.2" cy="52.4" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="212.1" cy="79.6" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="214.1" cy="31.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="229.1" cy="58.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="229.3" cy="22.0" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="237.5" cy="72.5" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="238.6" cy="80.2" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="239.6" cy="64.9" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="240.4" cy="89.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="240.8" cy="44.1" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="241.5" cy="74.7" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="255.9" cy="66.6" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="260.9" cy="65.4" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="267.6" cy="55.5" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="268.0" cy="86.3" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="270.4" cy="94.7" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="271.1" cy="56.9" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="281.9" cy="72.2" r="3.6" fill="#15658F" opacity=".62"></circle>
-              <circle cx="290.0" cy="23.7" r="3.6" fill="#15658F" opacity=".62"></circle>
-            </svg>
+          <div class="fig frac3">
+            <div class="fracitem">
+              <svg viewBox="0 0 120 120" role="img" aria-label="접착 파괴 — 계면에서 완전히 떨어져 무기물 표면이 드러난 단면"><rect x="16" y="92" width="88" height="20" rx="3" fill="#15658F"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 18;0 18;0 0;0 0" keyTimes="0;0.1;0.24;0.56;0.68;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="16" y="14" width="88" height="60" rx="3" fill="#C8610C"/></g><clipPath id="c5c30"><rect x="8" y="0" width="0" height="120"><animate attributeName="width" values="0;0;0;104;104;0;0" keyTimes="0;0.24;0.28;0.54;0.68;0.69;1" dur="6s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#c5c30)"><path d="M12 92L108 92" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+              <span><b>1</b>접착 파괴</span>
+            </div>
+            <div class="fracitem">
+              <svg viewBox="0 0 120 120" role="img" aria-label="층 파괴 — 얇은 유기물 층만 계면에 남고 그 위가 떨어진 단면"><rect x="16" y="92" width="88" height="20" rx="3" fill="#15658F"/><path d="M16 92V85L16 85L30.7 79L45.3 85L60 79L74.7 85L89.3 79L104 85V92Z" fill="#C8610C"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 18;0 18;0 0;0 0" keyTimes="0;0.1;0.24;0.56;0.68;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M16 14H104V67L104 67L89.3 61L74.7 67L60 61L45.3 67L30.7 61L16 67Z" fill="#C8610C"/></g><clipPath id="c5c31"><rect x="8" y="0" width="0" height="120"><animate attributeName="width" values="0;0;0;104;104;0;0" keyTimes="0;0.24;0.28;0.54;0.68;0.69;1" dur="6s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#c5c31)"><path d="M16 85L30.7 79L45.3 85L60 79L74.7 85L89.3 79L104 85" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+              <span><b>2</b>층 파괴</span>
+            </div>
+            <div class="fracitem">
+              <svg viewBox="0 0 120 120" role="img" aria-label="내부 파괴 — 계면에서 멀리, 유기물 안쪽이 끊어진 단면"><rect x="16" y="92" width="88" height="20" rx="3" fill="#15658F"/><path d="M16 92V61L16 61L30.7 55L45.3 61L60 55L74.7 61L89.3 55L104 61V92Z" fill="#C8610C"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 18;0 18;0 0;0 0" keyTimes="0;0.1;0.24;0.56;0.68;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M16 14H104V43L104 43L89.3 37L74.7 43L60 37L45.3 43L30.7 37L16 43Z" fill="#C8610C"/></g><clipPath id="c5c32"><rect x="8" y="0" width="0" height="120"><animate attributeName="width" values="0;0;0;104;104;0;0" keyTimes="0;0.24;0.28;0.54;0.68;0.69;1" dur="6s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#c5c32)"><path d="M16 61L30.7 55L45.3 61L60 55L74.7 61L89.3 55L104 61" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+              <span><b>3</b>내부 파괴</span>
+            </div>
           </div>
-          <p class="cap">조건마다 값과 떨어지는 자리가 함께 나옵니다.
-            색이 다른 점은 떨어지는 자리가 다른 조건입니다.</p>
+          <p class="cap">각 조건 아래에서 유기물과 무기물 사이 어느 지점에서 부착이
+            끊어졌는지에 대한 결과를 분석합니다.</p>
         </li>
       </ol>
 
-      <svg class="loopline" viewBox="0 0 1180 56" width="100%" role="img"
-           aria-label="결과 분석에서 나온 것이 다시 조건 설계로 돌아가는 순환">
-        <g stroke="#15658F" stroke-width="1.6" fill="none" stroke-linecap="round"
-           stroke-linejoin="round">
-          <path d="M1000 2 L1000 26 Q1000 40 986 40 L194 40 Q180 40 180 26 L180 8"></path>
-          <path d="M173 15 L180 8 L187 15"></path>
-        </g>
-        <rect x="446" y="28" width="288" height="25" fill="#FFFFFF"></rect>
-        <text x="590" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace"
-              font-size="13" font-weight="600" letter-spacing="0.4"
-              fill="#15658F">결과가 다음 조건을 정한다</text>
-      </svg>
+      <svg class="loopline" width="100%" viewBox="0 0 1360 56" role="img" aria-label="결과 분석에서 나온 것이 다시 조건 설계로 돌아가는 순환"><path d="M1140 0H1166V36Q1166 54 1148 54H212Q194 54 194 36V22H180L207 0L234 22H220V28H1140Z" fill="#CFE1EA"/><text x="680" y="48" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="600" fill="#15658F">결과 분석 후 조건 설계에 반영</text></svg>
+
 
     </div>
   </section>
@@ -318,150 +148,167 @@
   <!-- 평가 항목 3×3 -->
   <section id="results" class="tinted">
     <div class="wrap">
-      <h2>어떤 결과가 필요하신가요</h2>
-      <p class="lede">
-        계산 한 건에서 아래 항목이 함께 나옵니다. 필요한 것만 골라 의뢰하셔도 됩니다.
-      </p>
+      <h2>산출물 목록</h2>
+      <p class="lede">계산에서 얻어지는 산출물은 다음과 같습니다.</p>
 
-      <ul class="mods">
-        <li>
-          <div class="top">
+      <div class="deck">
+        <button type="button" class="deckarrow" data-step="-1" aria-label="앞 묶음 보기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4.500L8 12L15.500 19.500" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="deckview">
+          <div class="deckpane on" role="group" aria-label="계면 관련 산출물">
+            <h3 class="grouphd">계면 관련 산출물<span class="cnt">1 / 3</span></h3>
+            <ul class="mods">
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="88" width="104" height="20" rx="3" fill="#15658F"/><path d="M36 80V88" fill="none" stroke="#DB7F2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="M36 80V88;M36 80V88;M36 46V88;M36 46V88;M36 46V56;M36 46V56;M36 80V88;M36 80V88" keyTimes="0;0.1;0.46;0.46;0.5;0.8;0.95;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><path d="M48 80V88" fill="none" stroke="#DB7F2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="M48 80V88;M48 80V88;M48 46V88;M48 46V88;M48 46V56;M48 46V56;M48 80V88;M48 80V88" keyTimes="0;0.1;0.46;0.56;0.6;0.8;0.95;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><path d="M60 80V88" fill="none" stroke="#DB7F2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="M60 80V88;M60 80V88;M60 46V88;M60 46V88;M60 46V56;M60 46V56;M60 80V88;M60 80V88" keyTimes="0;0.1;0.46;0.51;0.55;0.8;0.95;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><path d="M72 80V88" fill="none" stroke="#DB7F2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="M72 80V88;M72 80V88;M72 46V88;M72 46V88;M72 46V56;M72 46V56;M72 80V88;M72 80V88" keyTimes="0;0.1;0.46;0.61;0.65;0.8;0.95;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><path d="M84 80V88" fill="none" stroke="#DB7F2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="M84 80V88;M84 80V88;M84 46V88;M84 46V88;M84 46V56;M84 46V56;M84 80V88;M84 80V88" keyTimes="0;0.1;0.46;0.48;0.52;0.8;0.95;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><g transform="translate(0 34)"><animateTransform attributeName="transform" type="translate" values="0 34;0 34;0 0;0 0;0 34;0 34" keyTimes="0;0.1;0.46;0.8;0.95;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="28" y="14" width="64" height="34" rx="3" fill="#C8610C"/></g><g transform="translate(0 20)"><animateTransform attributeName="transform" type="translate" values="0 20;0 20;0 0;0 0;0 20;0 20" keyTimes="0;0.1;0.46;0.8;0.95;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M17 62L17 31.4L22.7 31.4L14 20L5.3 31.4L11 31.4L11 62Z" fill="#14171A"/><path d="M109 62L109 31.4L114.7 31.4L106 20L97.3 31.4L103 31.4L103 62Z" fill="#14171A"/></g></svg></div>
+            <div class="body">
             <h3>계면 부착일</h3>
-            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8H21" stroke="#C8610C"/><path d="M3 16H21" stroke="#15658F"/><path d="M12 6V2M9.5 4L12 1.5L14.5 4" stroke="#14171A"/><path d="M12 18V22M9.5 20L12 22.5L14.5 20" stroke="#14171A"/></svg>
-          </div>
-          <p class="desc">맞닿은 두 면을 완전히 분리하는 데 드는 단위 면적당 에너지.</p>
-          <p class="ex"><span class="exlab">받으시는 것</span>조건별 값과 반복 간 편차, 조건 사이 상대 비교표.</p>
-        </li>
-        <li>
-          <div class="top">
+            <p class="desc">맞닿은 두 면을 완전히 분리하는 데 드는 단위 면적당 에너지.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="104" height="16" rx="3" fill="#15658F"/><rect x="36" y="24" width="48" height="22" rx="2" fill="#C8610C"><animate attributeName="height" values="22;31;23;30;24;28;22" keyTimes="0;0.18;0.36;0.52;0.68;0.84;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="x" values="36;39.15;36.35;38.8;36.7;38.1;36" keyTimes="0;0.18;0.36;0.52;0.68;0.84;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="width" values="48;41.7;47.3;42.4;46.6;43.8;48" keyTimes="0;0.18;0.36;0.52;0.68;0.84;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect><g><animateTransform attributeName="transform" type="translate" values="0 0;0 9;0 1;0 8;0 2;0 6;0 0" keyTimes="0;0.18;0.36;0.52;0.68;0.84;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M60 46V62" fill="none" stroke="#14171A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(60 70)"><g transform="scale(1.35)"><path d="M-7 2V-3A7 7 0 0 1 7 -3V2" fill="none" stroke="#14171A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 2H14L20 30H-20Z" fill="#14171A"/></g></g></g></svg></div>
+            <div class="body">
             <h3>계면 인장강도</h3>
-            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15H21" stroke="#15658F"/><path d="M3 19H21" stroke="#15658F" opacity=".4"/><path d="M12 12V3M8.5 6.5L12 2.5L15.5 6.5" stroke="#C8610C"/></svg>
-          </div>
-          <p class="desc">계면에 수직 하중을 걸었을 때 견디는 최대 수직 응력.</p>
-          <p class="ex"><span class="exlab">받으시는 것</span>응력–변위 곡선과 그 위의 최대 수직 응력, 도달 변위.</p>
-        </li>
-        <li>
-          <div class="top">
+            <p class="desc">계면에 수직 하중을 걸었을 때 견디는 최대 수직 응력.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 84L40 36H108L80 84Z" fill="#C8610C"><animate attributeName="d" values="M12 84L40 36H108L80 84Z;M12 84L40 36H108L80 84Z;M12 84L14 36H82L80 84Z;M12 84L14 36H82L80 84Z;M12 84L40 36H108L80 84Z" keyTimes="0;0.15;0.5;0.62;1" dur="4.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><path d="M35 84L63 36M57 84L85 36" fill="none" stroke="#FDF0E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="M35 84L63 36M57 84L85 36;M35 84L63 36M57 84L85 36;M35 84L37 36M57 84L59 36;M35 84L37 36M57 84L59 36;M35 84L63 36M57 84L85 36" keyTimes="0;0.15;0.5;0.62;1" dur="4.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><rect x="6" y="84" width="80" height="16" rx="3" fill="#15658F"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-26 0;-26 0;0 0" keyTimes="0;0.15;0.5;0.62;1" dur="4.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="34" y="20" width="80" height="16" rx="3" fill="#15658F"/><path d="M50 12L84.6 12L84.6 17.7L96 9L84.6 0.3L84.6 6L50 6Z" fill="#14171A"/></g><path d="M70 108L35.4 108L35.4 102.3L24 111L35.4 119.7L35.4 114L70 114Z" fill="#14171A"/></svg></div>
+            <div class="body">
             <h3>계면 전단강도</h3>
-            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H21" stroke="#C8610C"/><path d="M3 15H21" stroke="#15658F"/><path d="M14 5.5H21M18.5 3L21 5.5L18.5 8" stroke="#14171A"/><path d="M10 18.5H3M5.5 16L3 18.5L5.5 21" stroke="#14171A"/></svg>
-          </div>
-          <p class="desc">계면에 나란한 하중을 걸었을 때 견디는 최대 전단 응력.</p>
-          <p class="ex"><span class="exlab">받으시는 것</span>전단 응력–변위 곡선과 최대 전단 응력.</p>
-        </li>
-        <li>
-          <div class="top">
+            <p class="desc">계면에 나란한 하중을 걸었을 때 견디는 최대 전단 응력.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><g><animateTransform attributeName="transform" type="translate" values="0 0;4 2;6 5;2 6;-2 3;0 0" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M84 84L108 108" fill="none" stroke="#14171A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="d3dc1"><circle cx="52" cy="52" r="42"/></clipPath><g clip-path="url(#d3dc1)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-70 0;-70 0;0 0;0 0" keyTimes="0;0.42;0.52;0.94;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="0" y="6" width="180" height="92" fill="#C8610C"/><rect x="0" y="66" width="180" height="40" fill="#15658F"/><path d="M-2 47.5L11 59.5L24 49.9L37 58.3L50 51.7L63 60.7L76 48.7L89 47.5L102 59.5L115 49.9L128 58.3L141 51.7L154 60.7L167 48.7L180 47.5L180 56.5L167 57.7L154 69.7L141 60.7L128 67.3L115 58.9L102 68.5L89 56.5L76 57.7L63 69.7L50 60.7L37 67.3L24 58.9L11 68.5L-2 56.5Z" fill="#fff"/></g></g><circle cx="52" cy="52" r="43" fill="none" stroke="#14171A" stroke-width="7"/></g></svg></div>
+            <div class="body">
             <h3>파괴 모드 판정</h3>
-            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7H21" stroke="#C8610C"/><path d="M3 17H21" stroke="#15658F"/><path d="M3 12H21" stroke="#14171A" stroke-dasharray="3 3"/><circle cx="9" cy="12" r="1.6" fill="#C8610C" stroke="none"/><circle cx="15.5" cy="12" r="1.6" fill="#C8610C" stroke="none"/></svg>
+            <p class="desc">접착 파괴·층 파괴·내부 파괴 중 어디서 끊어졌는지 구분합니다.</p>
+            </div>
+            </li>
+            </ul>
           </div>
-          <p class="desc">계면에서 떨어졌는지, 소재 안쪽이 끊어졌는지 구분합니다.</p>
-          <p class="ex"><span class="exlab">받으시는 것</span>분리면 단면 그림과 판정, 남은 층의 비율.</p>
-        </li>
-      </ul>
-
-      <div class="axes">
-        <h3>추가 산출물</h3>
-        <ul>
-          <li>
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3" stroke="#15658F" opacity=".35"/><path d="M3 21H21" stroke="#15658F" opacity=".35"/><path d="M5 18C9 15.5 13 9.5 20 5" stroke="#15658F"/><circle cx="8" cy="15.5" r="1.7" fill="#C8610C" stroke="none"/><circle cx="13" cy="11" r="1.7" fill="#C8610C" stroke="none"/><circle cx="18.5" cy="6.3" r="1.7" fill="#C8610C" stroke="none"/></svg>
-            <div><b>변형률 속도</b>하중을 거는 속도를 바꿔 강도와 파괴 거동의 변화를 봅니다.</div>
-          </li>
-          <li>
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14V5a2 2 0 1 1 4 0v9" stroke="#15658F"/><circle cx="12" cy="17.5" r="3.4" fill="#C8610C" stroke="#C8610C"/><path d="M12 14.5v-4" stroke="#C8610C"/><path d="M17 7h4M17 11h3" stroke="#15658F" opacity=".6"/></svg>
-            <div><b>온도</b>온도만 바꿔 같은 절차로 돌려 온도 민감도를 비교합니다.</div>
-          </li>
-          <li>
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H21" stroke="#C8610C"/><path d="M3 19H21" stroke="#15658F"/><path d="M12 9c2.4 2.4 2.4 5 0 6.2-2.4-1.2-2.4-3.8 0-6.2Z" fill="#15658F" stroke="#15658F"/></svg>
-            <div><b>수분</b>계면에 물층이 끼었을 때의 부착력 변화와 건조 조건 대비 비율.</div>
-          </li>
-          <li>
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7H21" stroke="#C8610C"/><path d="M3 19H21" stroke="#15658F"/><circle cx="7.5" cy="13" r="1.7" fill="#15658F" stroke="none"/><circle cx="12" cy="13" r="1.7" fill="#15658F" stroke="none"/><path d="M17.5 10.5v5M15 13h5" stroke="#C8610C"/></svg>
-            <div><b>첨가제</b>개질제를 넣었을 때 계면 상호작용 에너지가 어떻게 달라지는지.</div>
-          </li>
-        </ul>
+          <div class="deckpane" role="group" aria-label="소재 관련 산출물">
+            <h3 class="grouphd">소재 관련 산출물<span class="cnt">2 / 3</span></h3>
+            <ul class="mods">
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="102" width="114" height="8" rx="2" fill="#15658F"/><path d="M33 102C33 76 33 50 39 50H81C87 50 87 76 87 102Z" fill="#C8610C"><animate attributeName="d" values="M33 102C33 76 33 50 39 50H81C87 50 87 76 87 102Z;M33 102C33 76 33 50 39 50H81C87 50 87 76 87 102Z;M18 102C12.6 87 18 72 24 72H96C102 72 107.4 87 102 102Z;M18 102C12.6 87 18 72 24 72H96C102 72 107.4 87 102 102Z;M31 102C30.28 78 31 54 37 54H83C89 54 89.72 78 89 102Z;M33 102C33 76 33 50 39 50H81C87 50 87 76 87 102Z" keyTimes="0;0.1;0.7;0.8;0.93;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 22;0 22;0 -7;0 0" keyTimes="0;0.1;0.7;0.8;0.93;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(60 21)"><path d="M-7 2V-3A7 7 0 0 1 7 -3V2" fill="none" stroke="#14171A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 2H14L20 30H-20Z" fill="#14171A"/></g></g></svg></div>
+            <div class="body">
+            <h3>점도와 크리프</h3>
+            <p class="desc">얼마나 잘 흐르는지, 오래 눌러 두면 서서히 얼마나 변형되는지.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 42L28 55H12Z" fill="#C9D3DA"/><path d="M100 42L108 55H92Z" fill="#C9D3DA"/><path d="M12 28Q60 28 108 28V41Q60 41 12 41Z" fill="#C8610C"><animate attributeName="d" values="M12 28Q60 28 108 28V41Q60 41 12 41Z;M12 28Q60 28 108 28V41Q60 41 12 41Z;M12 28Q60 50 108 28V41Q60 63 12 41Z;M12 28Q60 50 108 28V41Q60 63 12 41Z;M12 28Q60 28 108 28V41Q60 41 12 41Z;M12 28Q60 28 108 28V41Q60 41 12 41Z" keyTimes="0;0.1;0.4;0.55;0.8;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 11;0 11;0 0;0 0" keyTimes="0;0.1;0.4;0.55;0.8;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M57 2L57 13.6L51.3 13.6L60 25L68.7 13.6L63 13.6L63 2Z" fill="#14171A"/></g><path d="M20 97L28 110H12Z" fill="#C9D3DA"/><path d="M100 97L108 110H92Z" fill="#C9D3DA"/><g><animateTransform attributeName="transform" type="rotate" values="0 16 96;0 16 96;0 16 96;13 16 96;13 16 96;0 16 96;0 16 96" keyTimes="0;0.1;0.3;0.36;0.8;0.9;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M12 83H61L57 88L62 92L59 96H12Z" fill="#15658F"/></g><g><animateTransform attributeName="transform" type="rotate" values="0 104 96;0 104 96;0 104 96;-13 104 96;-13 104 96;0 104 96;0 104 96" keyTimes="0;0.1;0.3;0.36;0.8;0.9;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M108 83H63L59 88L64 92L61 96H108Z" fill="#15658F"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 1;0 11;0 11;0 0;0 0" keyTimes="0;0.1;0.3;0.36;0.8;0.9;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M57 57L57 68.6L51.3 68.6L60 80L68.7 68.6L63 68.6L63 57Z" fill="#14171A"/></g></svg></div>
+            <div class="body">
+            <h3>유리전이온도</h3>
+            <p class="desc">온도가 내려가며 무르던 소재가 단단하게 바뀌는 구간.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="43" cy="44" r="8" fill="#C8610C"><animate attributeName="cx" values="43;43;38.92;38.92;43" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="44;44;40.4;40.4;44" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="60" cy="44" r="8" fill="#C8610C"><animate attributeName="cx" values="60;60;60;60;60" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="44;44;40.4;40.4;44" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="77" cy="44" r="8" fill="#C8610C"><animate attributeName="cx" values="77;77;81.08;81.08;77" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="44;44;40.4;40.4;44" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="34.5" cy="59" r="8" fill="#C8610C"><animate attributeName="cx" values="34.5;34.5;28.38;28.38;34.5" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="59;59;59;59;59" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="51.5" cy="59" r="8" fill="#C8610C"><animate attributeName="cx" values="51.5;51.5;49.46;49.46;51.5" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="59;59;59;59;59" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="68.5" cy="59" r="8" fill="#C8610C"><animate attributeName="cx" values="68.5;68.5;70.54;70.54;68.5" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="59;59;59;59;59" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="85.5" cy="59" r="8" fill="#C8610C"><animate attributeName="cx" values="85.5;85.5;91.62;91.62;85.5" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="59;59;59;59;59" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="43" cy="74" r="8" fill="#C8610C"><animate attributeName="cx" values="43;43;38.92;38.92;43" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="74;74;77.6;77.6;74" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="60" cy="74" r="8" fill="#C8610C"><animate attributeName="cx" values="60;60;60;60;60" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="74;74;77.6;77.6;74" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="77" cy="74" r="8" fill="#C8610C"><animate attributeName="cx" values="77;77;81.08;81.08;77" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="cy" values="74;74;77.6;77.6;74" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-5 -5;-5 -5;0 0" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M5.9 12.1L17.8 24.1L13.8 28.1L28.0 30.0L26.1 15.8L22.1 19.8L10.1 7.9Z" fill="#14171A"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;5 -5;5 -5;0 0" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M109.9 7.9L97.9 19.8L93.9 15.8L92.0 30.0L106.2 28.1L102.2 24.1L114.1 12.1Z" fill="#14171A"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-5 5;-5 5;0 0" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M10.1 110.1L22.1 98.2L26.1 102.2L28.0 88.0L13.8 89.9L17.8 93.9L5.9 105.9Z" fill="#14171A"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;5 5;5 5;0 0" keyTimes="0;0.2;0.5;0.64;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M114.1 105.9L102.2 93.9L106.2 89.9L92.0 88.0L93.9 102.2L97.9 98.2L109.9 110.1Z" fill="#14171A"/></g></svg></div>
+            <div class="body">
+            <h3>응집에너지밀도</h3>
+            <p class="desc">소재를 붙들고 있는 힘의 크기. 다른 소재와 잘 섞일지를 가늠하는 바탕.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="6" width="72" height="10" rx="2" fill="#15658F"/><path d="M44 16L44 22L60 28L28 38L60 48L28 58L60 68L44 74L44 80" fill="none" stroke="#C8610C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="M44 16L44 22L60 28L28 38L60 48L28 58L60 68L44 74L44 80;M44 16L44 19.19L60 22.38L28 27.69L60 33L28 38.31L60 43.63L44 46.81L44 50;M44 16L44 22L60 28L28 38L60 48L28 58L60 68L44 74L44 80" keyTimes="0;0.5;1" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/></path><g transform="translate(44 86)"><animateTransform attributeName="transform" type="translate" values="44 86;44 56;44 86" keyTimes="0;0.5;1" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/><g transform="scale(.95)"><path d="M-7 2V-3A7 7 0 0 1 7 -3V2" fill="none" stroke="#14171A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 2H14L20 30H-20Z" fill="#14171A"/></g></g><rect x="88" y="6" width="24" height="108" rx="2" fill="#E8F1F6"/><path d="M88 18H100M88 34H106M88 50H100M88 66H106M88 82H100M88 98H106" fill="none" stroke="#15658F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="body">
+            <h3>인장강도와 탄성계수</h3>
+            <p class="desc">끊어지기까지 얼마나 늘어나고, 그동안 얼마나 버티는지.</p>
+            </div>
+            </li>
+            </ul>
+          </div>
+          <div class="deckpane" role="group" aria-label="추가 산출물">
+            <h3 class="grouphd">추가 산출물<span class="cnt">3 / 3</span></h3>
+            <ul class="mods">
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="92" width="40" height="16" rx="2" fill="#15658F"/><rect x="68" y="92" width="40" height="16" rx="2" fill="#15658F"/><path d="M12 92C12 85 12 79 12 72H52C52 79 52 85 52 92Z" fill="#C8610C"><animate attributeName="d" values="M12 92C12 85 12 79 12 72H52C52 79 52 85 52 92Z;M12 92C12 85 12 79 12 72H52C52 79 52 85 52 92Z;M12 92C24 76.6 24 63.4 12 48H52C40 63.4 40 76.6 52 92Z;M12 92C24 76.6 24 63.4 12 48H52C40 63.4 40 76.6 52 92Z;M12 92C12 85 12 79 12 72H52C52 79 52 85 52 92Z" keyTimes="0;0.06;0.8;0.9;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -24;0 -24;0 0" keyTimes="0;0.06;0.8;0.9;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M35.45 68L35.45 59.11L42 59.11L32 46L22 59.11L28.55 59.11L28.55 68Z" fill="#14171A"/></g><path d="M68 92V82L76 78L84 83L92 77L100 82L108 78V92Z" fill="#C8610C"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -26;0 -26;0 0;0 0" keyTimes="0;0.1;0.16;0.8;0.92;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M68 72H108V78L100 82L92 77L84 83L76 78L68 82Z" fill="#C8610C"/><path d="M93.5 68V52.9H104L88 32L72 52.9H82.5V68Z" fill="#14171A"/></g></svg></div>
+            <div class="body">
+            <h3>변형률 속도</h3>
+            <p class="desc">하중을 거는 속도를 바꿔 강도와 파괴 거동의 변화를 봅니다.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="13" y="8" width="18" height="82" rx="9" fill="#E8F1F6"/><circle cx="22" cy="96" r="15" fill="#E8F1F6"/><rect x="17.5" y="70" width="9" height="26" rx="4.5" fill="#15658F"><animate attributeName="y" values="70;63;75;70" keyTimes="0;0.3333;0.6667;1" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="height" values="26;33;21;26" keyTimes="0;0.3333;0.6667;1" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect><circle cx="22" cy="96" r="10" fill="#15658F"/><rect x="51" y="8" width="18" height="82" rx="9" fill="#E8F1F6"/><circle cx="60" cy="96" r="15" fill="#E8F1F6"/><rect x="55.5" y="46" width="9" height="50" rx="4.5" fill="#F0B981"><animate attributeName="y" values="46;39;51;46" keyTimes="0;0.3333;0.6667;1" dur="3.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="height" values="50;57;45;50" keyTimes="0;0.3333;0.6667;1" dur="3.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect><circle cx="60" cy="96" r="10" fill="#F0B981"/><rect x="89" y="8" width="18" height="82" rx="9" fill="#E8F1F6"/><circle cx="98" cy="96" r="15" fill="#E8F1F6"/><rect x="93.5" y="20" width="9" height="76" rx="4.5" fill="#C8610C"><animate attributeName="y" values="20;13;25;20" keyTimes="0;0.3333;0.6667;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="height" values="76;83;71;76" keyTimes="0;0.3333;0.6667;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect><circle cx="98" cy="96" r="10" fill="#C8610C"/></svg></div>
+            <div class="body">
+            <h3>온도</h3>
+            <p class="desc">온도만 바꿔 같은 절차로 돌려 온도 민감도를 비교합니다.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 32;0 32;0 0;0 0" keyTimes="0;0.2;0.4;0.5;0.8;1" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="16" y="10" width="88" height="38" rx="3" fill="#C8610C"/></g><clipPath id="d5cc2"><rect x="8" y="48" width="104" height="34"><animate attributeName="width" values="104;104;0;0;104;104" keyTimes="0;0.2;0.4;0.5;0.8;1" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="y" values="48;48;80;80;48;48" keyTimes="0;0.2;0.4;0.5;0.8;1" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect></clipPath><g clip-path="url(#d5cc2)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-26 0" keyTimes="0;1" dur="2.6s" repeatCount="indefinite"/><path d="M-24 56q6.500 -6 13 0t13 0q6.500 -6 13 0t13 0q6.500 -6 13 0t13 0q6.500 -6 13 0t13 0q6.500 -6 13 0t13 0q6.500 -6 13 0t13 0q6.500 -6 13 0t13 0V80H-24Z" fill="#8DB6CC"/></g><path d="M26 63.7C27.8 66.76 29.6 68.02 29.6 70A3.6 3.6 0 0 1 22.4 70C22.4 68.02 24.2 66.76 26 63.7Z" fill="#fff"/><path d="M49 65.7C50.8 68.76 52.6 70.02 52.6 72A3.6 3.6 0 0 1 45.4 72C45.4 70.02 47.2 68.76 49 65.7Z" fill="#fff"/><path d="M72 63.7C73.8 66.76 75.6 68.02 75.6 70A3.6 3.6 0 0 1 68.4 70C68.4 68.02 70.2 66.76 72 63.7Z" fill="#fff"/><path d="M94 65.7C95.8 68.76 97.6 70.02 97.6 72A3.6 3.6 0 0 1 90.4 72C90.4 70.02 92.2 68.76 94 65.7Z" fill="#fff"/></g><rect x="8" y="80" width="104" height="28" rx="3" fill="#15658F"/></svg></div>
+            <div class="body">
+            <h3>수분</h3>
+            <p class="desc">계면에 물층이 끼었을 때의 부착력 변화와 건조 조건 대비 비율.</p>
+            </div>
+            </li>
+            <li>
+            <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M52 4H68Q72 4 72 10V26H48V10Q48 4 52 4Z" fill="#14171A"/><rect x="43" y="26" width="34" height="7" rx="2" fill="#14171A"/><path d="M50 33H70V50L63 60H57L50 50Z" fill="#FDF0E2" stroke="#656D76" stroke-width="3"/><rect x="53" y="42" width="14" height="10" fill="#A65108"/><rect x="12" y="84" width="96" height="16" rx="2" fill="#F0B981"/><rect x="12" y="100" width="96" height="14" rx="2" fill="#15658F"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 16;0 16;0 16;0 -8;0 0;0 0" keyTimes="0;0.2;0.38;0.4;0.7;0.72;0.92;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 .9 .6;.5 0 .9 .6;.5 0 .9 .6;.5 0 .9 .6;.5 0 .9 .6;.5 0 .9 .6;.5 0 .9 .6"/><animate attributeName="opacity" values="1;1;1;0;0;1;1;1" keyTimes="0;0.2;0.38;0.4;0.7;0.72;0.92;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M60 64.375C62.75 69.05 65.5 70.975 65.5 74A5.5 5.5 0 0 1 54.5 74C54.5 70.975 57.25 69.05 60 64.375Z" fill="#A65108"/></g><circle cx="26" cy="94" r="4" fill="#A65108"><animate attributeName="cx" values="26;26;60;60;26;26" keyTimes="0;0.3;0.34;0.38;0.72;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;0.9;0;0;1;1" keyTimes="0;0.26;0.33;0.37;0.42;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="43" cy="92" r="4" fill="#A65108"><animate attributeName="cx" values="43;43;60;60;43;43" keyTimes="0;0.3;0.34;0.38;0.72;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;0.9;0;0;1;1" keyTimes="0;0.26;0.33;0.37;0.42;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="60" cy="91" r="4" fill="#A65108"><animate attributeName="cx" values="60;60;60;60;60;60" keyTimes="0;0.3;0.34;0.38;0.72;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;0.9;0;0;1;1" keyTimes="0;0.26;0.33;0.37;0.42;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="77" cy="93" r="4" fill="#A65108"><animate attributeName="cx" values="77;77;60;60;77;77" keyTimes="0;0.3;0.34;0.38;0.72;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;0.9;0;0;1;1" keyTimes="0;0.26;0.33;0.37;0.42;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="94" cy="92" r="4" fill="#A65108"><animate attributeName="cx" values="94;94;60;60;94;94" keyTimes="0;0.3;0.34;0.38;0.72;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;0.9;0;0;1;1" keyTimes="0;0.26;0.33;0.37;0.42;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle></svg></div>
+            <div class="body">
+            <h3>첨가제</h3>
+            <p class="desc">개질제를 넣었을 때 계면 상호작용 에너지가 어떻게 달라지는지.</p>
+            </div>
+            </li>
+            </ul>
+          </div>
+        </div>
+        <button type="button" class="deckarrow" data-step="1" aria-label="다음 묶음 보기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500L16 12L8.500 19.500" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-
-      <p class="aside"><b>맞춤 프로토콜 설계</b> — 소재 조합과 하중 조건, 환경을
-        지정하시면 그에 맞는 계산 절차를 설계합니다. 조건 설계안과 계산 범위·일정,
-        받으실 산출물 목록을 함께 드립니다.</p>
     </div>
   </section>
 
-  <!-- 소재 자체 물성 -->
-  <section id="props">
-    <div class="wrap">
-      <h2>소재 자체의 성질도 같이 봅니다</h2>
-      <p class="lede">
-        계면 값만으로는 원인을 설명하기 어렵습니다. 붙이려는 소재가 얼마나 무른지,
-        온도에 따라 어떻게 변하는지를 함께 봅니다.
-      </p>
-
-      <ul class="props">
-        <li>
-          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10" stroke="#15658F"/><path d="M8.5 3v9a3.5 3.5 0 0 0 7 0V3" stroke="#15658F"/><path d="M8.8 13a3.5 3.5 0 0 0 6.4 0" stroke="#C8610C"/><path d="M12 18v3.5M9.8 19.5L12 21.8l2.2-2.3" stroke="#C8610C"/></svg>
-          <div><h3>점도와 크리프</h3><p>얼마나 잘 흐르는지, 오래 눌러 두면 서서히 얼마나 변형되는지.</p></div>
-        </li>
-        <li>
-          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3" stroke="#15658F" opacity=".35"/><path d="M3 21H21" stroke="#15658F" opacity=".35"/><path d="M5 18L11 15" stroke="#15658F"/><path d="M11 15L20 5" stroke="#C8610C"/><circle cx="11" cy="15" r="2.4" fill="#FFFFFF" stroke="#C8610C"/></svg>
-          <div><h3>유리전이온도</h3><p>온도가 내려가며 무르던 소재가 단단하게 바뀌는 구간.</p></div>
-        </li>
-        <li>
-          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3.2" stroke="#C8610C"/><circle cx="16" cy="9" r="3.2" stroke="#15658F"/><circle cx="12" cy="16.5" r="3.2" stroke="#C8610C"/><path d="M11.2 9h1.6M10.4 11.4l1.2 2.1M13.6 11.4l-1.2 2.1" stroke="#15658F" opacity=".55"/></svg>
-          <div><h3>응집에너지밀도</h3><p>소재를 붙들고 있는 힘의 크기. 다른 소재와 잘 섞일지를 가늠하는 바탕.</p></div>
-        </li>
-        <li>
-          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="5" height="6" rx="1.5" stroke="#15658F"/><rect x="17" y="9" width="5" height="6" rx="1.5" stroke="#15658F"/><path d="M7 12c1.6-3.2 3-3.2 4.6 0s3 3.2 4.6 0" stroke="#C8610C"/></svg>
-          <div><h3>인장강도와 탄성계수</h3><p>끊어지기까지 얼마나 늘어나고, 그동안 얼마나 버티는지.</p></div>
-        </li>
-      </ul>
-
-
-    </div>
-  </section>
 
   <!-- 방법 -->
   <section id="how" class="tinted">
     <div class="wrap">
       <h2>소재 모델링에서 부착력 평가까지</h2>
-      <p class="lede">모든 조건에 같은 절차를 씁니다. 결과를 나란히 놓고 비교하려면 그래야 합니다.</p>
 
       <div class="feat">
         <div>
-          <h3><span class="n">1</span>분자 수준으로 모델을 세웁니다</h3>
-          <p>규칙적으로 늘어선 결정질이든, 사슬이 얽힌 비결정질이든 실제 구조에 맞춰 모델을 만듭니다.</p>
+          <h3><span class="n">1</span>힘장·전하 배정</h3>
+          <div class="howfig"><div class="crop">
+            <svg viewBox="0 0 350 176" role="img" aria-label="사슬 모양으로 이어진 회색 원자들이 하나씩 양전하와 음전하 색으로 바뀌는 그림"><rect x="0" y="0" width="350" height="176" rx="8" fill="#fff"/><path d="M70 112L118 80L166 112L214 80L262 112L310 80" fill="none" stroke="#C9D3DA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g><animate attributeName="opacity" values="0.55;0.55;1;1;0.55;0.55" keyTimes="0;0.2857;0.4;0.5714;0.6571;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><circle cx="214" cy="80" r="14"><animate attributeName="r" values="14;14;26;14;14" keyTimes="0;0.2857;0.37;0.4286;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="0;0;0.5;0;0" keyTimes="0;0.2857;0.37;0.4286;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><set attributeName="fill" to="none"/><set attributeName="stroke" to="#656D76"/><set attributeName="stroke-width" to="2"/><set attributeName="stroke-dasharray" to="4 3"/></circle></g>
+              <circle cx="70" cy="112" r="14" fill="#C9D3DA"><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#15658F;#15658F;#C9D3DA;#C9D3DA" keyTimes="0;0.0429;0.1;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></circle>
+              <circle cx="118" cy="80" r="14" fill="#C9D3DA"><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#C8610C;#C8610C;#C9D3DA;#C9D3DA" keyTimes="0;0.1;0.1571;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></circle>
+              <circle cx="166" cy="112" r="14" fill="#C9D3DA"><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#15658F;#15658F;#C9D3DA;#C9D3DA" keyTimes="0;0.1571;0.2143;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></circle>
+              <circle cx="214" cy="80" r="14" fill="#C9D3DA"><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#C8610C;#C8610C;#C9D3DA;#C9D3DA" keyTimes="0;0.2143;0.2714;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></circle>
+              <circle cx="262" cy="112" r="14" fill="#C9D3DA"><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#15658F;#15658F;#C9D3DA;#C9D3DA" keyTimes="0;0.2714;0.3286;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></circle>
+              <circle cx="310" cy="80" r="14" fill="#C9D3DA"><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#C8610C;#C8610C;#C9D3DA;#C9D3DA" keyTimes="0;0.3286;0.3857;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></circle>
+              <text x="70" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#15658F">−<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0429;0.1;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></text>
+              <text x="118" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#C8610C">+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1;0.1571;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></text>
+              <text x="166" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#15658F">−<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1571;0.2143;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></text>
+              <text x="214" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#C8610C">+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2143;0.2714;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></text>
+              <text x="262" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#15658F">−<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2714;0.3286;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></text>
+              <text x="310" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="700" fill="#C8610C">+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3286;0.3857;0.5714;0.6571;1" dur="7s" repeatCount="indefinite"/></text>
+            </svg>
+          </div></div>
+          <p>원자 하나하나에 서로 밀고 당기는 힘의 세기와 전하를 입혀, 어떤 물질인지 컴퓨터가 구분하게 합니다.</p>
         </div>
         <div>
-          <h3><span class="n">2</span>두 소재를 붙여 경계를 만듭니다</h3>
-          <p>두 소재를 붙여 실제와 같은 경계를 구성하고, 안정된 상태가 될 때까지 둡니다.</p>
+          <h3><span class="n">2</span>셀 조립·평형화</h3>
+          <div class="howfig"><div class="crop">
+            <svg viewBox="0 0 350 176" role="img" aria-label="결정 판 위로 유기물 알갱이들이 차례로 쌓인 뒤 다 같이 짧게 흔들리다가 가라앉는 그림"><rect x="0" y="0" width="350" height="176" rx="8" fill="#fff"/><rect x="12" y="150" width="326" height="18" rx="2" fill="#15658F"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;3 0;-3 0;2 0;-2 0;0 0;0 0" keyTimes="0;0.5;0.54;0.58;0.62;0.66;0.7;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g><animateTransform attributeName="transform" type="translate" values="0 -170;0 -170;0 0;0 0;0 0" keyTimes="0;0.05;0.3;0.78;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".2 0 .3 1;.2 0 .3 1;.42 0 .58 1;.42 0 .58 1"/><rect x="24" y="118" width="48" height="26" rx="4" fill="#C8610C"/></g><g><animateTransform attributeName="transform" type="translate" values="0 -170;0 -170;0 0;0 0;0 0" keyTimes="0;0.1;0.35;0.78;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".2 0 .3 1;.2 0 .3 1;.42 0 .58 1;.42 0 .58 1"/><rect x="88" y="112" width="48" height="32" rx="4" fill="#DB7F2E"/></g><g><animateTransform attributeName="transform" type="translate" values="0 -170;0 -170;0 0;0 0;0 0" keyTimes="0;0.15;0.4;0.78;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".2 0 .3 1;.2 0 .3 1;.42 0 .58 1;.42 0 .58 1"/><rect x="152" y="120" width="48" height="24" rx="4" fill="#C8610C"/></g><g><animateTransform attributeName="transform" type="translate" values="0 -170;0 -170;0 0;0 0;0 0" keyTimes="0;0.2;0.45;0.78;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".2 0 .3 1;.2 0 .3 1;.42 0 .58 1;.42 0 .58 1"/><rect x="216" y="110" width="48" height="34" rx="4" fill="#DB7F2E"/></g><g><animateTransform attributeName="transform" type="translate" values="0 -170;0 -170;0 0;0 0;0 0" keyTimes="0;0.25;0.5;0.78;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".2 0 .3 1;.2 0 .3 1;.42 0 .58 1;.42 0 .58 1"/><rect x="280" y="116" width="48" height="28" rx="4" fill="#C8610C"/></g></g></svg>
+          </div></div>
+          <p>결정 표면 위에 소재를 분자 단위로 쌓고, 온도를 흔들어 준 뒤 실제와 비슷하게 가라앉을 때까지 지켜봅니다.</p>
         </div>
         <div>
-          <h3><span class="n">3</span>힘을 걸어 떼어냅니다</h3>
-          <p>경계에 힘을 걸어 떨어질 때까지의 변화를 남깁니다. 당기는 방향과 미는 방향 모두 다룹니다.</p>
+          <h3><span class="n">3</span>부착에너지 계산</h3>
+          <div class="howfig"><div class="crop">
+            <svg viewBox="0 0 350 176" role="img" aria-label="결정 표면 위 바인더 사슬이 위로 들렸다 가라앉기를 되풀이하고, 오른쪽 그래프에 들리는 높이만큼 에너지가 쌓였다 빠지는 그림"><rect x="14" y="146" width="236" height="20" rx="3" fill="#15658F"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -70;0 -70;0 0" keyTimes="0;0.15;0.5;0.75;1" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1 .42 0 .58 1 .42 0 .58 1 .42 0 .58 1"/><path d="M60 140L105 114L150 140L195 114L240 140" fill="none" stroke="#C9D3DA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="140" r="12" fill="#C8610C"/><circle cx="105" cy="114" r="12" fill="#C8610C"/><circle cx="150" cy="140" r="12" fill="#C8610C"/><circle cx="195" cy="114" r="12" fill="#C8610C"/><circle cx="240" cy="140" r="12" fill="#C8610C"/></g><rect x="272" y="16" width="62" height="144" rx="4" fill="#E8F1F6"/><path d="M276 64H330" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M276 112H330" stroke="#fff" stroke-width="2" opacity=".8"/><clipPath id="hw3g"><rect x="272" y="16" width="0" height="144"><animate attributeName="width" values="0;0;58;58;0" keyTimes="0;0.15;0.5;0.75;1" dur="6.5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1 .42 0 .58 1 .42 0 .58 1 .42 0 .58 1"/></rect></clipPath><g clip-path="url(#hw3g)"><path d="M275 157Q315.4 157 315.4 88T331 19" fill="none" stroke="#A65108" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+          </div></div>
+          <p>계면을 일정한 속도로 떼어 내며 늘어나는 에너지를 적분해 단위 면적당 부착에너지를 구합니다.
+            접촉면의 힘은 가까운 거리뿐 아니라 먼 거리까지 다시 계산해 더하고, 조건마다 여러 번 반복해
+            평균과 오차 범위를 함께 냅니다.</p>
         </div>
         <div>
-          <h3><span class="n">4</span>조건을 바꿔 다시 돌립니다</h3>
-          <p>온도와 성분, 물의 유무가 달라져도 절차는 그대로입니다. 조건끼리 바로 견줄 수 있습니다.</p>
+          <h3><span class="n">4</span>인장·전단</h3>
+          <div class="howfig"><div class="crop">
+            <svg viewBox="0 0 350 176" role="img" aria-label="결정 두 장 사이의 바인더가 인장으로 위아래 벌어졌다가, 전단으로 옆으로 밀리기를 번갈아 보이고, 오른쪽 그래프에 인장·전단 각각의 응력이 따로 쌓이는 그림"><rect x="14" y="136" width="200" height="30" rx="3" fill="#15658F"/><g transform="translate(0 136)"><g><animateTransform attributeName="transform" type="skewX" values="0;0;-21.8;-21.8;0;0" keyTimes="0;0.46;0.56;0.78;0.92;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(0 -136)"><rect x="14" y="66" width="200" height="70" fill="#C8610C"><animate attributeName="y" values="66;66;36;36;66;66;66;66;66" keyTimes="0;0.06;0.22;0.4;0.46;0.56;0.78;0.92;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="height" values="70;70;100;100;70;70;70;70;70" keyTimes="0;0.06;0.22;0.4;0.46;0.56;0.78;0.92;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect></g></g></g><g><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 0;0 -30;0 -30;0 0;0 0" keyTimes="0;0.06;0.22;0.4;0.46;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 0;28 0;28 0;0 0;0 0" keyTimes="0;0.46;0.56;0.78;0.92;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><rect x="14" y="36" width="200" height="30" rx="3" fill="#15658F"/></g><rect x="272" y="16" width="62" height="144" rx="4" fill="#E8F1F6"/><path d="M276 64H330" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M276 112H330" stroke="#fff" stroke-width="2" opacity=".8"/><clipPath id="hw4g1"><rect x="272" y="16" width="0" height="144"><animate attributeName="width" values="0;0;58;58;0;0" keyTimes="0;0.06;0.4;0.46;0.5;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect></clipPath><g clip-path="url(#hw4g1)"><path d="M275 157Q306.1 157 306.1 88T331 19" fill="none" stroke="#A65108" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><clipPath id="hw4g2"><rect x="272" y="16" width="0" height="144"><animate attributeName="width" values="0;0;58;58;0;0" keyTimes="0;0.5;0.56;0.92;0.96;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect></clipPath><g clip-path="url(#hw4g2)"><path d="M275 157Q315.4 157 315.4 88T331 19" fill="none" stroke="#15658F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+          </div></div>
+          <p>결정은 붙잡아 고정하고 반대쪽을 일정한 속도로 당기거나 밀면서, 끊어지는 순간까지의 힘과 변형을 기록합니다.</p>
         </div>
-      </div>
-
-
-
-      <div class="howrow">
-      <dl class="range">
-        <div><dt>온도</dt><dd>213 – 433 K</dd></div>
-        <div><dt>하중</dt><dd>당김 · 밂 · 흐름 · 눌림</dd></div>
-        <div><dt>표면</dt><dd>그대로 · 수산화</dd></div>
-        <div><dt>물</dt><dd>없음 · 계면층 · 분산</dd></div>
-        <div><dt>소재</dt><dd>유기물은 주신 조성대로 분자를 조립합니다 ·
-          무기물은 산화물 · 탄산염 · 점토 · 일부 금속</dd></div>
-      </dl>
-
-      <figure class="scene1">
-        <div class="crop">
-          <video src="assets/layered-tensile.mp4" autoplay muted loop playsinline preload="metadata"
-                 aria-label="층상 구조를 위로 당겨 계면이 떨어지는 분자동역학 계산 장면. 왼쪽은 건조 계면, 오른쪽은 물층이 낀 계면."></video>
-        </div>
-        <figcaption><b>왼쪽</b> 건조 계면 &nbsp;·&nbsp; <b>오른쪽</b> 수분층이 낀 계면 &nbsp;—&nbsp; 물이 끼면 떨어지는 자리가 달라집니다</figcaption>
-      </figure>
       </div>
 
     </div>
@@ -470,103 +317,40 @@
   <!-- 계면 쌍 -->
   <section id="pairs">
     <div class="wrap">
-      <h2>두 소재가 맞닿는 자리라면</h2>
-      <p class="lede">성능과 수명이 떨어지는 자리는 대개 서로 다른 재료가 만나는
-        경계면입니다. 도로포장 · 접착제 · 도장 · 복합재 · 차단 필름 · 지반 개량 —
-        무기 표면과 유기물이 만나는 자리라면 같은 방법으로 다룹니다.</p>
+      <h2>소재 간 부착면이라면 무엇이든</h2>
 
       <ul class="pairs">
         <li>
-          <div class="thumb">
-            <svg viewBox="0 0 260 110" width="100%" aria-hidden="true">
-              <rect width="260" height="110" fill="#E8F1F6"></rect>
-              <rect y="62" width="260" height="48" fill="#15658F" opacity="0.18"></rect>
-              <path d="M0 62H260" stroke="#15658F" stroke-width="2.4"></path>
-              <g fill="#15658F" opacity="0.55">
-                <circle cx="26" cy="80" r="4"></circle><circle cx="66" cy="80" r="4"></circle>
-                <circle cx="106" cy="80" r="4"></circle><circle cx="146" cy="80" r="4"></circle>
-                <circle cx="186" cy="80" r="4"></circle><circle cx="226" cy="80" r="4"></circle>
-                <circle cx="46" cy="98" r="4"></circle><circle cx="86" cy="98" r="4"></circle>
-                <circle cx="126" cy="98" r="4"></circle><circle cx="166" cy="98" r="4"></circle>
-                <circle cx="206" cy="98" r="4"></circle>
-              </g>
-              <path d="M14 36C54 12 94 52 138 28S224 10 250 40" stroke="#C8610C"
-                    stroke-width="2.6" fill="none" stroke-linecap="round"></path>
-            </svg>
+          <div class="body">
+            <h3>고분자 ↔ 산화물 표면 <span class="badge">계산 실적 있음</span></h3>
+            <p class="pair">수지·필름 ↔ 유리 · 세라믹 · 광물</p>
+            <p>도로포장 · 코팅 · 유리/세라믹 접합</p>
           </div>
-          <h3>고분자 ↔ 산화물 표면</h3>
-          <p class="pair">수지·필름 ↔ 유리 · 세라믹 · 광물</p>
-          <p class="badge">계산 실적 있음</p>
-          <p>도로포장, 코팅, 유리·세라믹 접합처럼 무기 표면 위에 유기물을 올리는 자리.</p>
+          <div class="thumb"><svg viewBox="0 0 120 120" role="img" aria-label="각진 광물 알갱이 하나를 수지가 두껍게 감싸고 있다"><path d="M57 30L74 26L95 49L89 82L60 94L32 80L25 55L40 34L57 30" fill="none" stroke="#C8610C" stroke-width="26" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="0;0;-100;100;0;0" keyTimes="0;0.15;0.42;0.42;0.9;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><path d="M40 34L74 26L95 49L89 82L60 94L32 80L25 55Z" fill="#15658F"/><path d="M40 34L58 54L95 49M58 54L60 94M58 54L25 55" fill="none" stroke="#8DB6CC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </li>
         <li>
-          <div class="thumb">
-            <svg viewBox="0 0 260 110" width="100%" aria-hidden="true">
-              <rect width="260" height="110" fill="#E8F1F6"></rect>
-              <g stroke="#15658F" stroke-width="1.4" opacity="0.5">
-                <path d="M20 58V106M50 58V106M80 58V106M110 58V106M140 58V106M170 58V106M200 58V106M230 58V106"></path>
-                <path d="M14 64H246M14 86H246M14 106H246"></path>
-              </g>
-              <g fill="#15658F" opacity="0.8">
-                <circle cx="20" cy="64" r="3"></circle><circle cx="80" cy="64" r="3"></circle>
-                <circle cx="140" cy="64" r="3"></circle><circle cx="200" cy="64" r="3"></circle>
-                <circle cx="50" cy="86" r="3"></circle><circle cx="110" cy="86" r="3"></circle>
-                <circle cx="170" cy="86" r="3"></circle><circle cx="230" cy="86" r="3"></circle>
-              </g>
-              <rect x="18" y="20" width="224" height="24" rx="3" fill="#FDF0E2"
-                    stroke="#C8610C" stroke-width="2"></rect>
-              <g stroke="#C8610C" stroke-width="2.2" stroke-linecap="round">
-                <path d="M60 44V62M130 44V62M200 44V62"></path>
-              </g>
-            </svg>
+          <div class="body">
+            <h3>수지 ↔ 금속 표면</h3>
+            <p class="pair">구조용 접착제 · 도막 ↔ 금속</p>
+            <p>구조용 접착 · 도장 · 방식 피막</p>
           </div>
-          <h3>수지 ↔ 금속 표면</h3>
-          <p class="pair">구조용 접착제 · 도막 ↔ 금속</p>
-          <p>구조용 접착제, 도장, 방식 피막처럼 금속에 유기물을 붙이는 자리.</p>
+          <div class="thumb"><svg viewBox="0 0 120 120" role="img" aria-label="빽빽이 쌓인 금속 원자 위에 수지 한 방울이 앉아 있다"><path d="M20 77C20 45 40 22 60 22C80 22 100 45 100 77C85 77 35 77 20 77Z" fill="#C8610C"><animate attributeName="d" values="M20 77C20 45 40 22 60 22C80 22 100 45 100 77C85 77 35 77 20 77Z;M20 77C20 45 40 22 60 22C80 22 100 45 100 77C85 77 35 77 20 77Z;M20 77C20 45 40 22 60 22C80 22 100 45 100 77C85 77 35 77 20 77Z;M36 -34C36 -48 46 -58 60 -58C74 -58 84 -48 84 -34C84 -2 36 -2 36 -34Z;M36 52C36 38 46 28 60 28C74 28 84 38 84 52C84 84 36 84 36 52Z;M20 77C20 45 40 22 60 22C80 22 100 45 100 77C85 77 35 77 20 77Z;M20 77C20 45 40 22 60 22C80 22 100 45 100 77C85 77 35 77 20 77Z" keyTimes="0;0.42;0.5;0.5;0.62;0.82;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;1;0;1;1;1;1" keyTimes="0;0.42;0.5;0.5;0.62;0.82;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><path d="M36 60C38 47 45 38 54 34" fill="none" stroke="#F7D5B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="opacity" values="1;1;0;0;0;1;1" keyTimes="0;0.42;0.5;0.5;0.62;0.82;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><g opacity="1"><circle cx="12" cy="84" r="7.4" fill="#15658F"/><circle cx="28" cy="84" r="7.4" fill="#15658F"/><circle cx="44" cy="84" r="7.4" fill="#15658F"/><circle cx="60" cy="84" r="7.4" fill="#15658F"/><circle cx="76" cy="84" r="7.4" fill="#15658F"/><circle cx="92" cy="84" r="7.4" fill="#15658F"/><circle cx="108" cy="84" r="7.4" fill="#15658F"/></g><g opacity="0.7"><circle cx="20" cy="98" r="7.4" fill="#15658F"/><circle cx="36" cy="98" r="7.4" fill="#15658F"/><circle cx="52" cy="98" r="7.4" fill="#15658F"/><circle cx="68" cy="98" r="7.4" fill="#15658F"/><circle cx="84" cy="98" r="7.4" fill="#15658F"/><circle cx="100" cy="98" r="7.4" fill="#15658F"/></g><g opacity="0.4"><circle cx="28" cy="112" r="7.4" fill="#15658F"/><circle cx="44" cy="112" r="7.4" fill="#15658F"/><circle cx="60" cy="112" r="7.4" fill="#15658F"/><circle cx="76" cy="112" r="7.4" fill="#15658F"/><circle cx="92" cy="112" r="7.4" fill="#15658F"/></g></svg></div>
         </li>
         <li>
-          <div class="thumb">
-            <svg viewBox="0 0 260 110" width="100%" aria-hidden="true">
-              <rect width="260" height="110" fill="#FDF0E2"></rect>
-              <g fill="#15658F" opacity="0.55">
-                <circle cx="54" cy="40" r="18"></circle>
-                <circle cx="132" cy="74" r="13"></circle>
-                <circle cx="196" cy="38" r="21"></circle>
-                <circle cx="96" cy="94" r="8"></circle>
-              </g>
-              <g fill="none" stroke="#C8610C" stroke-width="2" opacity="0.85">
-                <circle cx="54" cy="40" r="24"></circle>
-                <circle cx="196" cy="38" r="27"></circle>
-                <circle cx="132" cy="74" r="19"></circle>
-              </g>
-            </svg>
+          <div class="body">
+            <h3>기지 ↔ 무기 채움재</h3>
+            <p class="pair">복합재 바탕 ↔ 입자 · 섬유 필러</p>
+            <p>복합재 · 실링재 · 충전제 배합</p>
           </div>
-          <h3>기지 ↔ 무기 채움재</h3>
-          <p class="pair">복합재 바탕 ↔ 입자 · 섬유 필러</p>
-          <p>복합재, 실링재, 충전제 배합처럼 바탕재 안에서 무기 입자와 만나는 자리.</p>
+          <div class="thumb"><svg viewBox="0 0 120 120" role="img" aria-label="정육면체 덩어리의 세 면에 크기가 다른 각진 알갱이가 박혀 있다"><path d="M60 8L106 34L60 60L14 34Z" fill="#FDF0E2" stroke="#C8610C" stroke-width="2.6" stroke-linejoin="round"></path><path d="M14 34L60 60V113L14 87Z" fill="#F7D5B0" stroke="#C8610C" stroke-width="2.6" stroke-linejoin="round"></path><path d="M106 34L60 60V113L106 87Z" fill="#EDB987" stroke="#C8610C" stroke-width="2.6" stroke-linejoin="round"></path><g transform="matrix(.46 .26 -.46 .26 60 8)" fill="#15658F"><g transform="translate(28.8 29.2)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.585;0.645;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-28.8 -29.2)"><path d="M12 20L34 10L46 28L36 46L16 42Z"/></g></g></g><g transform="translate(73 22)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.36;0.42;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-73 -22)"><path d="M62 14L78 12L84 28L68 34Z"/></g></g></g><g transform="translate(71.2 62.8)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.72;0.78;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-71.2 -62.8)"><path d="M56 46L82 44L92 66L74 86L52 72Z"/></g></g></g><g transform="translate(24 70.4)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.495;0.555;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-24 -70.4)"><path d="M16 62L30 58L38 72L24 84L12 76Z"/></g></g></g></g><g transform="matrix(.46 .26 0 .53 14 34)" fill="#15658F"><g transform="translate(23 20)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.81;0.87;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-23 -20)"><path d="M10 12L30 10L34 26L18 32Z"/></g></g></g><g transform="translate(68.4 26.4)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.63;0.69;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-68.4 -26.4)"><path d="M48 12L78 8L90 28L76 46L50 38Z"/></g></g></g><g transform="translate(29.2 64.4)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.405;0.465;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-29.2 -64.4)"><path d="M12 48L38 46L48 64L36 86L12 78Z"/></g></g></g><g transform="translate(72.4 72)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.855;0.915;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-72.4 -72)"><path d="M62 62L80 58L88 74L72 88L60 78Z"/></g></g></g></g><g transform="matrix(.46 -.26 0 .53 60 60)" fill="#15658F"><g transform="translate(28 27.2)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.54;0.6;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-28 -27.2)"><path d="M10 14L36 8L48 28L34 46L12 40Z"/></g></g></g><g transform="translate(74.5 22)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.765;0.825;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-74.5 -22)"><path d="M64 12L82 14L84 30L68 32Z"/></g></g></g><g transform="translate(25.5 70.5)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.45;0.51;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-25.5 -70.5)"><path d="M16 62L30 60L36 76L20 84Z"/></g></g></g><g transform="translate(70.8 66.8)"><g><animateTransform attributeName="transform" type="scale" values="1;1;0;0;1;1" keyTimes="0;0.24;0.32;0.675;0.735;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-70.8 -66.8)"><path d="M50 52L80 46L92 66L78 88L54 82Z"/></g></g></g></g></svg></div>
         </li>
         <li>
-          <div class="thumb">
-            <svg viewBox="0 0 260 110" width="100%" aria-hidden="true">
-              <rect width="260" height="110" fill="#E8F1F6"></rect>
-              <g fill="#15658F" opacity="0.5">
-                <rect x="14" y="10" width="232" height="12" rx="2"></rect>
-                <rect x="14" y="38" width="232" height="12" rx="2"></rect>
-                <rect x="14" y="66" width="232" height="12" rx="2"></rect>
-                <rect x="14" y="94" width="232" height="12" rx="2"></rect>
-              </g>
-              <g fill="#C8610C">
-                <circle cx="52" cy="30" r="4.5"></circle><circle cx="130" cy="30" r="4.5"></circle>
-                <circle cx="208" cy="30" r="4.5"></circle>
-                <circle cx="91" cy="58" r="4.5"></circle><circle cx="169" cy="58" r="4.5"></circle>
-                <circle cx="52" cy="86" r="4.5"></circle><circle cx="130" cy="86" r="4.5"></circle>
-                <circle cx="208" cy="86" r="4.5"></circle>
-              </g>
-            </svg>
+          <div class="body">
+            <h3>유기물 ↔ 층상 광물</h3>
+            <p class="pair">유기 분자 ↔ 점토 · 층상 구조</p>
+            <p>점토 복합재 · 차단 필름 · 지반 개량</p>
           </div>
-          <h3>유기물 ↔ 층상 광물</h3>
-          <p class="pair">유기 분자 ↔ 점토 · 층상 구조</p>
-          <p>점토 복합재, 차단 필름, 지반 개량처럼 층 사이로 유기물이 들어가는 자리.</p>
+          <div class="thumb"><svg viewBox="0 0 120 120" role="img" aria-label="떠 있는 얇은 판 세 장 사이마다 유기 분자가 끼어 있다"><path d="M60 93L110 103L60 113L10 103Z" fill="#15658F" stroke="#fff" stroke-width="1.5"></path><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-128 0;128 0;0 0;0 0" keyTimes="0;0.3;0.5;0.5;0.8;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><polyline points="18,83.5 32,79.5 46,83.5 60,79.5 74,83.5 88,79.5 102,83.5" fill="none" stroke="#C8610C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="18" cy="83.5" r="4.6" fill="#C8610C"/><circle cx="32" cy="79.5" r="4.6" fill="#C8610C"/><circle cx="46" cy="83.5" r="4.6" fill="#C8610C"/><circle cx="60" cy="79.5" r="4.6" fill="#C8610C"/><circle cx="74" cy="83.5" r="4.6" fill="#C8610C"/><circle cx="88" cy="79.5" r="4.6" fill="#C8610C"/><circle cx="102" cy="83.5" r="4.6" fill="#C8610C"/></g><path d="M60 50L110 60L60 70L10 60Z" fill="#15658F" stroke="#fff" stroke-width="1.5"></path><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-128 0;128 0;0 0;0 0" keyTimes="0;0.4;0.6;0.6;0.9;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><polyline points="18,40.5 32,36.5 46,40.5 60,36.5 74,40.5 88,36.5 102,40.5" fill="none" stroke="#C8610C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="18" cy="40.5" r="4.6" fill="#C8610C"/><circle cx="32" cy="36.5" r="4.6" fill="#C8610C"/><circle cx="46" cy="40.5" r="4.6" fill="#C8610C"/><circle cx="60" cy="36.5" r="4.6" fill="#C8610C"/><circle cx="74" cy="40.5" r="4.6" fill="#C8610C"/><circle cx="88" cy="36.5" r="4.6" fill="#C8610C"/><circle cx="102" cy="40.5" r="4.6" fill="#C8610C"/></g><path d="M60 7L110 17L60 27L10 17Z" fill="#15658F" stroke="#fff" stroke-width="1.5"></path></svg></div>
         </li>
       </ul>
     </div>
@@ -576,33 +360,13 @@
   <section id="dataset" class="tinted">
     <div class="wrap">
       <h2>데이터셋을 통한 모의 시뮬레이션</h2>
-      <p class="lede">
-        반복해 쌓인 계산은 그대로 데이터셋이 됩니다. 조건을 넣으면 전체 계산을 돌리기 전에
-        결과를 가늠하고, 가망 있는 후보만 실제 계산으로 넘깁니다. 적용 범위는 일부 물성부터
-        넓혀 가는 중입니다.
-      </p>
+      <p class="lede">여러 조건 하의 순설계 및 역설계를 시뮬레이션합니다.</p>
 
-
-      <ul class="facts">
-        <li><b>5,346</b><span>지금까지 돌린 층상 인장 계산 건수</span></li>
-        <li><b>486</b><span>요인설계로 확인한 계산 재현성 (회)</span></li>
-        <li><b>74<i>%</i></b><span>실험값과의 일치도 — 밀도 95% · 부착력 79%</span></li>
-      </ul>
-      <p class="cap" style="margin-top:14px">선행 과제 「분자동역학·소재정보학 기반 도로
-        건설재료 배합기술」(2022–2026) 수행 결과입니다. 일치도는 같은 조건의 실험값과
-        견준 값입니다.</p>
+      <div class="dsgrid">
+      <div class="cycwrap"><svg class="cyclefig" viewBox="0 0 900 142" role="img" aria-label="쌓인 데이터셋이 모의 예측을 거쳐 후보 선별로 이어지고, 실제 계산 결과가 다시 데이터셋으로 돌아가는 순환 구성도"><rect x="20" y="2" width="92" height="62" rx="4" fill="#15658F"/><rect x="25" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="46" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="67" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="88" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="25" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0;0.1;0.2;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.08;0.18;0.28;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.16;0.26;0.36;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="20.5" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.24;0.34;0.44;1" dur="7s" repeatCount="indefinite"/></rect><rect x="25" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.32;0.42;0.52;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.4;0.5;0.6;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.48;0.58;0.68;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="34" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.56;0.66;0.76;1" dur="7s" repeatCount="indefinite"/></rect><rect x="25" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.64;0.74;0.84;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.72;0.82;0.92;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0;0.1;0.2;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="47.5" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.08;0.18;0.28;1" dur="7s" repeatCount="indefinite"/></rect><text x="124" y="39" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">쌓인 계산 결과</text><path d="M252.0 36.0L292.6 36.0L292.6 41.7L304.0 33.0L292.6 24.3L292.6 30.0L252.0 30.0Z" fill="#15658F"/><path d="M330 2V62H424" fill="none" stroke="#656D76" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M334 52C364.1 39 385.6 11 420 5V27C385.6 33 364.1 61 334 52Z" fill="#8DB6CC" opacity=".55"/><path d="M334 52C364.1 50 385.6 22 420 16" fill="none" stroke="#15658F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="350" cy="44" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0;0.1;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="372" cy="34" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0.18;0.28;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="396" cy="20" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0.36;0.46;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><text x="438" y="39" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">모의 예측</text><path d="M528.0 36.0L568.6 36.0L568.6 41.7L580.0 33.0L568.6 24.3L568.6 30.0L528.0 30.0Z" fill="#15658F"/><rect x="606" y="3" width="102" height="16" rx="2" fill="#C8610C"><animate attributeName="width" values="102;102;70;70;102" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="fill" values="#C8610C;#C8610C;#C9D3DA;#C9D3DA;#C8610C" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite"/></rect><rect x="606" y="24" width="80" height="16" rx="2" fill="#C9D3DA"><animate attributeName="width" values="80;80;100;100;80" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#C8610C;#C8610C;#C9D3DA" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite"/></rect><rect x="606" y="45" width="64" height="16" rx="2" fill="#C9D3DA"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-2 21;-2 21;0 0" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1 .42 0 .58 1 .42 0 .58 1 .42 0 .58 1"/><circle cx="726" cy="11" r="9" fill="#A65108"/><path d="M721.500 11L725 14.500L731 7.500" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="752" y="39" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">후보 선별</text><path d="M790 78V92Q790 102 778 102H596M304 102H134Q122 102 122 90V82" fill="none" stroke="#15658F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 86L122 72L131 86Z" fill="#15658F"/><text x="450" y="107" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="16.5" font-weight="600" fill="#15658F">실제 계산 결과를 다시 데이터셋으로</text><text x="450" y="134" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13.5" font-weight="400" fill="#656D76">계산이 쌓일수록 예측이 가리키는 범위가 좁아집니다</text></svg></div>
 
       <div class="simwrap">
-        <button type="button" class="simtoggle" id="sim-open"
-                aria-expanded="false" aria-controls="sim-adh">
-          <span class="t">시뮬레이션 열기</span>
-          <span class="d">조건을 넣어 물성을 보거나, 목표 물성으로 조건을 찾습니다</span>
-          <span class="chev" aria-hidden="true">▾</span>
-        </button>
-
-        <div class="sim" id="sim-adh" hidden>
-          <p class="simnote" style="margin:0 0 20px"><b>출처</b> 학술지에 투고된 논문의
-            계산 결과입니다. 게재되면 논문 정보로 출처를 갱신합니다.</p>
+        <div class="sim" id="sim-adh">
 
           <div class="tabs2" role="group" aria-label="계산 방향">
             <button type="button" data-tab="fwd" aria-pressed="true">순설계
@@ -612,7 +376,9 @@
           </div>
 
           <!-- 순설계 -->
-          <div id="pane-fwd">
+          <div class="panes">
+            <div id="pane-fwd" class="pane on">
+            <div class="fwdctrl">
             <div class="ctrls">
               <div class="ctrl"><span class="lab">광물</span>
                 <div class="seg" data-ax="mineral"></div></div>
@@ -625,7 +391,14 @@
                        aria-label="온도 선택">
                 <div class="ends"><span>253 K</span><span>333 K</span></div></div>
             </div>
+            </div>
 
+            <div class="propradar fwdradar">
+              <p class="pr-ttl">이 조건의 물성 프로필</p>
+              <div class="pr-body" id="fwd-radarbody"></div>
+            </div>
+
+            <div class="fwdstat">
             <div class="readout">
               <div class="tile"><span class="lab">부착력</span>
                 <span class="val" id="a-wos">—</span><span class="unit">mJ/m²</span>
@@ -633,6 +406,15 @@
               <div class="tile"><span class="lab">인장강도</span>
                 <span class="val" id="a-sp">—</span><span class="unit">MPa</span>
                 <span class="sub" id="a-spsd"></span></div>
+              <div class="tile"><span class="lab">밀도 <small>비노화 벌크</small></span>
+                <span class="val none" id="a-density">—</span><span class="unit">g/cm³</span>
+                <span class="sub">현재 온도 기준</span></div>
+              <div class="tile"><span class="lab">점도</span>
+                <span class="val none">—</span><span class="unit">mPa·s</span>
+                <span class="sub">후보 선정 시에만 계산</span></div>
+              <div class="tile"><span class="lab">체적탄성률 <small>비노화 벌크</small></span>
+                <span class="val none" id="a-bulkmod">—</span><span class="unit">GPa</span>
+                <span class="sub">현재 온도 기준</span></div>
               <div class="tile mode"><span class="lab">파괴 모드</span>
                 <span class="val" id="a-mode">—</span>
                 <span class="sub" id="a-n"></span></div>
@@ -644,10 +426,11 @@
               <div class="bars" id="a-bars"></div>
               <div class="xlab" id="a-xlab"></div>
             </div>
+            </div>
           </div>
 
           <!-- 역설계 -->
-          <div id="pane-inv" hidden>
+          <div id="pane-inv" class="pane">
             <div class="ctrls">
               <div class="ctrl"><span class="lab">목표 부착력
                   <span class="now" id="i-wnow">—</span></span>
@@ -659,84 +442,89 @@
                 <input type="range" id="i-s" min="0" max="100" step="1" value="60"
                        aria-label="목표 인장강도">
                 <div class="ends" id="i-sends"><span></span><span></span></div></div>
+              <button type="button" class="invgo" id="i-go">조건 확정, 계산값과 대조<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5L11.5 7 3 12.5Z" fill="currentColor"/></svg></button>
             </div>
             <p class="simnote" style="margin-top:18px">계산해 둔 조건 가운데 목표에 가까운
-              순서로 보여 줍니다. 아직 새 조성을 지어내는 단계는 아닙니다.</p>
-            <ol class="rank" id="i-rank"></ol>
+              순서로 보여 줍니다.</p>
+
+            <div class="invscan" id="i-scan" hidden>
+              <div class="invring">
+                <svg class="invorbit" viewBox="0 0 200 200" aria-hidden="true">
+                  <circle class="track" cx="100" cy="100" r="78"/>
+                  <g class="lpd"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="1.6s" repeatCount="indefinite"/><circle cx="100" cy="22" r="7"/></g>
+                </svg>
+                <ul class="invstages">
+                  <li>저장된 조건<br>불러오기</li>
+                  <li>부착력 차이<br>계산</li>
+                  <li>인장강도 차이<br>계산</li>
+                  <li>근접 순서로<br>정렬</li>
+                </ul>
+                <p class="invcen">대조 중<span class="dots"><i></i><i></i><i></i></span></p>
+              </div>
+            </div>
+
+            <div class="invresult" id="i-resultwrap">
+              <div class="propradar">
+                <p class="pr-ttl">1위 후보 적합도</p>
+                <div class="pr-body" id="inv-radarbody"></div>
+              </div>
+              <div class="invranked">
+                <div class="rankcrit">
+                  <span>나열 기준</span>
+                  <button type="button" data-crit="total" aria-pressed="true">종합</button>
+                  <button type="button" data-crit="wos" aria-pressed="false">부착력</button>
+                  <button type="button" data-crit="sp" aria-pressed="false">인장강도</button>
+                  <button type="button" class="rerun" id="i-rerun">↺ 재검토</button>
+                </div>
+                <ol class="rank" id="i-rank"></ol>
+              </div>
+            </div>
           </div>
 
-          <p class="simnote" id="a-note"></p>
+          </div>
         </div>
+      </div>
       </div>
     </div>
   </section>
 
-  <!-- 진행 -->
-  <section id="work">
-    <div class="wrap">
-      <h2>상담에서 보고까지</h2>
-      <p class="lede">무엇을 언제 받으시는지 처음에 적어 드리고 시작합니다.</p>
-
-      <div class="io">
-        <div>
-          <h3>주시는 것</h3>
-          <ul>
-            <li>붙이려는 <b>두 소재</b> — 유기물과 무기 표면, 또는 둘 중 하나와 조건</li>
-            <li>사용 <b>조건</b> — 온도, 물이 닿는지, 당기는지 미는지</li>
-            <li>알고 싶은 <b>항목</b> — 평가 항목에서 고르시면 됩니다</li>
-            <li>희망 <b>일정</b></li>
-          </ul>
-        </div>
-        <div>
-          <h3>받으시는 것</h3>
-          <ul>
-            <li><b>조건별 비교표</b> — 반복 수와 편차를 함께</li>
-            <li><b>응력–변위 곡선</b> — 최대값과 그때의 변위</li>
-            <li><b>계면 단면 그림</b> — 떨어진 자리와 남은 층</li>
-            <li><b>해석 문서</b> — 조건·방법·한계를 적은 보고서</li>
-          </ul>
-        </div>
-      </div>
-
-      <ol class="flow">
-        <li><span class="mark">1</span>
-          <div><h3>상담</h3><p>어떤 소재와 조건을 보고 싶으신지 듣습니다.</p></div></li>
-        <li><span class="mark">2</span>
-          <div><h3>범위 정의</h3><p>계산 범위와 일정, 받으실 결과를 문서로 정합니다.</p></div></li>
-        <li><span class="mark">3</span>
-          <div><h3>계산</h3><p>정한 조건으로 계산을 돌리고 진행 상황을 알려 드립니다.</p></div></li>
-        <li><span class="mark">4</span>
-          <div><h3>결과 보고</h3><p>조건별 비교와 해석을 문서로 드리고, 필요하면 만나서 설명합니다.</p></div></li>
-      </ol>
-
-
-      <p class="cap" style="margin-top:20px">소요 기간은 조건 수와 셀 크기, 계산 자원에 따라
-        달라집니다. 범위를 상담에서 먼저 알려 드리고 시작합니다.</p>
-    </div>
-  </section>
 
 
   <!-- 장기 목표 -->
   <section id="vision" class="tinted">
     <div class="wrap">
-      <h2>계산 다음은 실물입니다</h2>
+      <h2>계산 너머의 실증까지</h2>
       <p class="lede">
-        지금은 계산으로 후보를 좁히는 데까지입니다. 다음은 그 후보를 로봇이 만들어 시험하고,
-        그 결과가 다시 계산으로 돌아오게 하는 것입니다.
+        계산으로 후보를 좁히는 것뿐 아니라 자동화 실험실과 연계하여 그 결과를 실증,
+        그 값을 기준으로 다시 계산합니다.
       </p>
 
-      <figure class="prep">
-        <ul>
-          <li><img src="assets/prep-1-mix.jpg" alt="재료를 가열해 교반하는 모습" loading="lazy"></li>
-          <li><img src="assets/prep-2-pour.jpg" alt="실리콘 몰드에 재료를 붓는 모습" loading="lazy"></li>
-          <li><img src="assets/prep-3-cool.jpg" alt="과충진한 몰드를 상온에서 식히는 모습" loading="lazy"></li>
-          <li><img src="assets/prep-4-demold.jpg" alt="식힌 시편을 몰드에서 떼어낸 모습" loading="lazy"></li>
-          <li><img src="assets/prep-5-check.jpg" alt="시편 치수를 재는 모습" loading="lazy"></li>
-          <li><img src="assets/prep-6-test.jpg" alt="시험기에 시편을 걸어 측정하는 모습" loading="lazy"></li>
-        </ul>
-        <figcaption>지금은 사람이 합니다 — 계량·교반 · 몰드 주입 · 냉각 · 탈형 ·
-          치수 검사 · 시험</figcaption>
-      </figure>
+      <ol class="prepsteps">
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M35 32H85V69H35Z" fill="#C8610C"/><circle cx="44" cy="56" r="4" fill="#F7D5B0"><animate attributeName="cy" values="60;37" dur="2.2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.8;1" dur="2.2s" begin="0s" repeatCount="indefinite"/></circle><circle cx="56" cy="56" r="3" fill="#F7D5B0"><animate attributeName="cy" values="60;37" dur="2.2s" begin="-0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.8;1" dur="2.2s" begin="-0.8s" repeatCount="indefinite"/></circle><circle cx="66" cy="56" r="4.5" fill="#F7D5B0"><animate attributeName="cy" values="60;37" dur="2.2s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.8;1" dur="2.2s" begin="-1.5s" repeatCount="indefinite"/></circle><circle cx="76" cy="56" r="3" fill="#F7D5B0"><animate attributeName="cy" values="60;37" dur="2.2s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.8;1" dur="2.2s" begin="-0.4s" repeatCount="indefinite"/></circle><path d="M27 12H32V72H88V12H93" fill="none" stroke="#15658F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="58" width="28" height="9" rx="4.5" fill="#14171A"/><rect x="16" y="76" width="88" height="8" rx="2" fill="#C9D3DA"/><path d="M20 84H100L108 110H12Z" fill="#15658F"/><circle cx="36" cy="97" r="6" fill="#fff"/><circle cx="84" cy="97" r="6" fill="#F0B981"/></svg>
+          <span>가열·교반</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-62 58 38)"><animateTransform attributeName="transform" type="rotate" values="-62 58 38;-62 58 38;-8 58 38;-8 58 38;-62 58 38;-62 58 38" keyTimes="0;0.16;0.3;0.46;0.62;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M38 30H78V62H38Z" fill="#C8610C"/><path d="M34 12V64H82V12" fill="none" stroke="#15658F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M27 38C21 48 22 70 22 94" fill="none" stroke="#C8610C" stroke-width="8" stroke-linecap="butt" pathLength="100" stroke-dasharray="100 200"><animate attributeName="stroke-dashoffset" values="0;0;-101;-101;101;101;0;0" keyTimes="0;0.1;0.16;0.3;0.3;0.62;0.68;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></path><rect x="10" y="90" width="54" height="14" fill="#C8610C"><animate attributeName="y" values="90;90;102;102;90;90" keyTimes="0;0.4;0.46;0.66;0.96;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="height" values="14;14;2;2;14;14" keyTimes="0;0.4;0.46;0.66;0.96;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.36;0.44;0.66;0.68;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect><path d="M6 82V108H68V82" fill="none" stroke="#15658F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>붓기</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(60 40)"><g><animateTransform attributeName="transform" type="scale" values="1;0.72;0.72;1;1" keyTimes="0;0.12;0.2;0.75;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="translate(-60 -40)"><g transform="rotate(0 60 40)"><path d="M60 6V74M49.8 10.76L60 20.96L70.2 10.76M49.8 69.24L60 59.04L70.2 69.24" fill="none" stroke="#5E9ABA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(60 60 40)"><path d="M60 6V74M49.8 10.76L60 20.96L70.2 10.76M49.8 69.24L60 59.04L70.2 69.24" fill="none" stroke="#5E9ABA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(120 60 40)"><path d="M60 6V74M49.8 10.76L60 20.96L70.2 10.76M49.8 69.24L60 59.04L70.2 69.24" fill="none" stroke="#5E9ABA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><rect x="18" y="88" width="84" height="16" fill="#7A4320"><animate attributeName="fill" values="#7A4320;#DB7F2E;#DB7F2E;#7A4320;#7A4320" keyTimes="0;0.12;0.2;0.8;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect><path d="M14 82V108H106V82" fill="none" stroke="#15658F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>냉각</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="40" y="34" width="40" height="62" rx="3" fill="#C8610C"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;12 0;12 0;0 0;0 0" keyTimes="0;0.3;0.45;0.6;0.85;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M28 28H8V104H28V96H20V36H28Z" fill="#15658F"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-12 0;-12 0;0 0;0 0" keyTimes="0;0.3;0.45;0.6;0.85;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M92 28H112V104H92V96H100V36H92Z" fill="#15658F"/></g><g><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.3;0.45;0.6;0.85;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M34 11L19.4 11L19.4 5.3L8 14L19.4 22.7L19.4 17L34 17Z" fill="#14171A"/><path d="M86 17L100.6 17L100.6 22.7L112 14L100.6 5.3L100.6 11L86 11Z" fill="#14171A"/></g></svg>
+          <span>탈형</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="20" width="72" height="46" rx="3" fill="#C8610C"/><rect x="6" y="72" width="108" height="32" rx="3" fill="#15658F"/><path d="M18 72V88M30 72V82M42 72V82M54 72V88M66 72V82M78 72V82M90 72V88M102 72V82" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 10V76" fill="none" stroke="#14171A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(72 0)"><animateTransform attributeName="transform" type="translate" values="72 0;72 0;0 0;0 0;72 0;72 0" keyTimes="0;0.15;0.4;0.5;0.85;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M22 10V76" fill="none" stroke="#14171A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+          <span>치수 측정</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="8" width="10" height="96" rx="2" fill="#15658F"/><rect x="100" y="8" width="10" height="96" rx="2" fill="#15658F"/><rect x="6" y="102" width="108" height="12" rx="3" fill="#15658F"/><path d="M50 88V82L55 76V72L58.3 69L61.7 73L65 70V76L70 82V88Z" fill="#C8610C"/><rect x="55" y="64" width="10" height="14" fill="#C8610C"><animate attributeName="y" values="64;64;58;58;58;58;64" keyTimes="0;0.15;0.42;0.46;0.6;0.84;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="height" values="14;14;20;20;20;20;14" keyTimes="0;0.15;0.42;0.46;0.6;0.84;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="x" values="55;55;56.5;56.5;56.5;55;55" keyTimes="0;0.15;0.42;0.46;0.6;0.84;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="width" values="10;10;7;7;7;10;10" keyTimes="0;0.15;0.42;0.46;0.6;0.84;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="opacity" values="1;1;1;0;0;0;1" keyTimes="0;0.15;0.42;0.43;0.6;0.98;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></rect><rect x="46" y="88" width="28" height="14" rx="2" fill="#14171A"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -6;0 -8;0 -12;0 -12;0 0" keyTimes="0;0.15;0.42;0.46;0.6;0.84;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><path d="M50 54H70V60L65 66V70L61.7 73L58.3 69L55 72V66L50 60Z" fill="#C8610C"/><rect x="10" y="22" width="100" height="12" rx="2" fill="#5E9ABA"/><rect x="52" y="34" width="16" height="14" rx="1" fill="#14171A"/><rect x="46" y="46" width="28" height="8" rx="2" fill="#14171A"/></g></svg>
+          <span>시험</span>
+        </li>
+      </ol>
 
       <div class="vgrid">
         <figure class="vfig">
@@ -748,25 +536,25 @@
         <ol class="vsteps">
           <li>
             <span class="vn">1</span>
-            <div><h3>로봇이 시편을 만든다 <span class="st">계획</span></h3>
+            <div><h3>실물실험 자동화 <span class="st">계획</span></h3>
               <p>협동로봇이 재료를 계량하고 섞어 몰드에 붓습니다. 비전과 열화상으로
                 상태를 보고, 끝나면 회수와 세척까지 맡습니다.</p></div>
           </li>
           <li>
             <span class="vn">2</span>
-            <div><h3>가상 셀에서 먼저 돌린다 <span class="st">계획</span></h3>
+            <div><h3>디지털 트윈 선행 계산 <span class="st">계획</span></h3>
               <p>같은 셀을 가상으로 세워 붓기와 분산을 계산합니다. 실패할 조건을 실물에
                 가기 전에 걸러냅니다.</p></div>
           </li>
           <li>
             <span class="vn">3</span>
-            <div><h3>고장을 미리 겪어 둔다 <span class="st">계획</span></h3>
+            <div><h3>고장 선행 학습 <span class="st">계획</span></h3>
               <p>고장 유형을 정의해 가상에서 일부러 일으키고, 검출 모델을 학습시킵니다.
                 실물에서는 끊긴 곳부터 다시 시작합니다.</p></div>
           </li>
           <li>
             <span class="vn">4</span>
-            <div><h3>시험 결과가 계산으로 돌아온다 <span class="st on">일부 구현</span></h3>
+            <div><h3>결과 환류 <span class="st on">일부 구현</span></h3>
               <p>계산 결과는 이미 데이터베이스로 돌아와 다음 조건을 정합니다. 남은 것은
                 실물 시험값을 같은 자리로 받는 일입니다.</p></div>
           </li>
@@ -781,12 +569,12 @@
     <div class="wrap cbox">
       <div>
         <h2>계산을 맡기시려면</h2>
-        <p class="lede">대상 소재와 알고 싶은 점을 적어 보내 주시면 계산 범위와 일정을
-          회신합니다. 메일로만 받습니다.</p>
+        <p class="lede">다음 주소로 아래 정보를 포함해 문의 주시면 계산 범위 및 일정을
+          포함한 계획을 회신 드립니다.</p>
         <ul class="cask">
-          <li>어떤 두 소재가 맞닿는지</li>
+          <li>맞닿는 두 소재</li>
           <li>알고 싶은 물성</li>
-          <li>온도·수분 같은 사용 조건</li>
+          <li>온도·수분 등 사용 조건</li>
           <li>희망 일정</li>
         </ul>
       </div>
@@ -794,10 +582,7 @@
         <div class="mail"><span class="slot">주소 미정</span></div>
         <a class="btn" href="#contact">
           문의
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M3 9 L14 9 M14 9 L10 5 M14 9 L10 13" stroke="#FFFFFF" stroke-width="2.2"
-                  fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4.500Q1 3 2.500 3H15.500Q17 3 17 4.500L9 10Z" fill="#fff"/><path d="M1 6.700L9 12.200L17 6.700V13.500Q17 15 15.500 15H2.500Q1 15 1 13.500Z" fill="#fff"/></svg>
         </a>
       </div>
     </div>
