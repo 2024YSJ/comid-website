@@ -215,9 +215,6 @@ section{padding-block:var(--sec)}
     scroll-snap-align:start; scroll-snap-stop:normal;
     min-height:calc(100vh - var(--hdh));
     display:flex; flex-direction:column; justify-content:center}
-  /* 꼬리말에도 스냅점을 준다. 없으면 mandatory 가 마지막 섹션 머리에
-     붙들어 꼬리말 높이만큼이 영영 안 보인다. */
-  footer{scroll-snap-align:end}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-snap-type:none} }
 
@@ -725,17 +722,6 @@ main > section + section{border-top:1px solid var(--line)}
   border:1px solid var(--line); border-radius:8px; padding:12px 16px;
   font-family:var(--m); font-size:var(--fs-body); margin-top:20px; flex-wrap:wrap}
 
-footer{border-top:1px solid var(--line); padding-block:24px}
-.ftop{display:grid; gap:28px; grid-template-columns:1fr}
-@media (min-width:640px){ .ftop{grid-template-columns:1.4fr 1fr 1fr} }
-.ftop h4{margin:0 0 10px; font-family:var(--m); font-size:var(--fs-micro); font-weight:600;
-  letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
-.ftop li{font-size:var(--fs-body); color:var(--ink2); padding:3px 0}
-.fbrand{display:flex; align-items:center; gap:10px; margin-bottom:10px}
-.fbrand .nm{font-weight:700; font-size:var(--fs-body)}
-.fbot{display:flex; gap:12px 26px; flex-wrap:wrap; align-items:center;
-  font-size:var(--fs-sm); color:var(--mute)}
-
 /* ── 휴대폰 폭 ─────────────────────────────────────
    글자 크기는 맨 위 토큰이 줄인다. 여기서는 여백과 그림 크기를 줄이고, 섹션마다
    배치를 좁은 폭에 맞게 바꾼다. 마크업에 휴대폰 전용으로 더한 요소에는 .phone-only 를 붙인다. */
@@ -900,5 +886,4 @@ footer{border-top:1px solid var(--line); padding-block:24px}
   .cside{gap:10px; justify-items:center}
   .cside .btn{width:100%; justify-content:center}
   .mail{padding:0; border:0}
-  footer{padding-block:20px}
 }

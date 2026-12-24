@@ -135,7 +135,7 @@ micro 11 · sm 13 · body 15 · lede 15.5 · h3 17 · stat 21 · h2 23 · h1 27p
 ### 섹션 스냅
 
 960px 이상 · 높이 640px 이상에서 `html { scroll-snap-type: y mandatory }`, `main > section`에
-`scroll-snap-align: start`, 꼬리말에 `scroll-snap-align: end`를 준다.
+`scroll-snap-align: start`를 준다.
 
 - **세기를 자바스크립트로 바꾸지 않는다.** "모든 섹션이 한 화면에 들어올 때만 mandatory"
   같은 전부-아니면-전무 방식은, 긴 섹션이 하나라도 생기는 배율(100% 확대처럼 창이 좁아지는
@@ -144,8 +144,7 @@ micro 11 · sm 13 · body 15 · lede 15.5 · h3 17 · stat 21 · h2 23 · h1 27p
   같아야 윗줄·아랫줄이 잘리지 않는다.
 - 한 화면을 넘는 섹션은 기준틀보다 커져(oversized) 그 안에서 스냅이 풀린다. mandatory 여도
   갇히지 않는다. 다만 **섹션의 안쪽 내용(패딩 제외)은 `100vh - --hdh` 안에 들어와야** 한다.
-- 꼬리말에 `scroll-snap-align: end`가 없으면 mandatory 가 마지막 섹션 머리에 붙들어 꼬리말이
-  영영 안 보인다.
+- 꼬리말은 두지 않는다(2026-12-24). 마지막 섹션인 문의에서 페이지가 끝난다
 
 ---
 
