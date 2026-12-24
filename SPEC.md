@@ -151,14 +151,10 @@ Springer Nature·Elsevier 는 저자·기관 웹사이트 게시를 사전 공�
 담당 표기 — **계정**: GitHub·메일 계정 권한이 있어야 하는 일(사용자) · **확인**: 외부에
 물어봐야 아는 일(사용자) · **작업**: 저장소 안에서 끝나는 일.
 
-### 배포까지
+### 저장소
 
-| | 할 일 | 담당 | 메모 |
-|---|---|---|---|
-| 1 | GitHub 에 `comid` 저장소 생성 | 계정 | 공개 저장소 |
-| 2 | `git remote add origin <주소>` → `git push -u origin main` | 계정 | 첫 커밋 2개가 올라간다 |
-| 3 | Settings → Pages → Source 를 **GitHub Actions** 로 | 계정 | 이게 안 되면 워크플로가 배포 단계에서 멈춘다 |
-| 4 | 첫 Actions 실행 확인 | 계정 | `check` 통과 후 `deploy` |
+1~4번은 끝났다 (2026-12-24). 비공개 저장소 `comid-website` 를 만들어 올렸고,
+GitHub Pages 배포는 하지 않기로 해 Actions 에는 검사만 남겼다.
 
 ### 문구·자료
 
