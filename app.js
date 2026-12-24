@@ -157,6 +157,8 @@
     }
     function drawF() {
       var T = D.axes.T[st.i], c = cell(st.i);
+      $("a-cond").textContent = [KO["mineral:" + st.mineral], KO["hyd:" + st.hyd],
+        KO["rate:" + st.rate], T + " K"].join(" · ");
       /* 벌크(밀도·체적탄성률)는 광물·표면 상태·속도와 무관 — 바인더 자체 성질이라
          "비노화(NA)" 상태 하나와 지금 고른 온도로만 찾는다(2026-12-24, an259/an257 실측) */
       var bk = BULK.cells["NA|" + T] || null;
@@ -225,6 +227,8 @@
     function updateTargets() {
       $("i-wnow").textContent = Math.round(tw()) + " mJ/m²";
       $("i-snow").textContent = Math.round(ts()) + " MPa";
+      $("i-cond").textContent = "부착력 " + $("i-wnow").textContent +
+        " · 인장강도 " + $("i-snow").textContent;
     }
     function scoreOf(c, W, S) {
       var dw = (c.wos - W) / (wMax - wMin), ds = (c.sp - S) / (sMax - sMin);
@@ -239,6 +243,7 @@
        "레이더에 더 넣을 만한 요소" 제안 중 선택) — 꼭짓점 수가 4→7로 늘어 축 간격이
        좁아진 만큼 viewBox 를 460×420 으로 더 키우고, 라벨 방향(anchor)과 줄 간격(dy)을
        각 축의 각도(위/아래/좌우 어느 쪽인지)에 따라 계산해 넘치지 않는지 수치로 검증했다 */
+    var gradNo = 0;
     function radarSVG(vals, labels, grad) {
       var cx = 230, cy = 210, R = 80, LR = R + 28;
       var n = vals.length;
@@ -263,11 +268,14 @@
         return '<text x="' + lx + '" y="' + (ly + dy1).toFixed(1) + '" text-anchor="' + anchor + '" class="rlab">' + l + '</text>' +
           '<text x="' + lx + '" y="' + (ly + dy2).toFixed(1) + '" text-anchor="' + anchor + '" class="rval">' + Math.round(v * 100) + '%</text>';
       }).join("");
-      var defs = grad ? '<defs><linearGradient id="radarGrad" x1="0" y1="0" x2="1" y2="1">' +
+      /* 그라데이션 id 는 그릴 때마다 새로 붙인다. 두 레이더가 같은 id 를 쓰면 휴대폰 폭에서
+         숨긴(display:none) 판의 것을 가리켜 채움색이 사라진다 */
+      var gid = "radarGrad" + (++gradNo);
+      var defs = grad ? '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
         '<stop offset="0%" stop-color="#15658F"/><stop offset="100%" stop-color="#C8610C"/></linearGradient></defs>' : '';
-      var fillAttr = grad ? 'url(#radarGrad)' : '#C8610C';
+      var fillAttr = grad ? 'url(#' + gid + ')' : '#C8610C';
       var fillOp = grad ? '.38' : '.28';
-      return '<svg class="radarbig" viewBox="0 0 460 420" role="img" aria-label="물성 레이더 — 꼭짓점마다 값을 표시">' + defs + rings +
+      return '<svg class="radarbig" viewBox="0 0 460 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="물성 레이더 — 꼭짓점마다 값을 표시">' + defs + rings +
         '<polygon points="' + poly + '" fill="' + fillAttr + '" fill-opacity="' + fillOp + '" stroke="#C8610C" stroke-width="2.5"/>' + vertexLabels + '</svg>';
     }
     function fitPercent(d) { return Math.round((1 - Math.min(1, Math.max(0, d))) * 100); }
@@ -315,9 +323,22 @@
         scan.hidden = true; result.hidden = false;
       }, 1300);
     }
+    /* 휴대폰 폭에서는 조건과 결과를 두 단계로 나눠 보인다. 여기서는 .step2 만 달고 떼며,
+       그 표식을 보는 규칙은 style.css 의 휴대폰 블록에만 있다 — 넓은 화면은 그대로다 */
+    function step(id, on) {
+      $(id).classList.toggle("step2", on);
+      if (!window.matchMedia("(max-width:639px)").matches) return;
+      if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView();
+      var to = on ? $(id).querySelector(".stephd") : $(id).querySelector("button, input");
+      to.focus({ preventScroll: true });
+    }
+    $("a-go").addEventListener("click", function () { step("pane-fwd", true); });
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-back]"), function (b) {
+      b.addEventListener("click", function () { step(b.dataset.back, false); });
+    });
     iw.addEventListener("input", updateTargets);
     is.addEventListener("input", updateTargets);
-    $("i-go").addEventListener("click", runReview);
+    $("i-go").addEventListener("click", function () { runReview(); step("pane-inv", true); });
     $("i-rerun").addEventListener("click", runReview);
     Array.prototype.forEach.call($("sim-adh").querySelectorAll(".rankcrit button[data-crit]"), function (b) {
       b.addEventListener("click", function () {
@@ -368,6 +389,22 @@
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sync); }
 })();
 
+/* 휴대폰 폭의 문의 섹션 — 보내실 내용과 진행 절차를 탭으로 나눈다. 고른 쪽은 섹션의
+   data-tab 에 적고, 감추는 일은 style.css 의 휴대폰 블록이 한다. */
+(function () {
+  "use strict";
+  var sec = document.getElementById("contact"), bar = sec && sec.querySelector(".mtabs");
+  if (!bar) return;
+  var tabs = Array.prototype.slice.call(bar.children);
+  function pick(i) {
+    sec.dataset.tab = i;
+    tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+  }
+  tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
+  bar.hidden = false;
+  pick(0);
+})();
+
 /* 산출물 묶음 캐러셀 — 세 묶음을 같은 자리에 겹쳐 두고 돌린다. 숨긴 판도
    자리를 차지하므로 가장 긴 묶음이 높이를 정하고, 넘길 때 칸이 흔들리지 않는다. */
 (function () {
@@ -377,13 +414,17 @@
   var panes = Array.prototype.slice.call(deck.querySelectorAll(".deckpane"));
   var arrows = Array.prototype.slice.call(deck.querySelectorAll(".deckarrow"));
   if (panes.length < 2) return;
+  /* 휴대폰 폭에서는 화살표 대신 묶음 이름 탭으로 고르고, 저절로 넘기지 않는다 */
+  var bar = document.querySelector("#results .mtabs");
+  var tabs = Array.prototype.slice.call(bar.children);
+  var phone = window.matchMedia("(max-width:639px)");
   var at = 0, SHIFT = 5;      // 미끄러지는 폭(%)
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var timer = null, seen = true, hold = false;
   function restart() {
     if (reduce) return;      // 자동 넘김 자체를 켜지 않는다 — 화살표는 그대로 된다
     clearInterval(timer);
-    timer = setInterval(function () { if (seen && !hold) show(at + 1, 1); }, 6000);
+    timer = setInterval(function () { if (seen && !hold && !phone.matches) show(at + 1, 1); }, 6000);
   }
   function show(i, dir) {
     var prev = at;
@@ -406,6 +447,7 @@
         p.setAttribute("aria-hidden", "true");
       }
     });
+    tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === at)); });
   }
   arrows.forEach(function (b) {
     b.addEventListener("click", function () {
@@ -414,6 +456,10 @@
       restart();
     });
   });
+  tabs.forEach(function (b, k) {
+    b.addEventListener("click", function () { if (k !== at) { show(k, k > at ? 1 : -1); restart(); } });
+  });
+  bar.hidden = false;
   deck.addEventListener("keydown", function (e) {
     if (e.key === "ArrowLeft") { show(at - 1, -1); restart(); }
     else if (e.key === "ArrowRight") { show(at + 1, 1); restart(); }
