@@ -267,7 +267,7 @@
         '<stop offset="0%" stop-color="#15658F"/><stop offset="100%" stop-color="#C8610C"/></linearGradient></defs>' : '';
       var fillAttr = grad ? 'url(#radarGrad)' : '#C8610C';
       var fillOp = grad ? '.38' : '.28';
-      return '<svg class="radarbig" viewBox="0 0 460 420" role="img" aria-label="물성 레이더 — 꼭짓점마다 값을 표시">' + defs + rings +
+      return '<svg class="radarbig" viewBox="0 0 460 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="물성 레이더 — 꼭짓점마다 값을 표시">' + defs + rings +
         '<polygon points="' + poly + '" fill="' + fillAttr + '" fill-opacity="' + fillOp + '" stroke="#C8610C" stroke-width="2.5"/>' + vertexLabels + '</svg>';
     }
     function fitPercent(d) { return Math.round((1 - Math.min(1, Math.max(0, d))) * 100); }
