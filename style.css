@@ -299,32 +299,46 @@ main > section + section{border-top:1px solid var(--line)}
 
 
 /* ── 시뮬레이션 토글·탭·랭킹 ───────────────────────── */
-/* 순환도는 그림 안 글자가 토큰 크기로 보이도록 viewBox 없이 배율 1 로만 쓴다. 1280px 미만은
-   제목 아래 한 줄(.row), 그 이상은 판 왼쪽에서 세 단계를 삼각형으로 도는 고리(.ring)다.
+/* 순환도는 판 위 가운데에 한 줄로 놓는다. 그림 안 글자가 토큰 크기로 보이도록 viewBox 없이
+   배율 1 로만 쓴다. 1280px 미만은 620px 폭(.row), 그 이상은 그림을 키운 1006px 폭(.wide)이다.
    그림 셋과 이름은 두 배치가 함께 쓰고 자리만 CSS 로 옮긴다. 720px 미만에서는 숨긴다. */
 .dshead{display:grid; gap:16px}
+.cycwrap{justify-self:center}
 .cyclefig{width:620px; height:100px}
-.cyclefig .ring{display:none}
+.cyclefig .wide{display:none}
 @media (max-width:719px){ .cycwrap{display:none} }
 .dsgrid{margin-top:16px}
 @media (min-width:1280px){
-  #dataset .wrap{display:grid; grid-template-columns:minmax(460px,1fr) minmax(0,760px);
-    gap:22px 28px; align-items:center}
-  .dshead{display:contents}
-  .dshead > :first-child{grid-column:1 / -1}
-  .cycwrap{justify-self:center}
-  .dsgrid{margin:0}
-  .cyclefig{width:460px; height:408px}
+  .dshead{gap:22px}
+  .dsgrid{margin-top:22px}
+  .cyclefig{width:1006px; height:168px}
   .cyclefig .row{display:none}
-  .cyclefig .ring{display:inline}
-  .cyclefig :is(.t1,.t2,.t3){text-anchor:middle}
-  .cyclefig .c1{transform:translate(230px,54px) scale(1.65) translate(-66px,-33px)}
-  .cyclefig .c2{transform:translate(376px,282px) scale(1.65) translate(-377px,-32px)}
-  .cyclefig .c3{transform:translate(97px,282px) scale(1.45) translate(-670px,-32px)}
-  .cyclefig .t1{transform:translate(230px,134px)}
-  .cyclefig .t2{transform:translate(376px,364px)}
-  .cyclefig .t3{transform:translate(90px,364px)}
-  .cyclefig .cap2{transform:translate(230px,402px)}
+  .cyclefig .wide{display:inline}
+  .cyclefig .c1{transform:translate(74px,52px) scale(1.6) translate(-66px,-33px)}
+  .cyclefig .t1{transform:translate(162px,59px)}
+  .cyclefig .a1{transform:translate(330px,52px)}
+  .cyclefig .c2{transform:translate(378px,52px) scale(1.6) translate(-330px,-32px)}
+  .cyclefig .t2{transform:translate(544px,59px)}
+  .cyclefig .a2{transform:translate(670px,52px)}
+  .cyclefig .c3{transform:translate(718px,52px) scale(1.5) translate(-606px,-32px)}
+  .cyclefig .t3{transform:translate(926px,59px)}
+  .cyclefig .cap2{transform:translate(503px,163px)}
+}
+/* 낮은 창에서는 그림 셋만 줄여 판까지 한 화면에 넣는다 */
+@media (min-width:1280px) and (max-height:740px){
+  .dshead{gap:14px}
+  .dsgrid{margin-top:14px}
+  .cyclefig{height:140px}
+  .cyclefig .c1{transform:translate(74px,37px) scale(1.15) translate(-66px,-33px)}
+  .cyclefig .t1{transform:translate(142px,44px)}
+  .cyclefig .a1{transform:translate(338px,37px)}
+  .cyclefig .c2{transform:translate(416px,37px) scale(1.15) translate(-330px,-32px)}
+  .cyclefig .t2{transform:translate(538px,44px)}
+  .cyclefig .a2{transform:translate(694px,37px)}
+  .cyclefig .c3{transform:translate(772px,37px) scale(1.1) translate(-606px,-32px)}
+  .cyclefig .t3{transform:translate(926px,44px)}
+  .cyclefig .loop{transform:translateY(-28px)}
+  .cyclefig .cap2{transform:translate(503px,135px)}
 }
 
 /* 순설계·역설계를 같은 자리에 겹쳐 둔다. 숨긴 판도 자리를 차지해
@@ -592,34 +606,30 @@ main > section + section{border-top:1px solid var(--line)}
   #pane-inv .rank{margin:0; grid-template-rows:repeat(4,1fr); gap:6px; flex:1; min-height:0}
   #pane-inv .rank li{padding:4px 12px; line-height:1.4}
 }
-/* 1280px 이상은 왼쪽을 순환도에 내주고, 판은 폭을 좁히고 높이를 내용에 맞춘다. 순설계는 레이더 옆에 수치를 세로로
-   쌓고 막대를 그 아래에 깐다. 역설계는 순위 줄의 수치를 조건 밑으로 내린다. */
+/* 1280px 이상은 위에 순환도가 크게 놓이므로 판을 낮게 만든다. 입력을 두 열로 놓고, 순설계는
+   레이더·수치·막대를, 역설계는 레이더·순위를 그 옆 한 줄에 둔다. */
 @media (min-width:1280px){
-  .tabs2{width:220px}
-  #pane-fwd .fwdctrl,#pane-inv .ctrls{padding:68px 12px 12px}
-  #pane-fwd .ctrls{gap:18px}
+  .tabs2{width:440px}
+  #pane-fwd .fwdctrl,#pane-inv .ctrls{padding:70px 18px 16px}
+  #pane-fwd .fwdctrl{display:grid; grid-row:1}
+  #pane-fwd .ctrls{grid-template-columns:1.2fr 1fr; gap:16px 14px; align-content:space-evenly}
   #pane-fwd .seg{gap:5px}
-  #pane-fwd .seg button{padding:7px 6px}
-  #pane-fwd{grid-template-columns:220px minmax(0,1.15fr) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);
-    gap:10px 12px}
+  #pane-fwd{grid-template-columns:440px minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.2fr);
+    grid-template-rows:auto; gap:12px}
   #pane-fwd .fwdradar{grid-row:1}
   #pane-fwd .readout{grid-column:3; grid-template-columns:1fr; gap:6px}
   #pane-fwd .tile{padding:5px 12px; line-height:1.4}
   #pane-fwd .tile .sub{display:inline; margin-left:6px}
-  #pane-fwd .tseries{grid-column:2 / 4; padding:10px 14px}
+  #pane-fwd .tseries{grid-column:4; grid-row:1; padding:10px 14px}
   .propradar{padding:10px}
   .radarbig{width:min(100%,256px)}
 
-  #pane-inv{grid-template-columns:220px minmax(0,1fr); gap:0 12px}
-  #pane-inv .invresult{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:0 10px}
-  #pane-inv .invgo{text-wrap:balance}
-  /* 기준 단추 셋은 이름과 재검토 단추 아래 줄로 내린다 */
-  #pane-inv .rankcrit > span{flex:1 0 60%}
-  #pane-inv .rankcrit button{order:2}
-  #pane-inv .rankcrit button.rerun{order:1}
-  #pane-inv .rank li{grid-template-columns:auto 1fr; gap:0 8px; padding-inline:10px; align-content:center}
-  #pane-inv .rank .vals{grid-column:2; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px;
-    text-align:left}
+  #pane-inv{grid-template-columns:440px minmax(0,1fr); gap:0 12px}
+  #pane-inv .ctrls{grid-template-columns:1fr 1fr; gap:14px 20px; align-content:space-evenly}
+  #pane-inv :is(.invgo,.simnote){grid-column:1 / -1}
+  #pane-inv .invresult{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); gap:0 12px}
+  #pane-inv .rank li{padding-inline:12px; gap:10px}
+  #pane-inv .rank .vals small{display:inline; margin-left:8px}
   #pane-inv .rank .fitpct{margin:0}
 }
 
