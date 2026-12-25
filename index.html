@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COMID</title>
 <meta name="description" content="분자동역학으로 두 소재가 맞닿는 면의 부착력을 평가하고 소재설계를 돕습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261225b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20261225o">
 </head>
 <body>
 <header>
@@ -16,16 +16,18 @@
     <a class="logo" href="#top">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="26" height="12.1" rx="2" fill="#C8610C"/><rect x="0" y="13.9" width="26" height="12.1" rx="2" fill="#15658F"/></svg>
       <span class="nm">COMID</span>
-      <span class="ex" aria-label="COnstruction Materials Integrated Design"><b>CO</b>nstruction <b>M</b>aterials <b>I</b>ntegrated <b>D</b>esign</span>
+      <span class="ex" aria-label="Composition-Oriented Molecular Interface Design"><b>C</b>omposition-<b>O</b>riented <b>M</b>olecular <b>I</b>nterface <b>D</b>esign</span>
     </a>
-    <nav>
-      <a href="#top"><span data-l="ko">메인</span><span data-l="en">Home</span></a>
-      <a href="#compose"><span data-l="ko">개요</span><span data-l="en">Overview</span></a>
-      <a href="#results"><span data-l="ko">평가 항목</span><span data-l="en">Metrics</span></a>
-      <a href="#how"><span data-l="ko">파악 방법</span><span data-l="en">Method</span></a>
-      <a href="#pairs"><span data-l="ko">활용 분야</span><span data-l="en">Applications</span></a>
-      <a href="#dataset"><span data-l="ko">시뮬레이션</span><span data-l="en">Simulation</span></a>
-      <a href="#vision"><span data-l="ko">장기 목표</span><span data-l="en">Roadmap</span></a>
+    <button type="button" class="mbtn" aria-expanded="false" aria-controls="sitenav">
+      <i></i><span data-l="ko">메뉴</span><span data-l="en">Menu</span>
+    </button>
+    <nav id="sitenav">
+      <a href="#compose"><span data-l="ko">원리</span><span data-l="en">Principle</span></a>
+      <a href="#results"><span data-l="ko">산출물</span><span data-l="en">Outputs</span></a>
+      <a href="#how"><span data-l="ko">계산 과정</span><span data-l="en">Process</span></a>
+      <a href="#pairs"><span data-l="ko">적용 분야</span><span data-l="en">Applications</span></a>
+      <a href="#dataset"><span data-l="ko">모의 설계</span><span data-l="en">Design demo</span></a>
+      <a href="#vision"><span data-l="ko">향후 계획</span><span data-l="en">Plans</span></a>
     </nav>
     <!-- 영문 번역을 다 채운 뒤 아래 주석을 풀어 되살린다 (SPEC §8 9번).
          본문의 data-l="en" 짝은 그대로 두었고, app.js 가 ko 로 고정한다.
@@ -33,7 +35,7 @@
       <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div> -->
-    <a class="btn sm" href="#contact"><span data-l="ko">문의</span><span data-l="en">Contact</span></a>
+    <a class="btn sm" href="#contact"><span data-l="ko">계산 의뢰</span><span data-l="en">Request</span></a>
   </div>
 </header>
 
@@ -48,33 +50,28 @@
     <div class="herogrid">
       <div class="htext">
         <p class="eyebrow ko">
-          <span data-l="ko">건설재료 통합설계</span>
-          <span data-l="en">Construction Materials Integrated Design</span>
+          <span data-l="ko">조성 기반 분자 계면 설계</span>
+          <span data-l="en">Composition-Oriented Molecular Interface Design</span>
         </p>
-        <p class="eyebrow acr" aria-label="COMID — COnstruction Materials Integrated Design">
-          <b>CO</b>nstruction <b>M</b>aterials <b>I</b>ntegrated <b>D</b>esign
+        <p class="eyebrow acr" aria-label="COMID — Composition-Oriented Molecular Interface Design">
+          <b>C</b>omposition-<b>O</b>riented <b>M</b>olecular <b>I</b>nterface <b>D</b>esign
         </p>
         <h1>
           <span data-l="ko">물성 파악 및<br>소재 간 부착력 계산</span>
           <span data-l="en">We calculate adhesion<br>where two materials meet</span>
         </h1>
         <p class="sub">
-          <span data-l="ko">조성을 보내 주시면 물성과 소재 간 부착력을 계산해 드립니다.</span>
-          <span data-l="en">We compute adhesion between your organic formulation and a
-            given inorganic material.</span>
+          <span data-l="ko">주어진 조성의 물성과 소재 간 부착력을 분석합니다.</span>
+          <span data-l="en">We analyze the properties of a given composition and its adhesion to other materials.</span>
         </p>
         <div class="act">
           <a class="btn" href="#contact">
-            <span data-l="ko">문의</span><span data-l="en">Contact</span>
+            <span data-l="ko">계산 의뢰</span><span data-l="en">Request</span>
           </a>
           <a class="btn alt" href="#compose">
             <span data-l="ko">더 알아보고 싶다면</span><span data-l="en">Learn more</span>
           </a>
         </div>
-
-        <ul class="score">
-          <li><b>95<i>%</i></b><span>밀도 실험값 일치도</span></li>
-        </ul>
       </div>
 
       <figure class="heroart" tabindex="0">
@@ -143,7 +140,7 @@
     </div>
   </section>
 
-  <!-- 평가 항목 3×3 -->
+  <!-- 산출물 -->
   <section id="results" class="tinted">
     <div class="wrap">
       <h2>산출물 목록</h2>
@@ -317,8 +314,9 @@
 
       <ul class="pairs">
         <li>
+          <span class="badge">계산 실적 있음</span>
           <div class="body">
-            <h3>고분자 ↔ <br class="phone-only">산화물 표면 <span class="badge">계산 실적 있음</span></h3>
+            <h3>고분자 ↔ <br class="phone-only">산화물 표면</h3>
             <p class="en" lang="en">Polymer ↔ Oxide surface</p>
             <p class="pair">수지·필름 ↔ 유리 · 세라믹 · 광물</p>
             <p>도로포장 · 코팅 · 유리/세라믹 접합</p>
@@ -364,7 +362,7 @@
           <h2>데이터셋을 통한 모의 시뮬레이션</h2>
           <p class="lede">여러 조건 하의 순설계 및 역설계를 시뮬레이션합니다.</p>
         </div>
-        <div class="cycwrap"><svg class="cyclefig" viewBox="0 0 620 100" role="img" aria-label="쌓인 데이터셋이 모의 예측을 거쳐 후보 선별로 이어지고, 실제 계산 결과가 다시 데이터셋으로 돌아가는 순환 구성도"><g transform="translate(30 25) scale(.62) translate(-66 -33)"><rect x="20" y="2" width="92" height="62" rx="4" fill="#15658F"/><rect x="25" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="46" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="67" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="88" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="25" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0;0.1;0.2;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.08;0.18;0.28;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.16;0.26;0.36;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="20.5" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.24;0.34;0.44;1" dur="7s" repeatCount="indefinite"/></rect><rect x="25" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.32;0.42;0.52;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.4;0.5;0.6;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.48;0.58;0.68;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="34" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.56;0.66;0.76;1" dur="7s" repeatCount="indefinite"/></rect><rect x="25" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.64;0.74;0.84;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.72;0.82;0.92;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0;0.1;0.2;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="47.5" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.08;0.18;0.28;1" dur="7s" repeatCount="indefinite"/></rect></g><text x="66" y="32" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">쌓인 계산 결과</text><path transform="translate(212 25) scale(.62) translate(-278 -33)" d="M252.0 36.0L292.6 36.0L292.6 41.7L304.0 33.0L292.6 24.3L292.6 30.0L252.0 30.0Z" fill="#15658F"/><g transform="translate(265 25) scale(.62) translate(-377 -32)"><path d="M330 2V62H424" fill="none" stroke="#656D76" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M334 52C364.1 39 385.6 11 420 5V27C385.6 33 364.1 61 334 52Z" fill="#8DB6CC" opacity=".55"/><path d="M334 52C364.1 50 385.6 22 420 16" fill="none" stroke="#15658F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="350" cy="44" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0;0.1;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="372" cy="34" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0.18;0.28;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="396" cy="20" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0.36;0.46;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle></g><text x="301" y="32" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">모의 예측</text><path transform="translate(408 25) scale(.62) translate(-554 -33)" d="M528.0 36.0L568.6 36.0L568.6 41.7L580.0 33.0L568.6 24.3L568.6 30.0L528.0 30.0Z" fill="#15658F"/><g transform="translate(478 25) scale(.62) translate(-670 -32)"><rect x="606" y="3" width="102" height="16" rx="2" fill="#C8610C"><animate attributeName="width" values="102;102;70;70;102" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="fill" values="#C8610C;#C8610C;#C9D3DA;#C9D3DA;#C8610C" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite"/></rect><rect x="606" y="24" width="80" height="16" rx="2" fill="#C9D3DA"><animate attributeName="width" values="80;80;100;100;80" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#C8610C;#C8610C;#C9D3DA" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite"/></rect><rect x="606" y="45" width="64" height="16" rx="2" fill="#C9D3DA"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-2 21;-2 21;0 0" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><circle cx="726" cy="11" r="9" fill="#A65108"/><path d="M721.500 11L725 14.500L731 7.500" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="531" y="32" text-anchor="start" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">후보 선별</text><path d="M566 40V56Q566 66 556 66H458M162 66H40Q30 66 30 56V55" fill="none" stroke="#15658F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 57L30 46L38 57Z" fill="#15658F"/><text x="310" y="72" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="16.5" font-weight="600" fill="#15658F">실제 계산 결과를 다시 데이터셋으로</text><text x="310" y="95" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13.5" font-weight="400" fill="#656D76">계산이 쌓일수록 예측이 가리키는 범위가 좁아집니다</text></svg></div>
+        <div class="cycwrap"><svg class="cyclefig" role="img" aria-label="쌓인 데이터셋이 모의 예측을 거쳐 후보 선별로 이어지고, 실제 계산 결과가 다시 데이터셋으로 돌아가는 순환 구성도"><g class="c1" transform="translate(30 25) scale(.62) translate(-66 -33)"><rect x="20" y="2" width="92" height="62" rx="4" fill="#15658F"/><rect x="25" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="46" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="67" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="88" y="7" width="19" height="11.5" rx="1" fill="#8DB6CC"/><rect x="25" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0;0.1;0.2;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.08;0.18;0.28;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="20.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.16;0.26;0.36;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="20.5" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.24;0.34;0.44;1" dur="7s" repeatCount="indefinite"/></rect><rect x="25" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.32;0.42;0.52;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.4;0.5;0.6;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="34" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.48;0.58;0.68;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="34" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.56;0.66;0.76;1" dur="7s" repeatCount="indefinite"/></rect><rect x="25" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.64;0.74;0.84;1" dur="7s" repeatCount="indefinite"/></rect><rect x="46" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.72;0.82;0.92;1" dur="7s" repeatCount="indefinite"/></rect><rect x="67" y="47.5" width="19" height="11.5" rx="1" fill="#fff" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0;0.1;0.2;1" dur="7s" repeatCount="indefinite"/></rect><rect x="88" y="47.5" width="19" height="11.5" rx="1" fill="#F0B981" opacity=".35"><animate attributeName="opacity" values=".35;.35;1;1;.35" keyTimes="0;0.08;0.18;0.28;1" dur="7s" repeatCount="indefinite"/></rect></g><text class="t1" transform="translate(66 32)" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">쌓인 계산 결과</text><path class="row" transform="translate(212 25) scale(.62) translate(-278 -33)" d="M252.0 36.0L292.6 36.0L292.6 41.7L304.0 33.0L292.6 24.3L292.6 30.0L252.0 30.0Z" fill="#15658F"/><g class="c2" transform="translate(265 25) scale(.62) translate(-377 -32)"><path d="M330 2V62H424" fill="none" stroke="#656D76" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M334 52C364.1 39 385.6 11 420 5V27C385.6 33 364.1 61 334 52Z" fill="#8DB6CC" opacity=".55"/><path d="M334 52C364.1 50 385.6 22 420 16" fill="none" stroke="#15658F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="350" cy="44" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0;0.1;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="372" cy="34" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0.18;0.28;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle><circle cx="396" cy="20" r="0" fill="#C8610C"><animate attributeName="r" values="0;0;5;5;0" keyTimes="0;0.36;0.46;0.85;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></circle></g><text class="t2" transform="translate(301 32)" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">모의 예측</text><path class="row" transform="translate(408 25) scale(.62) translate(-554 -33)" d="M528.0 36.0L568.6 36.0L568.6 41.7L580.0 33.0L568.6 24.3L568.6 30.0L528.0 30.0Z" fill="#15658F"/><g class="c3" transform="translate(478 25) scale(.62) translate(-670 -32)"><rect x="606" y="3" width="102" height="16" rx="2" fill="#C8610C"><animate attributeName="width" values="102;102;70;70;102" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="fill" values="#C8610C;#C8610C;#C9D3DA;#C9D3DA;#C8610C" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite"/></rect><rect x="606" y="24" width="80" height="16" rx="2" fill="#C9D3DA"><animate attributeName="width" values="80;80;100;100;80" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><animate attributeName="fill" values="#C9D3DA;#C9D3DA;#C8610C;#C8610C;#C9D3DA" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite"/></rect><rect x="606" y="45" width="64" height="16" rx="2" fill="#C9D3DA"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-2 21;-2 21;0 0" keyTimes="0;0.2;0.5;0.8;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><circle cx="726" cy="11" r="9" fill="#A65108"/><path d="M721.500 11L725 14.500L731 7.500" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><text class="t3" transform="translate(531 32)" font-family="IBM Plex Sans KR, sans-serif" font-size="19" font-weight="700" fill="#14171A">후보 선별</text><g class="row"><path d="M566 40V56Q566 66 556 66H458M162 66H40Q30 66 30 56V55" fill="none" stroke="#15658F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 57L30 46L38 57Z" fill="#15658F"/><text x="310" y="72" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="16" font-weight="600" fill="#15658F">실제 계산 결과를 다시 데이터셋으로</text></g><g class="wide a1"><path d="M-32 0H12" fill="none" stroke="#15658F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 -13L32 0L10 13Z" fill="#15658F"/></g><g class="wide a2"><path d="M-32 0H12" fill="none" stroke="#15658F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 -13L32 0L10 13Z" fill="#15658F"/></g><g class="wide la"><path d="M997 -62V-10Q997 0 987 0H668M368 0H92Q82 0 82 -10V-12" fill="none" stroke="#15658F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 -9L82 -29L95 -9Z" fill="#15658F"/><text x="518" y="6" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="16" font-weight="600" fill="#15658F">실제 계산 결과를 다시 데이터셋으로</text></g><g class="wide lb"><path d="M861 -46V-10Q861 0 851 0H600M300 0H65Q55 0 55 -10V-12" fill="none" stroke="#15658F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 -9L55 -29L68 -9Z" fill="#15658F"/><text x="450" y="6" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="16" font-weight="600" fill="#15658F">실제 계산 결과를 다시 데이터셋으로</text></g><text class="cap2" transform="translate(310 95)" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="400" fill="#656D76">계산이 쌓일수록 예측이 가리키는 범위가 좁아집니다</text></svg></div>
       </div>
 
       <div class="dsgrid">
@@ -404,9 +402,7 @@
             </div>
 
             <div class="propradar fwdradar">
-              <p class="pr-ttl">이 조건의 물성 프로필</p>
               <div class="pr-body" id="fwd-radarbody"></div>
-              <p class="pr-note">계산값 중 최댓값 대비 · 탄성계수는 체적탄성계수</p>
             </div>
 
             <div class="fwdstat">
@@ -480,9 +476,7 @@
 
             <div class="invresult" id="i-resultwrap">
               <div class="propradar">
-                <p class="pr-ttl">1위 후보 적합도</p>
                 <div class="pr-body" id="inv-radarbody"></div>
-                <p class="pr-note">부착력·인장강도는 목표 대비, 나머지는 최댓값 대비</p>
               </div>
               <div class="invranked">
                 <div class="rankcrit">
@@ -507,7 +501,7 @@
 
 
 
-  <!-- 장기 목표 -->
+  <!-- 향후 계획 -->
   <section id="vision" class="tinted">
     <div class="wrap">
       <h2>계산 너머의 실증까지</h2>
@@ -626,20 +620,29 @@
           </ul>
         </div>
         <div class="cside">
-          <!-- 주소가 정해지면 mailto: 바로 뒤, 아래 .mail 두 자리에 넣는다 -->
-          <a class="btn" href="mailto:?subject=%5BCOMID%5D%20%EA%B3%84%EC%82%B0%20%EB%AC%B8%EC%9D%98&amp;body=1.%20%EB%A7%9E%EB%8B%BF%EB%8A%94%20%EB%91%90%20%EC%86%8C%EC%9E%AC%3A%20%0D%0A2.%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%AC%BC%EC%84%B1%3A%20%0D%0A3.%20%EC%98%A8%EB%8F%84%C2%B7%EC%88%98%EB%B6%84%20%EB%93%B1%20%EC%82%AC%EC%9A%A9%20%EC%A1%B0%EA%B1%B4%3A%20%0D%0A4.%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%0D%0A">
+          <a class="btn" href="mailto:tyun@kict.re.kr?subject=%5BCOMID%5D%20%EA%B3%84%EC%82%B0%20%EB%AC%B8%EC%9D%98&amp;body=1.%20%EB%A7%9E%EB%8B%BF%EB%8A%94%20%EB%91%90%20%EC%86%8C%EC%9E%AC%3A%20%0D%0A2.%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%AC%BC%EC%84%B1%3A%20%0D%0A3.%20%EC%98%A8%EB%8F%84%C2%B7%EC%88%98%EB%B6%84%20%EB%93%B1%20%EC%82%AC%EC%9A%A9%20%EC%A1%B0%EA%B1%B4%3A%20%0D%0A4.%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%0D%0A">
             메일로 문의하기
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4.500Q1 3 2.500 3H15.500Q17 3 17 4.500L9 10Z" fill="#fff"/><path d="M1 6.700L9 12.200L17 6.700V13.500Q17 15 15.500 15H2.500Q1 15 1 13.500Z" fill="#fff"/></svg>
           </a>
-          <div class="mail"><span class="slot">주소 미정</span></div>
+          <a class="mail" href="mailto:tyun@kict.re.kr">tyun@kict.re.kr</a>
         </div>
       </div>
       </div>
     </div>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div>
+          <span class="copy">© 2026 COMID. All rights reserved.</span>
+          <span><b>제작</b>윤성진 <a href="mailto:sjyoon1101@gmail.com">sjyoon1101@gmail.com</a></span>
+          <span><b>담당</b>윤태영 <a href="mailto:tyun@kict.re.kr">tyun@kict.re.kr</a></span>
+        </div>
+      </div>
+    </footer>
   </section>
 
 </main>
 
-<script src="app.js?v=20261225b" defer></script>
+<script src="app.js?v=20261225o" defer></script>
 </body>
 </html>

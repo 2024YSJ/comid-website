@@ -23,7 +23,7 @@
 
 (function () {
   "use strict";
-  var links = Array.prototype.slice.call(document.querySelectorAll(".hd nav a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".hd .logo, .hd nav a"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
   if (!links.length || !sections.length) return;
   var head = document.querySelector("header");
@@ -48,7 +48,7 @@
     var sec = current();
     var id = sec ? "#" + sec.id : "";
     links.forEach(function (a) {
-      // 내비에 없는 섹션(문의)에서는 아무것도 켜지 않는다
+      // 메인에서는 로고 옆 풀이가 켜진다. 계산 의뢰는 버튼이라 아무것도 켜지 않는다
       a.setAttribute("aria-current", String(a.getAttribute("href") === id));
     });
   }
@@ -183,7 +183,7 @@
 
       var radarBody = $("fwd-radarbody");
       if (c) {
-        radarBody.innerHTML = radarHTML([c.wos / wMax, bk ? bk.density / densMax : null, null,
+        radarBody.innerHTML = radarHTML([c.wos / wMax, bk ? bk.density / densMax : null, bk ? bk.ced / cedMax : null,
           c.sp / sMax, bk ? bk.bulk_modulus / bmMax : null]);
       } else {
         radarBody.innerHTML = '<p class="pr-empty">이 조건은 아직 계산하지 않아 레이더를 그릴 수 없습니다.</p>';
@@ -196,10 +196,11 @@
     var ss = keys.map(function (k) { return D.cells[k].sp; });
     var wMin = Math.floor(Math.min.apply(null, ws)), wMax = Math.ceil(Math.max.apply(null, ws));
     var sMin = Math.floor(Math.min.apply(null, ss)), sMax = Math.ceil(Math.max.apply(null, ss));
-    /* 레이더의 밀도·탄성계수 축은 바인더 자체 성질(비노화 NA, 지금 쓰는 5개 온도)의
+    /* 레이더의 밀도·응집에너지밀도·탄성계수 축은 바인더 자체 성질(비노화 NA, 지금 쓰는 5개 온도)의
        최댓값 대비 수준 — 광물·표면·속도와 무관하다(2026-12-24, 레이더 축 추가 지시) */
     var bulkByT = D.axes.T.map(function (T) { return BULK.cells["NA|" + T]; }).filter(Boolean);
     var densMax = Math.max.apply(null, bulkByT.map(function (b) { return b.density; }));
+    var cedMax = Math.max.apply(null, bulkByT.map(function (b) { return b.ced; }));
     var bmMax = Math.max.apply(null, bulkByT.map(function (b) { return b.bulk_modulus; }));
     $("i-wends").innerHTML = "<span>" + wMin + "</span><span>" + wMax + "</span>";
     $("i-sends").innerHTML = "<span>" + sMin + "</span><span>" + sMax + "</span>";
@@ -223,10 +224,10 @@
       return Math.sqrt(dw * dw + ds * ds);
     }
     /* 레이더 — 순설계와 역설계가 함께 쓴다. 값은 0~1 이고 자료가 없는 축은 null 로 준다.
-       점도는 쓸 수 있는 계산값이 아직 없어 "자료 없음"으로 적고 다각형도 건너뛴다. 0% 로
-       그리면 점도가 낮다는 뜻으로 읽힌다. 탄성계수는 체적탄성계수다.
+       null 인 축은 "자료 없음"으로 적고 다각형도 건너뛴다. 0% 로 그리면 값이 낮다는 뜻으로
+       읽힌다. 탄성계수는 체적탄성계수다.
        이름과 값은 SVG 밖 HTML 로 얹는다. 도형은 칸에 맞춰 커지고 글자는 토큰 크기를 지킨다. */
-    var AXES = ["부착력", "밀도", "점도", "인장강도", "탄성계수"], SIDE = ["t", "r", "b", "b", "l"], gradNo = 0;
+    var AXES = ["부착력", "밀도", "응집에너지밀도", "인장강도", "탄성계수"], SIDE = ["t", "r", "br", "bl", "l"], gradNo = 0;
     function radarHTML(vals) {
       var W = 340, H = 270, cx = 170, cy = 142, R = 86;
       function at(i, r) {
@@ -283,7 +284,7 @@
           var fitW = 1 - Math.abs(r.c.wos - W) / (wMax - wMin);
           var fitS = 1 - Math.abs(r.c.sp - S) / (sMax - sMin);
           var bk = BULK.cells["NA|" + p[2]] || null;
-          $("inv-radarbody").innerHTML = radarHTML([fitW, bk ? bk.density / densMax : null, null,
+          $("inv-radarbody").innerHTML = radarHTML([fitW, bk ? bk.density / densMax : null, bk ? bk.ced / cedMax : null,
             fitS, bk ? bk.bulk_modulus / bmMax : null]);
         }
       });
@@ -329,7 +330,22 @@
   }).catch(function (e) { console.error("시뮬레이션 데이터를 불러오지 못했습니다.", e); });
 })();
 
-/* 헤더 구분선은 스크롤했을 때만 보인다 */
+/* 1080px 미만의 메뉴 여닫기. 항목을 고르거나 밖을 누르거나 Esc 를 누르면 닫힌다 */
+(function () {
+  "use strict";
+  var hd = document.querySelector("header"), btn = hd && hd.querySelector(".mbtn");
+  if (!btn) return;
+  function set(on) { hd.classList.toggle("open", on); btn.setAttribute("aria-expanded", String(on)); }
+  btn.addEventListener("click", function () { set(!hd.classList.contains("open")); });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("header nav a") || !hd.contains(e.target)) set(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && hd.classList.contains("open")) { set(false); btn.focus(); }
+  });
+})();
+
+/* 막대 뒤를 흐리는 효과는 스크롤했을 때만 켠다 */
 (function () {
   "use strict";
   var hd = document.querySelector("header");
