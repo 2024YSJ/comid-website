@@ -187,6 +187,11 @@ html{scroll-padding-top:var(--hdh)}
   transition:color .12s ease}
 /* 현재 섹션은 색과 밑줄로만 표시한다. 크기를 바꾸면 글자 크기 종류가 하나 늘고 내비가 흔들린다 */
 .hd nav a[aria-current="true"]{color:var(--warm-ink); border-bottom-color:var(--warm)}
+/* 로고 옆 풀이가 메인의 목차 항목이다. 밑줄은 ::after 로 그어 글자 자리를 건드리지 않는다 */
+.logo .ex{position:relative; transition:color .12s ease}
+.logo:hover .ex,.logo[aria-current="true"] .ex{color:var(--warm-ink)}
+.logo[aria-current="true"] .ex::after{content:""; position:absolute; left:11px; right:0; bottom:-5px;
+  height:2px; background:var(--warm)}
 
 /* 1080px 미만 — 같은 내비를 메뉴 버튼 뒤에 접어 둔다. 여닫기는 app.js 가 header.open 으로 한다 */
 .mbtn{display:none}

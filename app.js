@@ -23,7 +23,7 @@
 
 (function () {
   "use strict";
-  var links = Array.prototype.slice.call(document.querySelectorAll(".hd nav a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".hd .logo, .hd nav a"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
   if (!links.length || !sections.length) return;
   var head = document.querySelector("header");
@@ -48,7 +48,7 @@
     var sec = current();
     var id = sec ? "#" + sec.id : "";
     links.forEach(function (a) {
-      // 내비에 없는 섹션(메인, 계산 의뢰)에서는 아무것도 켜지 않는다
+      // 메인에서는 로고 옆 풀이가 켜진다. 계산 의뢰는 버튼이라 아무것도 켜지 않는다
       a.setAttribute("aria-current", String(a.getAttribute("href") === id));
     });
   }
