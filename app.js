@@ -159,7 +159,7 @@
       var T = D.axes.T[st.i], c = cell(st.i);
       $("a-cond").textContent = [KO["mineral:" + st.mineral], KO["hyd:" + st.hyd],
         KO["rate:" + st.rate], T + " K"].join(" · ");
-      /* 벌크(밀도·체적탄성률)는 광물·표면 상태·속도와 무관 — 바인더 자체 성질이라
+      /* 벌크(밀도·체적탄성계수)는 광물·표면 상태·속도와 무관 — 바인더 자체 성질이라
          "비노화(NA)" 상태 하나와 지금 고른 온도로만 찾는다(2026-12-24, an259/an257 실측) */
       var bk = BULK.cells["NA|" + T] || null;
       $("a-density").textContent = bk ? bk.density.toFixed(3) : EM;
@@ -183,15 +183,8 @@
 
       var radarBody = $("fwd-radarbody");
       if (c) {
-        var lvlW = c.wos / wMax, lvlS = c.sp / sMax, conf = c.n / maxN;
-        var relSd = ((c.wos_sd != null ? c.wos_sd / c.wos : 0) + (c.sp_sd != null ? c.sp_sd / c.sp : 0)) / 2;
-        var cons = 1 - relSd * 4;
-        var densLvl = bk ? bk.density / densMax : 0;
-        var bmLvl = bk ? bk.bulk_modulus / bmMax : 0;
-        var modeLvl = modeConsistency(c);
-        radarBody.innerHTML = radarSVG(
-          [lvlW, lvlS, densLvl, bmLvl, modeLvl, conf, cons],
-          ["부착력 수준", "인장강도 수준", "밀도 수준", "체적탄성률 수준", "모드 일관성", "반복 신뢰도", "분산 일관성"], true);
+        radarBody.innerHTML = radarHTML([c.wos / wMax, bk ? bk.density / densMax : null, null,
+          c.sp / sMax, bk ? bk.bulk_modulus / bmMax : null]);
       } else {
         radarBody.innerHTML = '<p class="pr-empty">이 조건은 아직 계산하지 않아 레이더를 그릴 수 없습니다.</p>';
       }
@@ -203,18 +196,11 @@
     var ss = keys.map(function (k) { return D.cells[k].sp; });
     var wMin = Math.floor(Math.min.apply(null, ws)), wMax = Math.ceil(Math.max.apply(null, ws));
     var sMin = Math.floor(Math.min.apply(null, ss)), sMax = Math.ceil(Math.max.apply(null, ss));
-    var maxN = Math.max.apply(null, keys.map(function (k) { return D.cells[k].n; }));
-    /* 밀도·체적탄성률 레이더 축은 바인더 자체 성질(비노화 NA, 지금 쓰는 5개 온도)의
+    /* 레이더의 밀도·탄성계수 축은 바인더 자체 성질(비노화 NA, 지금 쓰는 5개 온도)의
        최댓값 대비 수준 — 광물·표면·속도와 무관하다(2026-12-24, 레이더 축 추가 지시) */
     var bulkByT = D.axes.T.map(function (T) { return BULK.cells["NA|" + T]; }).filter(Boolean);
     var densMax = Math.max.apply(null, bulkByT.map(function (b) { return b.density; }));
     var bmMax = Math.max.apply(null, bulkByT.map(function (b) { return b.bulk_modulus; }));
-    /* 모드 일관성 — mode_mix(반복들이 어느 파괴 모드로 갈렸는지)에서 최빈 모드가
-       차지하는 비율. 반복 신뢰도(n이 많은지)와는 다른 정보: n이 많아도 모드가 갈릴 수 있다 */
-    function modeConsistency(c) {
-      var vals = Object.keys(c.mode_mix).map(function (k) { return c.mode_mix[k]; });
-      return Math.max.apply(null, vals) / c.n;
-    }
     $("i-wends").innerHTML = "<span>" + wMin + "</span><span>" + wMax + "</span>";
     $("i-sends").innerHTML = "<span>" + sMin + "</span><span>" + sMax + "</span>";
     var iw = $("i-w"), is = $("i-s");
@@ -236,47 +222,43 @@
       if (curCrit === "sp") return Math.abs(ds);
       return Math.sqrt(dw * dw + ds * ds);
     }
-    /* 방사형 그래프 — 순설계·역설계 둘 다 쓰는 공용 그리기 함수. 전부 실측값에서만 뽑는다
-       (부착력·인장강도 수준/적합도 · 밀도·체적탄성률 수준 · 모드 일관성 · 반복 신뢰도 ·
-       분산 일관성). SARA 조성·분자 구조·첨가제는 2026-12-24 사용자 지시로 양쪽에서 모두
-       삭제했었고, 그 대신 밀도·체적탄성률·모드 일관성 세 축을 추가했다(2026-12-24,
-       "레이더에 더 넣을 만한 요소" 제안 중 선택) — 꼭짓점 수가 4→7로 늘어 축 간격이
-       좁아진 만큼 viewBox 를 460×420 으로 더 키우고, 라벨 방향(anchor)과 줄 간격(dy)을
-       각 축의 각도(위/아래/좌우 어느 쪽인지)에 따라 계산해 넘치지 않는지 수치로 검증했다 */
-    var gradNo = 0;
-    function radarSVG(vals, labels, grad) {
-      var cx = 230, cy = 210, R = 80, LR = R + 28;
-      var n = vals.length;
-      var ang = [];
-      for (var i = 0; i < n; i++) ang.push(-Math.PI / 2 + i * 2 * Math.PI / n);
-      function pt(v, i) {
-        return (cx + R * v * Math.cos(ang[i])).toFixed(1) + "," + (cy + R * v * Math.sin(ang[i])).toFixed(1);
+    /* 레이더 — 순설계와 역설계가 함께 쓴다. 값은 0~1 이고 자료가 없는 축은 null 로 준다.
+       점도는 쓸 수 있는 계산값이 아직 없어 "자료 없음"으로 적고 다각형도 건너뛴다. 0% 로
+       그리면 점도가 낮다는 뜻으로 읽힌다. 탄성계수는 체적탄성계수다.
+       이름과 값은 SVG 밖 HTML 로 얹는다. 도형은 칸에 맞춰 커지고 글자는 토큰 크기를 지킨다. */
+    var AXES = ["부착력", "밀도", "점도", "인장강도", "탄성계수"], SIDE = ["t", "r", "b", "b", "l"], gradNo = 0;
+    function radarHTML(vals) {
+      var W = 340, H = 270, cx = 170, cy = 142, R = 86;
+      function at(i, r) {
+        var a = -Math.PI / 2 + i * 2 * Math.PI / AXES.length;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
       }
-      var rings = [0.5, 1].map(function (g) {
-        var pts = ang.map(function (a) { return (cx + R * g * Math.cos(a)).toFixed(1) + "," + (cy + R * g * Math.sin(a)).toFixed(1); }).join(" ");
-        return '<polygon points="' + pts + '" fill="none" stroke="#E3E7EB" stroke-width="1" stroke-dasharray="' + (g === 1 ? "0" : "3 3") + '"/>';
+      function pts(list) {
+        return list.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+      }
+      vals = vals.map(function (v) { return v == null ? null : Math.min(1, Math.max(0, v)); });
+      var grid = [0.5, 1].map(function (g) {
+        return '<polygon points="' + pts(AXES.map(function (_, i) { return at(i, R * g); })) +
+          '" fill="none" stroke="#C5CFD7"' + (g < 1 ? ' stroke-dasharray="3 3"' : '') + '/>';
+      }).join("") + AXES.map(function (_, i) {
+        return '<polyline points="' + pts([[cx, cy], at(i, R)]) + '" fill="none" stroke="#DCE3E8"/>';
       }).join("");
-      var poly = vals.map(function (v, i) { return pt(Math.min(1, Math.max(0, v)), i); }).join(" ");
-      var vertexLabels = labels.map(function (l, i) {
-        var v = Math.min(1, Math.max(0, vals[i]));
-        var cosv = Math.cos(ang[i]), sinv = Math.sin(ang[i]);
-        var anchor = Math.abs(cosv) < 0.25 ? "middle" : (cosv > 0 ? "start" : "end");
-        var dy1 = sinv < -0.25 ? -20 : (sinv > 0.25 ? 16 : -3);
-        var dy2 = sinv < -0.25 ? -4 : (sinv > 0.25 ? 32 : 15);
-        var lx = (cx + LR * cosv).toFixed(1);
-        var ly = cy + LR * sinv;
-        return '<text x="' + lx + '" y="' + (ly + dy1).toFixed(1) + '" text-anchor="' + anchor + '" class="rlab">' + l + '</text>' +
-          '<text x="' + lx + '" y="' + (ly + dy2).toFixed(1) + '" text-anchor="' + anchor + '" class="rval">' + Math.round(v * 100) + '%</text>';
-      }).join("");
+      var shape = [], labels = "";
+      vals.forEach(function (v, i) {
+        var p = at(i, R + 8);
+        if (v != null) shape.push(at(i, R * v));
+        labels += '<li class="' + SIDE[i] + '" style="left:' + (p[0] / W * 100).toFixed(1) + '%;top:' +
+          (p[1] / H * 100).toFixed(1) + '%">' + AXES[i] +
+          (v == null ? '<small>자료 없음</small>' : '<b>' + Math.round(v * 100) + '%</b>') + '</li>';
+      });
       /* 그라데이션 id 는 그릴 때마다 새로 붙인다. 두 레이더가 같은 id 를 쓰면 휴대폰 폭에서
          숨긴(display:none) 판의 것을 가리켜 채움색이 사라진다 */
       var gid = "radarGrad" + (++gradNo);
-      var defs = grad ? '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#15658F"/><stop offset="100%" stop-color="#C8610C"/></linearGradient></defs>' : '';
-      var fillAttr = grad ? 'url(#' + gid + ')' : '#C8610C';
-      var fillOp = grad ? '.38' : '.28';
-      return '<svg class="radarbig" viewBox="0 0 460 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="물성 레이더 — 꼭짓점마다 값을 표시">' + defs + rings +
-        '<polygon points="' + poly + '" fill="' + fillAttr + '" fill-opacity="' + fillOp + '" stroke="#C8610C" stroke-width="2.5"/>' + vertexLabels + '</svg>';
+      return '<div class="radarbig"><svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
+        '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#15658F"/><stop offset="100%" stop-color="#C8610C"/></linearGradient></defs>' +
+        grid + '<polygon points="' + pts(shape) + '" fill="url(#' + gid + ')" fill-opacity=".38" ' +
+        'stroke="#C8610C" stroke-width="2.5" stroke-linejoin="round"/></svg><ul>' + labels + '</ul></div>';
     }
     function fitPercent(d) { return Math.round((1 - Math.min(1, Math.max(0, d))) * 100); }
     function renderRank() {
@@ -300,16 +282,9 @@
         if (n === 0) {
           var fitW = 1 - Math.abs(r.c.wos - W) / (wMax - wMin);
           var fitS = 1 - Math.abs(r.c.sp - S) / (sMax - sMin);
-          var conf = r.c.n / maxN;
-          var relSd = ((r.c.wos_sd != null ? r.c.wos_sd / r.c.wos : 0) + (r.c.sp_sd != null ? r.c.sp_sd / r.c.sp : 0)) / 2;
-          var cons = 1 - relSd * 4;
-          var bk2 = BULK.cells["NA|" + p[2]] || null;
-          var densLvl = bk2 ? bk2.density / densMax : 0;
-          var bmLvl = bk2 ? bk2.bulk_modulus / bmMax : 0;
-          var modeLvl = modeConsistency(r.c);
-          $("inv-radarbody").innerHTML = radarSVG(
-            [fitW, fitS, densLvl, bmLvl, modeLvl, conf, cons],
-            ["부착력 적합도", "인장강도 적합도", "밀도 수준", "체적탄성률 수준", "모드 일관성", "반복 신뢰도", "분산 일관성"], true);
+          var bk = BULK.cells["NA|" + p[2]] || null;
+          $("inv-radarbody").innerHTML = radarHTML([fitW, bk ? bk.density / densMax : null, null,
+            fitS, bk ? bk.bulk_modulus / bmMax : null]);
         }
       });
     }
@@ -405,78 +380,43 @@
   pick(0);
 })();
 
-/* 산출물 묶음 캐러셀 — 세 묶음을 같은 자리에 겹쳐 두고 돌린다. 숨긴 판도
-   자리를 차지하므로 가장 긴 묶음이 높이를 정하고, 넘길 때 칸이 흔들리지 않는다. */
+/* 산출물 묶음 — 세 묶음을 같은 자리에 겹쳐 두고 탭으로 고른다. 저절로 넘기지 않는다. */
 (function () {
   "use strict";
-  var deck = document.querySelector(".deck");
-  if (!deck) return;
-  var panes = Array.prototype.slice.call(deck.querySelectorAll(".deckpane"));
-  var arrows = Array.prototype.slice.call(deck.querySelectorAll(".deckarrow"));
-  if (panes.length < 2) return;
-  /* 휴대폰 폭에서는 화살표 대신 묶음 이름 탭으로 고르고, 저절로 넘기지 않는다 */
-  var bar = document.querySelector("#results .mtabs");
+  var deck = document.querySelector(".deck"), bar = document.querySelector("#results .mtabs");
+  if (!deck || !bar) return;
+  var panes = Array.prototype.slice.call(deck.children);
   var tabs = Array.prototype.slice.call(bar.children);
-  var phone = window.matchMedia("(max-width:639px)");
   var at = 0, SHIFT = 5;      // 미끄러지는 폭(%)
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var timer = null, seen = true, hold = false;
-  function restart() {
-    if (reduce) return;      // 자동 넘김 자체를 켜지 않는다 — 화살표는 그대로 된다
-    clearInterval(timer);
-    timer = setInterval(function () { if (seen && !hold && !phone.matches) show(at + 1, 1); }, 6000);
-  }
-  function show(i, dir) {
-    var prev = at;
-    at = (i + panes.length) % panes.length;
+  function show(i) {
+    var prev = at, dir = i > at ? 1 : -1;
+    at = i;
     panes.forEach(function (p, k) {
-      if (k === at) {
-        if (dir) {                       // 들어오는 판은 진행 방향 반대편에서 출발
-          p.classList.add("noanim");
-          p.style.transform = "translateX(" + (dir * SHIFT) + "%)";
-          void p.offsetWidth;            // 위치를 먼저 확정시킨다
-          p.classList.remove("noanim");
-        }
-        p.style.transform = "translateX(0)";
-        p.classList.add("on");
-        p.setAttribute("aria-hidden", "false");
-      } else {
-        if (dir && k === prev) { p.style.transform = "translateX(" + (-dir * SHIFT) + "%)"; }
-        else { p.style.transform = ""; }
-        p.classList.remove("on");
-        p.setAttribute("aria-hidden", "true");
+      var on = k === at;
+      if (on && at !== prev) {           // 들어오는 판은 진행 방향 반대편에서 출발
+        p.classList.add("noanim");
+        p.style.transform = "translateX(" + (dir * SHIFT) + "%)";
+        void p.offsetWidth;              // 위치를 먼저 확정시킨다
+        p.classList.remove("noanim");
       }
+      p.style.transform = !on && k === prev ? "translateX(" + (-dir * SHIFT) + "%)" : "";
+      p.classList.toggle("on", on);
+      p.setAttribute("aria-hidden", String(!on));
     });
     tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === at)); });
   }
-  arrows.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var d = +b.dataset.step;
-      show(at + d, d);
-      restart();
-    });
-  });
   tabs.forEach(function (b, k) {
-    b.addEventListener("click", function () { if (k !== at) { show(k, k > at ? 1 : -1); restart(); } });
+    b.addEventListener("click", function () { if (k !== at) show(k); });
+  });
+  bar.addEventListener("keydown", function (e) {
+    var d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    show((at + d + tabs.length) % tabs.length);
+    tabs[at].focus();
   });
   bar.hidden = false;
-  deck.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") { show(at - 1, -1); restart(); }
-    else if (e.key === "ArrowRight") { show(at + 1, 1); restart(); }
-  });
   show(0);
-
-  /* 자동으로 다음 묶음으로 넘어간다 — 화면 밖이면 멈췄다가 보이면 이어서,
-     읽는 중에는(마우스 올림·키보드 포커스) 멈춘다. */
-  deck.addEventListener("pointerenter", function () { hold = true; });
-  deck.addEventListener("pointerleave", function () { hold = false; });
-  deck.addEventListener("focusin", function () { hold = true; });
-  deck.addEventListener("focusout", function () { hold = false; });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; },
-      { rootMargin: "80px" }).observe(deck);
-  }
-  restart();
 })();
 
 /* 히어로 그림: 결정 표면, 물층, 유기물을 차례로 쌓고 위로 당긴다.
