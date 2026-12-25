@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COMID</title>
 <meta name="description" content="분자동역학으로 두 소재가 맞닿는 면의 부착력을 평가하고 소재설계를 돕습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261225i">
+<link rel="stylesheet" href="style.css?v=20261225j">
 </head>
 <body>
 <header>
@@ -18,7 +18,10 @@
       <span class="nm">COMID</span>
       <span class="ex" aria-label="COnstruction Materials Integrated Design"><b>CO</b>nstruction <b>M</b>aterials <b>I</b>ntegrated <b>D</b>esign</span>
     </a>
-    <nav>
+    <button type="button" class="mbtn" aria-expanded="false" aria-controls="sitenav">
+      <i></i><span data-l="ko">메뉴</span><span data-l="en">Menu</span>
+    </button>
+    <nav id="sitenav">
       <a href="#top"><span data-l="ko">메인</span><span data-l="en">Home</span></a>
       <a href="#compose"><span data-l="ko">개요</span><span data-l="en">Overview</span></a>
       <a href="#results"><span data-l="ko">평가 항목</span><span data-l="en">Metrics</span></a>
@@ -70,10 +73,6 @@
             <span data-l="ko">더 알아보고 싶다면</span><span data-l="en">Learn more</span>
           </a>
         </div>
-
-        <ul class="score">
-          <li><b>95<i>%</i></b><span>밀도 실험값 일치도</span></li>
-        </ul>
       </div>
 
       <figure class="heroart" tabindex="0">
@@ -635,6 +634,6 @@
 
 </main>
 
-<script src="app.js?v=20261225i" defer></script>
+<script src="app.js?v=20261225j" defer></script>
 </body>
 </html>

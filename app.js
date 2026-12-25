@@ -330,7 +330,22 @@
   }).catch(function (e) { console.error("시뮬레이션 데이터를 불러오지 못했습니다.", e); });
 })();
 
-/* 헤더 구분선은 스크롤했을 때만 보인다 */
+/* 1080px 미만의 메뉴 여닫기. 항목을 고르거나 밖을 누르거나 Esc 를 누르면 닫힌다 */
+(function () {
+  "use strict";
+  var hd = document.querySelector("header"), btn = hd && hd.querySelector(".mbtn");
+  if (!btn) return;
+  function set(on) { hd.classList.toggle("open", on); btn.setAttribute("aria-expanded", String(on)); }
+  btn.addEventListener("click", function () { set(!hd.classList.contains("open")); });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("header nav a") || !hd.contains(e.target)) set(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && hd.classList.contains("open")) { set(false); btn.focus(); }
+  });
+})();
+
+/* 막대 뒤를 흐리는 효과는 스크롤했을 때만 켠다 */
 (function () {
   "use strict";
   var hd = document.querySelector("header");
