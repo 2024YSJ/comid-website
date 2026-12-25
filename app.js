@@ -380,78 +380,43 @@
   pick(0);
 })();
 
-/* 산출물 묶음 캐러셀 — 세 묶음을 같은 자리에 겹쳐 두고 돌린다. 숨긴 판도
-   자리를 차지하므로 가장 긴 묶음이 높이를 정하고, 넘길 때 칸이 흔들리지 않는다. */
+/* 산출물 묶음 — 세 묶음을 같은 자리에 겹쳐 두고 탭으로 고른다. 저절로 넘기지 않는다. */
 (function () {
   "use strict";
-  var deck = document.querySelector(".deck");
-  if (!deck) return;
-  var panes = Array.prototype.slice.call(deck.querySelectorAll(".deckpane"));
-  var arrows = Array.prototype.slice.call(deck.querySelectorAll(".deckarrow"));
-  if (panes.length < 2) return;
-  /* 휴대폰 폭에서는 화살표 대신 묶음 이름 탭으로 고르고, 저절로 넘기지 않는다 */
-  var bar = document.querySelector("#results .mtabs");
+  var deck = document.querySelector(".deck"), bar = document.querySelector("#results .mtabs");
+  if (!deck || !bar) return;
+  var panes = Array.prototype.slice.call(deck.children);
   var tabs = Array.prototype.slice.call(bar.children);
-  var phone = window.matchMedia("(max-width:639px)");
   var at = 0, SHIFT = 5;      // 미끄러지는 폭(%)
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var timer = null, seen = true, hold = false;
-  function restart() {
-    if (reduce) return;      // 자동 넘김 자체를 켜지 않는다 — 화살표는 그대로 된다
-    clearInterval(timer);
-    timer = setInterval(function () { if (seen && !hold && !phone.matches) show(at + 1, 1); }, 6000);
-  }
-  function show(i, dir) {
-    var prev = at;
-    at = (i + panes.length) % panes.length;
+  function show(i) {
+    var prev = at, dir = i > at ? 1 : -1;
+    at = i;
     panes.forEach(function (p, k) {
-      if (k === at) {
-        if (dir) {                       // 들어오는 판은 진행 방향 반대편에서 출발
-          p.classList.add("noanim");
-          p.style.transform = "translateX(" + (dir * SHIFT) + "%)";
-          void p.offsetWidth;            // 위치를 먼저 확정시킨다
-          p.classList.remove("noanim");
-        }
-        p.style.transform = "translateX(0)";
-        p.classList.add("on");
-        p.setAttribute("aria-hidden", "false");
-      } else {
-        if (dir && k === prev) { p.style.transform = "translateX(" + (-dir * SHIFT) + "%)"; }
-        else { p.style.transform = ""; }
-        p.classList.remove("on");
-        p.setAttribute("aria-hidden", "true");
+      var on = k === at;
+      if (on && at !== prev) {           // 들어오는 판은 진행 방향 반대편에서 출발
+        p.classList.add("noanim");
+        p.style.transform = "translateX(" + (dir * SHIFT) + "%)";
+        void p.offsetWidth;              // 위치를 먼저 확정시킨다
+        p.classList.remove("noanim");
       }
+      p.style.transform = !on && k === prev ? "translateX(" + (-dir * SHIFT) + "%)" : "";
+      p.classList.toggle("on", on);
+      p.setAttribute("aria-hidden", String(!on));
     });
     tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === at)); });
   }
-  arrows.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var d = +b.dataset.step;
-      show(at + d, d);
-      restart();
-    });
-  });
   tabs.forEach(function (b, k) {
-    b.addEventListener("click", function () { if (k !== at) { show(k, k > at ? 1 : -1); restart(); } });
+    b.addEventListener("click", function () { if (k !== at) show(k); });
+  });
+  bar.addEventListener("keydown", function (e) {
+    var d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    show((at + d + tabs.length) % tabs.length);
+    tabs[at].focus();
   });
   bar.hidden = false;
-  deck.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") { show(at - 1, -1); restart(); }
-    else if (e.key === "ArrowRight") { show(at + 1, 1); restart(); }
-  });
   show(0);
-
-  /* 자동으로 다음 묶음으로 넘어간다 — 화면 밖이면 멈췄다가 보이면 이어서,
-     읽는 중에는(마우스 올림·키보드 포커스) 멈춘다. */
-  deck.addEventListener("pointerenter", function () { hold = true; });
-  deck.addEventListener("pointerleave", function () { hold = false; });
-  deck.addEventListener("focusin", function () { hold = true; });
-  deck.addEventListener("focusout", function () { hold = false; });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; },
-      { rootMargin: "80px" }).observe(deck);
-  }
-  restart();
 })();
 
 /* 히어로 그림: 결정 표면, 물층, 유기물을 차례로 쌓고 위로 당긴다.
