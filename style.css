@@ -228,7 +228,6 @@ section{padding-block:var(--sec)}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-snap-type:none} }
 
-#dataset{padding-block:24px}
 /* 섹션은 전부 흰 바탕이다. 구분은 여백과 제목이 한다 (--tint 는 타일
    같은 작은 면에만 쓴다). */
 .tinted{background:var(--bg)}
@@ -349,6 +348,9 @@ main > section + section{border-top:1px solid var(--line)}
 }
 .dsgrid{margin-top:16px}
 @media (min-width:1080px){
+  /* 제목을 다른 섹션과 같은 높이에 두고도 한 화면에 들어오도록 사이를 줄인다 */
+  .dshead{gap:12px}
+  .dsgrid{margin-top:12px}
   .cyclefig .row{display:none}
   .cyclefig .wide:not(.la){display:inline}
   .cyclefig{width:900px; height:140px}
