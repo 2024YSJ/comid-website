@@ -48,7 +48,7 @@
     var sec = current();
     var id = sec ? "#" + sec.id : "";
     links.forEach(function (a) {
-      // 내비에 없는 섹션(문의)에서는 아무것도 켜지 않는다
+      // 내비에 없는 섹션(메인, 계산 의뢰)에서는 아무것도 켜지 않는다
       a.setAttribute("aria-current", String(a.getAttribute("href") === id));
     });
   }
