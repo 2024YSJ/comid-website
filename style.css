@@ -51,7 +51,7 @@ a{color:var(--cool)}
 /* 히어로 머리 두 줄 — 한글 뜻이 위, 영문 풀이가 아래. 풀이 안의 COMID 철자만 포인트색. */
 .eyebrow.ko{font-family:var(--f); font-size:var(--fs-sm); font-weight:600;
   letter-spacing:-.01em; color:var(--ink); margin-bottom:5px}
-.eyebrow.acr{color:var(--mute); margin-bottom:14px}
+.eyebrow.acr{color:var(--mute); letter-spacing:.06em; margin-bottom:14px}
 .eyebrow.acr b{font-weight:600; color:var(--warm-ink)}
 h2{font-size:var(--fs-h); line-height:1.2}
 .lede{font-size:var(--fs-body); color:var(--ink2); margin-top:18px}
@@ -98,7 +98,7 @@ main{margin-top:calc(-1*var(--hdh))}
   letter-spacing:-.005em; margin-left:1px; padding-left:11px;
   border-left:1px solid var(--line); white-space:nowrap}
 .logo .ex b{font-weight:600; color:var(--warm-ink)}
-@media (min-width:640px){ .logo .ex{display:block} }
+@media (min-width:720px){ .logo .ex{display:block} }
 .hd nav{margin-left:auto; display:none; gap:13px; font-size:var(--fs-sm)}
 .hd nav a{text-decoration:none; color:var(--ink2); white-space:nowrap}
 .hd nav a:hover{color:var(--warm-ink)}
