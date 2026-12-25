@@ -535,7 +535,9 @@ main > section + section{border-top:1px solid var(--line)}
   white-space:nowrap; color:var(--mute)}
 .radarbig li.t{transform:translate(-50%,-100%)}
 .radarbig li.r{transform:translateY(-50%)}
-.radarbig li.b{transform:translateX(-50%)}
+/* 아래 두 이름은 바깥쪽으로 조금 밀어, 레이더가 좁아져도 "응집에너지밀도"가 옆 이름과 겹치지 않게 한다 */
+.radarbig li.br{transform:translateX(-36%)}
+.radarbig li.bl{transform:translateX(-64%)}
 .radarbig li.l{transform:translate(-100%,-50%)}
 .radarbig b{display:block; font-size:var(--fs-body); color:var(--ink)}
 .radarbig small{display:block; font-size:var(--fs-micro)}
