@@ -14,8 +14,9 @@
   --g1:8px; --g2:12px; --g3:20px; --g4:32px; --g5:48px;
   /* 좌우 여백. 노치가 있는 화면을 가로로 눕히면 그만큼 넓힌다 */
   --gut:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
-  /* 섹션 제목이 시작하는 높이. 창이 높을수록 내려간다 */
-  --padt:clamp(20px,calc(20px + (100vh - 650px)*.26),92px);
+  /* 한 화면 섹션의 위아래 여백. 위와 아래가 같아 내용이 창 가운데에 온다. 빼는 값은 가장 긴
+     섹션(모의 설계·향후 계획)이 들어가는 한계다 */
+  --padt:max(20px,calc(50vh - 320px));
 
   /* 글자 크기 — 네 가지뿐이다. 숫자를 여기서만 바꾼다(DESIGN.md §3).
      이 토큰 바깥의 font-size, 글자가 든 요소의 zoom·scale, SVG 안 글자의 다른 크기를
@@ -222,8 +223,12 @@ section{padding-block:var(--sec)}
     scroll-snap-align:start; scroll-snap-stop:normal;
     min-height:calc(100vh - var(--hdh));
     display:flex; flex-direction:column}
-  /* 제목은 모든 섹션에서 같은 높이에서 시작한다 */
-  main > section:not(.hero){padding-block:var(--padt) 20px}
+  /* 제목은 모든 섹션에서 같은 높이에서 시작하고, 내용이 짧은 섹션은 카드와 그림이 늘어나
+     아래 끝도 같은 높이에 맞는다. 그래서 위아래 여백이 같다 */
+  main > section:not(.hero){padding-block:var(--padt)}
+  main > section:not(.hero) > .wrap{flex:1; display:flex; flex-direction:column}
+  .wrap > :is(.steps,.deck,.feat,.pairs,.two){flex:1}
+  .wrap > :is(.vgrid,.dsgrid){margin-top:auto}
   main > section.hero{min-height:100vh}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-snap-type:none} }
@@ -347,6 +352,8 @@ main > section + section{border-top:1px solid var(--line)}
   .cyclefig{max-width:none}
 }
 .dsgrid{margin-top:16px}
+/* 이 폭에서는 시뮬레이션이 길어 위아래 여백을 덜 준다 */
+@media (min-width:960px) and (max-width:1279px){ :root{--padt:max(20px,calc(50vh - 352px))} }
 @media (min-width:1080px){
   /* 제목을 다른 섹션과 같은 높이에 두고도 한 화면에 들어오도록 사이를 줄인다 */
   .dshead{gap:12px}
@@ -760,6 +767,17 @@ main > section + section{border-top:1px solid var(--line)}
   .pairs li{padding-top:36px}
 }
 
+/* 한 화면 섹션의 카드 — 남는 높이는 그림 줄이 가진다. 카드끼리 줄을 함께 써서(subgrid)
+   글의 줄 수가 달라도 그림과 글이 같은 높이에서 시작한다 */
+@media (min-width:1060px) and (min-height:640px){
+  .steps,.feat{grid-template-rows:auto 1fr auto}
+  .steps li,.feat > div{display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:0}
+  .steps .fig,.howfig{aspect-ratio:auto}
+  .mods,.pairs{grid-template-rows:1fr auto}
+  .mods li,.pairs li{display:grid; grid-row:span 2; grid-template-rows:subgrid; align-items:start}
+  .mods .icon,.pairs .thumb{place-self:center}
+}
+
 .flow{display:grid; gap:24px; margin-top:44px; grid-template-columns:1fr}
 @media (min-width:640px){ .flow{grid-template-columns:1fr 1fr; gap:28px 40px} }
 .flow li{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start}
@@ -794,12 +812,25 @@ main > section + section{border-top:1px solid var(--line)}
   border:1px solid var(--line); border-radius:8px; padding:12px 16px;
   font-size:var(--fs-body); margin-top:20px; flex-wrap:wrap}
 
-/* 창이 낮으면 섹션 여백과 그림을 줄여 한 화면에 맞춘다. 글자 크기는 그대로 둔다.
-   가로는 960px 이상만, 세로(max-height)를 보고 고른다. */
-@media (min-width:960px) and (max-height:950px){
+/* 꼬리말 — 마지막 섹션의 맨 아래. 한 화면 섹션에서는 아래 여백 안에 놓여 내용을 밀지 않는다 */
+.foot{margin-top:var(--g5)}
+.foot .wrap > div{display:flex; flex-wrap:wrap; gap:4px var(--g3); padding-top:var(--g2);
+  border-top:1px solid var(--line); font-size:var(--fs-sm); color:var(--mute)}
+.foot .copy{margin-right:auto}
+.foot b{margin-right:6px; font-weight:600; color:var(--ink2)}
+@media (max-width:639px){ .foot .copy{flex-basis:100%} }
+@media (min-width:960px) and (min-height:640px){
+  main > section.contact{position:relative; padding-bottom:max(var(--padt),60px)}
+  .foot{position:absolute; inset:auto 0 12px; margin:0}
+}
+
+/* 향후 계획의 그림 높이. 창 높이와 관계없이 한 화면에 들어온다 */
+@media (min-width:960px){
   .vfig img{max-height:280px; object-fit:cover}
   .vsteps{gap:16px}
 }
+/* 창이 낮으면 섹션 여백과 그림을 줄여 한 화면에 맞춘다. 글자 크기는 그대로 둔다.
+   가로는 960px 이상만, 세로(max-height)를 보고 고른다. */
 /* 노트북 높이 — 향후 계획의 네 단계를 2×2 로 놓는다 */
 @media (min-width:960px) and (max-height:860px){
   .vsteps{grid-template-columns:1fr 1fr; gap:22px 32px}
@@ -808,6 +839,7 @@ main > section + section{border-top:1px solid var(--line)}
   :root{--sec:30px}
   .steps .fig,.steps .fig.frac3{margin:10px 0}
   .vfig img{max-height:140px}
+  .cbox{padding:24px 36px}
 }
 
 /* ── 휴대폰 폭 ─────────────────────────────────────
