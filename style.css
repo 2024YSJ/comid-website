@@ -490,9 +490,20 @@ main > section + section{border-top:1px solid var(--line)}
   align-items:start} }
 .vfig{margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden;
   background:var(--bg)}
-.vfig img{width:100%; height:auto; display:block}
-.vfig figcaption{font-size:var(--fs-sm); color:var(--mute); padding:11px 14px;
-  border-top:1px solid var(--line)}
+.vfig video{width:100%; height:auto; display:block; object-fit:contain; aspect-ratio:1280/576}
+.vfig video[hidden]{display:none}
+.vfig figcaption{font-size:var(--fs-sm); color:var(--mute); padding:8px 8px 8px 14px;
+  border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 14px;
+  align-items:center; justify-content:space-between}
+.vbar{display:flex; border:1px solid var(--cool); border-radius:8px; overflow:hidden}
+.vbar[hidden]{display:none}
+.vbar button{border:0; background:var(--bg); padding:5px 14px; cursor:pointer;
+  font:600 var(--fs-sm)/1.3 var(--f); color:var(--cool)}
+.vbar button:hover{background:var(--cool-bg)}
+.vbar button[aria-pressed="true"]{background:var(--cool); color:#FFFFFF}
+.vbar button:focus-visible{outline-offset:-4px}
+.vbar button[aria-pressed="true"]:focus-visible{outline-color:#FFFFFF}
+@media (max-width:639px){ .vbar{width:100%} .vbar button{flex:1; min-height:44px} }
 .vsteps{display:grid; gap:22px}
 .vsteps li{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start}
 .vn{width:26px; height:26px; border-radius:50%; background:var(--warm-bg);
@@ -826,7 +837,7 @@ main > section + section{border-top:1px solid var(--line)}
 
 /* 향후 계획의 그림 높이. 창 높이와 관계없이 한 화면에 들어온다 */
 @media (min-width:960px){
-  .vfig img{max-height:280px; object-fit:cover}
+  .vfig video{max-height:280px}
   .vsteps{gap:16px}
 }
 /* 창이 낮으면 섹션 여백과 그림을 줄여 한 화면에 맞춘다. 글자 크기는 그대로 둔다.
@@ -838,7 +849,7 @@ main > section + section{border-top:1px solid var(--line)}
 @media (min-width:960px) and (max-height:740px){
   :root{--sec:30px}
   .steps .fig,.steps .fig.frac3{margin:10px 0}
-  .vfig img{max-height:140px}
+  .vfig video{max-height:140px}
   .cbox{padding:24px 36px}
 }
 

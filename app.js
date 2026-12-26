@@ -570,3 +570,43 @@
   });
 })();
 
+/* 향후 계획의 영상 — 고른 것 하나만 보이고, 화면에 보일 때만 재생한다. 직접 멈춘 영상은
+   다시 틀지 않는다. 움직임 줄이기 설정이면 저절로 재생하지 않는다 */
+(function () {
+  "use strict";
+  var fig = document.querySelector(".vfig"), bar = fig && fig.querySelector(".vbar");
+  if (!bar) return;
+  var vids = Array.prototype.slice.call(fig.querySelectorAll("video"));
+  var tabs = Array.prototype.slice.call(bar.children);
+  var still = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var at = 0, seen = false, held = [];
+
+  function stop(v) { if (!v.paused) { v.dataset.auto = "1"; v.pause(); } }
+  function sync() {
+    vids.forEach(function (v, i) {
+      if (i !== at || !seen) { stop(v); return; }
+      if (still || held[i] || !v.paused) return;
+      var p = v.play();
+      if (p) p.catch(function () {});     // 자동 재생이 막히면 재생 버튼으로 튼다
+    });
+  }
+  function pick(i) {
+    at = i;
+    vids.forEach(function (v, k) { v.hidden = k !== at; });
+    tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === at)); });
+    sync();
+  }
+  vids.forEach(function (v, i) {
+    v.addEventListener("pause", function () {
+      if (v.dataset.auto) delete v.dataset.auto; else held[i] = true;
+    });
+    v.addEventListener("play", function () { held[i] = false; });
+  });
+  tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
+  bar.hidden = false;
+  pick(0);
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver(function (es) {
+      seen = es[es.length - 1].intersectionRatio >= 0.4; sync();
+    }, { threshold: [0, 0.4] }).observe(fig);
+})();

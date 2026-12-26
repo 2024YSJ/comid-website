@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261225o">
+<link rel="stylesheet" href="style.css?v=20261226b">
 </head>
 <body>
 <header>
@@ -539,9 +539,23 @@
 
       <div class="vgrid">
         <figure class="vfig">
-          <img src="assets/automation-cell.jpg"
-               alt="시편 제작 자동화 셀 개념 렌더링. 작업대 위에 협동로봇이 노즐로 몰드에 재료를 붓고, 옆에 가열 오븐과 저울, 위에 비전 카메라가 있다.">
-          <figcaption>시편 제작 자동화 셀 (개념 렌더링)</figcaption>
+          <video muted loop playsinline controls preload="none" width="1280" height="576"
+                 poster="assets/cell-process.jpg?v=20261226b"
+                 aria-label="제작 공정 개념 시뮬레이션. 로봇 팔이 원료를 가열·교반하고 틀에 부은 뒤 냉각, 탈형, 치수 측정, 시험을 차례로 합니다.">
+            <source src="assets/cell-process.mp4?v=20261226b" type="video/mp4">
+          </video>
+          <video muted loop playsinline controls preload="none" width="1280" height="576"
+                 poster="assets/cell-feedback.jpg?v=20261226b"
+                 aria-label="결과 환류 개념 시뮬레이션. 측정값이 저장되고 다음 조건이 선택된 뒤 로봇이 다시 제작을 시작합니다.">
+            <source src="assets/cell-feedback.mp4?v=20261226b" type="video/mp4">
+          </video>
+          <figcaption>
+            <span>개념 시뮬레이션이며 실제 장비 촬영이 아닙니다.</span>
+            <span class="vbar" role="group" aria-label="영상 선택" hidden>
+              <button type="button" aria-pressed="true">제작 공정</button>
+              <button type="button" aria-pressed="false">결과 환류</button>
+            </span>
+          </figcaption>
         </figure>
 
         <ol class="vsteps">
@@ -643,6 +657,6 @@
 
 </main>
 
-<script src="app.js?v=20261225o" defer></script>
+<script src="app.js?v=20261226b" defer></script>
 </body>
 </html>
